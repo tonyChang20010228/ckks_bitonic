@@ -247,6 +247,17 @@ ring 16384、scale 50、depth 21、HYBRID、FLEXIBLEAUTOEXT。100 筆 Digits 記
 - Top-1 的 98.2% 在正常範圍內。Top-3 的 98.8% 偏低，落在隨機切分分布的最底端。
 - 100 組切分裡沒有一組同時得到 98.2% 和 98.8%（兩種 Top-3 定義都沒有）；另外試的 6 種常見固定切分也沒有。稿件沒寫切分方式和 Top-3 定義，所以不能說稿件的數字一定錯，只能說目前重現不出來。
 
+### 改用 UCI 訓練集當資料庫（[exp/plain_accuracy_uci.py](../exp/plain_accuracy_uci.py)）
+**明文，不是加密量測。** 資料庫是 UCI `optdigits.tra`（3823 筆，下載網址寫在腳本開頭，沒有收進 repo），查詢來自 UCI test set（1797 筆）。原版碩論寫的是 k=3、從 test set 抽 500 個查詢。原始輸出：[results/plain_accuracy_uci.txt](../results/plain_accuracy_uci.txt)；只用 1797 筆的 k=3 版本：[results/plain_accuracy_digits_k3.txt](../results/plain_accuracy_digits_k3.txt)。
+
+| 設定 | Top-1 | Top-3（得票前 3 類） | 10000 組 500 筆抽樣中，剛好 98.2／98.8 的組數 |
+|---|---|---|---|
+| k=3，1797 個查詢全跑 | 97.83% | 99.17% | 60 |
+| k=5，1797 個查詢全跑 | 97.89% | 99.44% | 8（Top-3 改算最近 3 筆時為 70） |
+
+- 稿件的兩個數字和這種切法相容。這不能證明當初就是這樣算的。
+- 修訂版建議直接報官方切分、1797 個查詢全部的結果，不用抽樣，別人才能重現。
+
 ## 還沒解決的事
 - **規模**：不用 bootstrapping 時 depth 52 只夠 L=4；加了 bootstrapping 已跑通 L=8（約 141 s）。論文規模（L 到數千）仍做不到：每次比較交換 11 層、階數 O(log²L)；plan B 的量測是每次比較交換約 3.2 次 bootstrap，所以 Coordinator 不可能直接排 M×K_out 筆，必須先由本地過濾把候選壓到很小。
 - **本地過濾**：論文的 pivot Quick-Select 已有加密版（上一節），非模糊記錄的遮罩正確、壓縮會因門檻附近的單筆記錄而整批失敗（見上一節的診斷）、成本外推每朵雲每查詢約 40 小時；packed Bitonic 是另一條備案（更快，但準確度在 n=64 也不足）。兩者都還沒接上 Coordinator，HEAD 的占位程式沒有動。

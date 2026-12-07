@@ -4,11 +4,14 @@
 The manuscript does not say how the split was made or what "Top-3" means, so this
 reports many random splits and both readings of Top-3. Nothing here is encrypted.
 """
+import sys
+
 import numpy as np
 from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 
-N_TEST, K, SPLITS, CLASSES = 500, 5, 100, 10
+N_TEST, SPLITS, CLASSES = 500, 100, 10
+K = 5  # manuscript says 5, the thesis says 3 (override: argv[1])
 
 
 def fixed_splits(y):
@@ -62,4 +65,5 @@ def main():
 
 
 if __name__ == "__main__":
+    K = int(sys.argv[1]) if len(sys.argv) > 1 else K
     main()

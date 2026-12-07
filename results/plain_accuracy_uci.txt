@@ -1,0 +1,26 @@
+# PLAINTEXT k-NN (not an encrypted measurement)
+# database=optdigits.tra n=3823, queries from sklearn digits n=1797, identical rows in both: 0
+
+## k=3
+all_queries,top1=97.83,top3_voted_classes=99.17,top3_nearest_records=99.17
+first_500,top1=96.80,top3_voted_classes=99.20,top3_nearest_records=99.20
+last_500,top1=97.40,top3_voted_classes=98.60,top3_nearest_records=98.60
+# 10000 random samples of 500 queries (seeds 0..9999)
+metric,mean,std,min,max
+top1,97.83,0.56,95.60,99.80
+top3_voted_classes,99.17,0.35,97.80,100.00
+top3_nearest_records,99.17,0.35,97.80,100.00
+# samples with top1=98.2 and top3_voted_classes=98.8 exactly: 60 of 10000
+# samples with top1=98.2 and top3_nearest_records=98.8 exactly: 60 of 10000
+
+## k=5
+all_queries,top1=97.89,top3_voted_classes=99.44,top3_nearest_records=99.17
+first_500,top1=97.40,top3_voted_classes=99.60,top3_nearest_records=99.20
+last_500,top1=97.40,top3_voted_classes=99.00,top3_nearest_records=98.60
+# 10000 random samples of 500 queries (seeds 0..9999)
+metric,mean,std,min,max
+top1,97.89,0.55,95.80,99.80
+top3_voted_classes,99.44,0.29,98.20,100.00
+top3_nearest_records,99.17,0.35,97.80,100.00
+# samples with top1=98.2 and top3_voted_classes=98.8 exactly: 8 of 10000
+# samples with top1=98.2 and top3_nearest_records=98.8 exactly: 70 of 10000
