@@ -1,0 +1,17 @@
+# repro local, fixed src (commit 112d66e), ring 16384, scale 50, depth 21, 1 cloud, 3 queries per N, 16 threads
+Mon Dec  7 14:58:46 CST 2026
+local,fixed,16384,50,21,1.000000,100,1,2048,t_local_s_per_query,31.5689
+local,fixed,16384,50,21,1.000000,100,1,2048,t_local_s_per_record,0.315689
+local,fixed,16384,50,21,1.000000,100,1,2048,candidates_returned,100
+local,fixed,16384,50,21,1.000000,100,1,2048,candidate_bytes,1.15461e+09
+N=100 wall=105.92s maxrss=4246652kB
+local,fixed,16384,50,21,1.000000,200,1,2048,t_local_s_per_query,63.1612
+local,fixed,16384,50,21,1.000000,200,1,2048,t_local_s_per_record,0.315806
+local,fixed,16384,50,21,1.000000,200,1,2048,candidates_returned,200
+local,fixed,16384,50,21,1.000000,200,1,2048,candidate_bytes,2.30922e+09
+N=200 wall=211.46s maxrss=7660044kB
+local,fixed,16384,50,21,1.000000,500,1,2048,t_local_s_per_query,157.132
+local,fixed,16384,50,21,1.000000,500,1,2048,t_local_s_per_record,0.314265
+local,fixed,16384,50,21,1.000000,500,1,2048,candidates_returned,500
+local,fixed,16384,50,21,1.000000,500,1,2048,candidate_bytes,5.77306e+09
+N=500 wall=527.37s maxrss=17987128kB

@@ -110,3 +110,24 @@ target_link_libraries(test_quick_select_core PRIVATE
     ${OPENFHE_CORE_TARGET}
     ${OPENFHE_BINFHE_TARGET}
 )
+
+# --- Experiments (revision) ---
+add_executable(phase0_bench exp/phase0_bench.cpp)
+target_include_directories(phase0_bench BEFORE PRIVATE ${OPENFHE_INCLUDE_DIRS})
+target_link_libraries(phase0_bench PRIVATE
+    ${OPENFHE_PKE_TARGET}
+    ${OPENFHE_CORE_TARGET}
+    ${OPENFHE_BINFHE_TARGET}
+)
+
+find_package(OpenMP)
+add_executable(bitonic_B exp/bitonic_B.cpp)
+target_include_directories(bitonic_B BEFORE PRIVATE ${OPENFHE_INCLUDE_DIRS})
+target_link_libraries(bitonic_B PRIVATE
+    ${OPENFHE_PKE_TARGET}
+    ${OPENFHE_CORE_TARGET}
+    ${OPENFHE_BINFHE_TARGET}
+)
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(bitonic_B PRIVATE OpenMP::OpenMP_CXX)
+endif()
