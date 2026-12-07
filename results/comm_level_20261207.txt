@@ -1,0 +1,11 @@
+# ring=16384 scale=50 depth=21 HYBRID, records=100, scaling_technique=FLEXIBLEAUTOEXT
+# towers before any compression: distance=21 label=23
+# LevelReduce(label, 10 levels): towers 23 -> 23
+comm,towers_requested,towers_d,towers_y,bytes_d,bytes_y,bytes_per_candidate,max_err_d,max_err_y,failures,max_err_d_squared,t_compress_ms,t_reencrypt_ms
+comm,0,21,23,5510747,6035375,11546122,2.02055e-10,8.44331e-12,0,3.41116e-09,0.000167,47.1262
+comm,12,12,12,3149881,3149881,6299762,2.37449e-09,2.3942e-09,0,5.25775e-08,5.27113,19.3781
+comm,8,8,8,2100609,2100609,4201218,2.38559e-09,2.34194e-09,0,5.34674e-08,5.14684,8.65522
+comm,4,4,4,1051337,1051337,2102674,2.62689e-09,2.5979e-09,0,5.80547e-08,4.73142,6.67253
+comm,2,2,2,526693,526693,1053386,2.60499e-09,2.56804e-09,0,5.79077e-08,4.69774,5.99461
+comm,1,1,1,264371,264371,528742,2.68124e-09,2.58341e-09,0,-1,4.52962,5.1439
+wall=67.40s maxrss=1809936kB

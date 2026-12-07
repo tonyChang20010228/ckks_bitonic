@@ -1,6 +1,6 @@
 # 第 7 章實驗還原：git HEAD 程式在論文參數下的實際結果
 
-> **2026-12-07 更新：** PRE、RotSum、Bitonic、ArgMax 的修正已寫回 `src/` 與 `include/`（尚未 commit；本地過濾仍是占位程式）。下文提到「HEAD」指 git commit `931fed3` 的原始碼，各項實測描述的是寫回之前的狀態。替換前的未提交修改備份在 `backup_src_20261207/`。
+> **2026-12-07 更新：** PRE、RotSum、Bitonic、ArgMax 的修正已寫回 `src/` 與 `include/`（本機分支 `fix/core-pipeline` 的 commit `112d66e`，未推送；本地過濾仍是占位程式）。下文提到「HEAD」指 git commit `931fed3` 的原始碼，各項實測描述的是寫回之前的狀態。替換前的未提交修改備份在 `backup_src_20261207/`。
 
 環境：WSL Ubuntu-24.04（16 核、31 GB）、OpenFHE 1.4.2、論文參數 ring 16384 / scale 50 bit / depth 21 / 8192 slots，HEAD 的 `KeyManager`（BV 金鑰切換、`FirstModSize=60`、`HEStd_NotSet`）。資料：sklearn 內建 UCI optdigits 測試集（1797×64，除以 16）。
 測試程式：[exp/repro_ch7.cpp](../exp/repro_ch7.cpp)（HEAD 原始碼未改，只用 `#define private public` 取用私有函式），建置：[exp/repro_build.sh](../exp/repro_build.sh)。
@@ -10,7 +10,7 @@
 
 | 項目 | 論文第 7 章 | HEAD 實測 | 原始檔 |
 |---|---|---|---|
-| Encrypt→PRE→Decrypt（100 次零失敗） | 零失敗 | **10/10 失敗**（解碼錯誤或 NaN）。試過 ring 16384 的 depth 21/10/5、ring 32768 depth 38、傳入目的公鑰、BV digit size 25、先降到 2–20 個 tower，全部失敗；不經 PRE 的對照組誤差約 8e-12 | `results/repro_ch7_pre_check.txt` |
+| Encrypt→PRE→Decrypt（100 次零失敗） | 零失敗 | **10/10 失敗**（解碼錯誤或 NaN）。試過 ring 16384 的 depth 21/10/5、ring 32768 depth 38、傳入目的公鑰、BV digit size 25，全部失敗；不經 PRE 的對照組誤差約 8e-12（先前這裡還列了「先降到 2–20 個 tower」，**那項測試無效，已刪**：程式用的 `LevelReduce` 在此模式下不會降層，見「PRE 前壓縮」一節） | `results/repro_ch7_pre_check.txt` |
 | 距離誤差（平均絕對誤差 3.75e-11） | 3.75e-11 | HEAD 原樣：**平均 19.4**（最大 27.4）。原因是 `InnerProduct` 的 RotSum 對 `ct_mul` 而非累加中的 `ct_sum` 旋轉，只加到 slot 0,1,2,4,8,…；單元測試 `test_inner_product.cpp` 用的是正確寫法。改成旋轉 `ct_sum` 後：平均 8.4e-7、最大 2.3e-6，且每個 slot 都是同一個值 | `results/repro_ch7_dist_head.txt`、`results/repro_ch7_dist_rotfix.txt` |
 | 單雲時間對 N 線性 | R²>0.99 | 成立：每筆記錄約 0.77–0.80 s（N=10/20/40/80 → 8.0/15.4/31.3/61.0 s），N=1000 約 770 s。這個數字含 PRE | `results/repro_ch7_local_time.txt` |
 | 本地過濾輸出 K_out 筆 | 固定 K_out=2048 | 回傳 min(N,K_out) 筆：N=10/20/40/80 就回 10/20/40/80 筆，沒有過濾也沒有補齊 | 同上 |
@@ -162,6 +162,35 @@ ring 16384、scale 50、depth 21、單一雲、每個 N 3 個查詢、16 執行�
 - 範圍只有距離計算與兩個密文的 PRE。**不含**本地過濾（N ≤ K_out=2048，占位程式原樣通過）、Coordinator、加解密。
 - 記錄之間是依序處理（只有 OpenFHE 內部的多執行緒）。
 - 每個候選（距離＋標籤）11.55 MB。
+
+## PRE 前壓縮：候選密文能縮到多小（2026-12-07，[exp/comm_level.cpp](../exp/comm_level.cpp)）
+ring 16384、scale 50、depth 21、HYBRID、FLEXIBLEAUTOEXT。100 筆 Digits 記錄、1 個查詢。每朵雲先用 `cc->Compress` 丟掉多餘的 RNS tower，再重加密給 Coordinator。原始輸出：[results/comm_level_20261207.txt](../results/comm_level_20261207.txt)。
+
+| tower 數（距離／標籤） | 每個候選 | 相對不壓縮 | 解密最大誤差 | 失敗 | M=10、K_out=2048 的總量（**外推**） |
+|---|---|---|---|---|---|
+| 21／23（不壓縮，目前做法） | 11.55 MB | 1 | 2e-10 | 0/100 | 236 GB |
+| 12 | 6.30 MB | 1/1.8 | 2.4e-9 | 0/100 | 129 GB |
+| 8 | 4.20 MB | 1/2.7 | 2.4e-9 | 0/100 | 86 GB |
+| 4 | 2.10 MB | 1/5.5 | 2.6e-9 | 0/100 | 43 GB |
+| 2 | 1.05 MB | 1/11 | 2.6e-9 | 0/100 | 21.6 GB |
+| 1 | 0.53 MB | 1/22 | 2.7e-9 | 0/100 | 10.8 GB |
+
+- 解密誤差是對所有 slot 取最大值。tower ≥2 時另外在 Coordinator 金鑰下做一次平方，誤差 ≤6e-8，表示剩下的層可以用。
+- 壓縮每個候選約 5 ms；兩個密文的重加密從 47 ms 降到 6–19 ms。
+- **這只是傳輸大小，端到端還沒有省到。** tower 數−1 就是 Coordinator 剩下可用的層數，而一次比較交換要 11 層。現在的 Coordinator 沒有 bootstrapping，需要那些層，所以不能直接壓。壓到 1–2 層要等 Coordinator 能 bootstrapping（理論上 bootstrapping 的輸入本來就是低層密文，但這裡沒有實作也沒有測試），而且支援 bootstrapping 的參數會不同，大小要重量。
+- **更正：** `LevelReduce` 只在 `FIXEDMANUAL` 下有作用；本專案是 `FLEXIBLEAUTOEXT`，實測降 10 層後 tower 數仍是 23。`exp/repro_ch7.cpp` 的 `lr` 選項因此沒有作用，先前「BV 下降到 2–20 個 tower 仍失敗」的結論撤回（BV 搭配少量 tower 其實沒測過）。
+
+## 準確率：明文基準（2026-12-07，[exp/plain_accuracy.py](../exp/plain_accuracy.py)）
+**明文 k-NN，不是加密量測。** Digits、500 筆測試／1297 筆資料庫、k=5。原始輸出：[results/plain_accuracy_digits.txt](../results/plain_accuracy_digits.txt)。
+
+| 指標 | 稿件 | 100 組隨機切分：平均（最小–最大） |
+|---|---|---|
+| Top-1 | 98.2% | 98.43%（97.4–99.6） |
+| Top-3（得票前 3 名的類別） | 98.8% | 99.66%（98.8–100） |
+| Top-3（最近 3 筆的標籤） | 98.8% | 99.51%（98.6–100） |
+
+- Top-1 的 98.2% 在正常範圍內。Top-3 的 98.8% 偏低，落在隨機切分分布的最底端。
+- 100 組切分裡沒有一組同時得到 98.2% 和 98.8%（兩種 Top-3 定義都沒有）；另外試的 6 種常見固定切分也沒有。稿件沒寫切分方式和 Top-3 定義，所以不能說稿件的數字一定錯，只能說目前重現不出來。
 
 ## 還沒解決的事
 - **規模**：depth 52 只夠 L=4。論文規模（L 到數千）需要 bootstrapping，每次比較交換 11 層、階數 O(log²L)；plan B 的量測是每次比較交換約 3.2 次 bootstrap，所以 Coordinator 不可能直接排 M×K_out 筆，必須先由本地過濾把候選壓到很小。
