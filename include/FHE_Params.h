@@ -32,6 +32,11 @@ struct FHEParams {
     int k_nearest = 5;
     int k_out_local = 10;
     int num_classes = 3;
+
+    // Public range of the score ||x||^2 - 2<x,q>; the coordinator maps it to [0,1] before sorting.
+    // Must be set by the caller (score_hi > score_lo). Scores outside it give wrong results silently.
+    double score_lo = 0.0;
+    double score_hi = 0.0;
 };
 
 
@@ -67,4 +72,4 @@ using EncryptedRecordVector = std::vector<EncryptedRecord>;
 
 // 修正：PRE 鍵的 OpenFHE 類型。使用 EvalKey 替換 LPEKey
 // LPEKey 在某些 OpenFHE 版本中已被 EvalKey 取代，用於通用的評估金鑰（包含PRE）
-using ReEncryptionKey = EvalKey<Element>;
+using ReEncryptionKey = EvalKey<Element>;

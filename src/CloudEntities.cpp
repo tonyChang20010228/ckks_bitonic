@@ -1,5 +1,8 @@
 // src/CloudEntities.cpp
 #include "../include/CloudEntities.h"
+#include "../include/bitonic_fixed.h"
+#include "../include/sign_cmp.h"
+#include "../include/sign_stages.h"
 
 #include <chrono>
 #include <cmath>
@@ -67,7 +70,7 @@ Ciphertext<DCRTPoly> DataCloud::InnerProduct(const Ciphertext<DCRTPoly>& ct_x,
     // 2. RotSum: accumulate all slots
     auto ct_sum = ct_mul;
     for (int rotation : rot_list) {
-        auto ct_rotated = cc->EvalRotate(ct_mul, rotation);
+        auto ct_rotated = cc->EvalRotate(ct_sum, rotation);  // rotate the running sum, not ct_mul
         ct_sum          = cc->EvalAdd(ct_sum, ct_rotated);
     }
 
@@ -203,6 +206,8 @@ std::vector<EncryptedRecord> DataCloud::performLocalkNN(
               << std::endl;
 
     // 2. Local Top-k by homomorphic QuickSelect (placeholder)
+    std::cerr << "WARNING: the local filter in src/ is a placeholder: it returns the first K_out records "
+                 "regardless of distance. See README, section Status." << std::endl;
     int k_out = params.k_out_local;
     std::vector<EncryptedRecord> local_topk = HomomorphicQuickSelect(all_records, k_out);
 
@@ -428,112 +433,64 @@ void Coordinator::registerFinalReKey(const std::string& dest_id, const ReEncrypt
 }
 
 // --------------------------------------------------------
-// Coordinator::CompareSwap (Bitonic Sort 的基本操作) (Chapter 5.4.2)
-//   - return min(rec_i, rec_j) by distance
+// Coordinator::CompareSwap (Chapter 5.4.2)
+//   Returns {smaller, larger} by distance; labels follow their distance.
+//   Distances must lie in [0,1]. Costs 11 levels and throws if fewer remain
+//   (no bootstrapping here).
 // --------------------------------------------------------
-EncryptedRecord Coordinator::CompareSwap(const EncryptedRecord& rec_i,
-                                         const EncryptedRecord& rec_j) {
-    // 1. mask ≈ 1 if d_i < d_j
-    Ciphertext<DCRTPoly> ct_mask = ApproxLT(rec_i.ct_d, rec_j.ct_d);
-
-    // 2. 距離差值
-    auto ct_d_diff = cc->EvalSub(rec_j.ct_d, rec_i.ct_d);
-
-    // 對齊到 mask 的 level
-    usint target_lvl_diff = ct_mask->GetLevel();
-    auto  ct_d_diff_aligned =
-        cc->LevelReduce(ct_d_diff, nullptr, target_lvl_diff);  // 3-arg API
-
-    // 3. mask * (d_j - d_i)
-    auto ct_swap_diff = cc->EvalMult(ct_mask, ct_d_diff_aligned);
-    ct_swap_diff      = cc->Relinearize(ct_swap_diff);
-    ct_swap_diff      = cc->Rescale(ct_swap_diff);
-
-    // 4. 對齊 d_i、d_j 到 swap_diff level
-    usint lvl_swap = ct_swap_diff->GetLevel();
-    auto  ct_d_i_aligned =
-        cc->LevelReduce(rec_i.ct_d, nullptr, lvl_swap);  // 3-arg API
-    auto ct_d_j_aligned =
-        cc->LevelReduce(rec_j.ct_d, nullptr, lvl_swap);  // 3-arg API
-
-    // min distance: d_i + mask*(d_j - d_i)
-    EncryptedRecord result;
-    result.ct_d = cc->EvalAdd(ct_d_i_aligned, ct_swap_diff);
-
-    // --- label 同步交換 (one-hot) ---
-    auto ct_y_diff = cc->EvalSub(rec_j.ct_y, rec_i.ct_y);
-
-    usint target_lvl_y = ct_mask->GetLevel();
-    auto  ct_y_diff_aligned =
-        cc->LevelReduce(ct_y_diff, nullptr, target_lvl_y);  // 3-arg API
-
-    auto ct_swap_ydiff = cc->EvalMult(ct_mask, ct_y_diff_aligned);
-    ct_swap_ydiff      = cc->Relinearize(ct_swap_ydiff);
-    ct_swap_ydiff      = cc->Rescale(ct_swap_ydiff);
-
-    usint lvl_swap_y = ct_swap_ydiff->GetLevel();
-    auto  ct_y_i_aligned =
-        cc->LevelReduce(rec_i.ct_y, nullptr, lvl_swap_y);  // 3-arg API
-
-    result.ct_y = cc->EvalAdd(ct_y_i_aligned, ct_swap_ydiff);
-
-    return result;  // min(d_i,d_j), label synced
+std::pair<EncryptedRecord, EncryptedRecord> Coordinator::CompareSwap(const EncryptedRecord& rec_i,
+                                                                     const EncryptedRecord& rec_j) {
+    bitonicfx::Rec mn, mx;
+    bitonicfx::Cswap(cc, {rec_i.ct_d, rec_i.ct_y}, {rec_j.ct_d, rec_j.ct_y}, mn, mx, kCmpStages,
+                     params.mult_depth);
+    return {EncryptedRecord{mn.d, mn.y}, EncryptedRecord{mx.d, mx.y}};
 }
 
 // --------------------------------------------------------
 // Coordinator::BitonicTopK (Algorithm 7 - Global Top-k Selection)
+//   Input distances must be normalised into [0,1]. The list is padded to a power
+//   of two with dummies (distance 1, zero label) and fully sorted.
 // --------------------------------------------------------
 std::vector<EncryptedRecord> Coordinator::BitonicTopK(
     const std::vector<EncryptedRecord>& merged_candidates,
     int                                 k) {
-    std::vector<EncryptedRecord> sorted_array = merged_candidates;
-    int                          L_initial    = static_cast<int>(merged_candidates.size());
-
-    if (L_initial == 0 || k <= 0) {
+    if (merged_candidates.empty() || k <= 0) {
         return {};
     }
 
-    // 1. Padding to power-of-two length
-    int L_total = 1;
-    while (L_total < L_initial) {
-        L_total <<= 1;
+    std::vector<bitonicfx::Rec> v;
+    for (const auto& rec : merged_candidates) {
+        v.push_back({rec.ct_d, rec.ct_y});
     }
 
-    // 用「極大距離」的 dummy record 補到 2^m；這裡用簡單 placeholder (複製最後一筆)
-    if (!sorted_array.empty()) {
-        EncryptedRecord pad = sorted_array.back();
-        sorted_array.resize(static_cast<size_t>(L_total), pad);
+    size_t n = 1;
+    while (n < v.size()) {
+        n <<= 1;
     }
 
-    // 2. Bitonic sort network (simplified: we只更新前半部為 "min")
-    for (int k_len = 2; k_len <= L_total; k_len <<= 1) {
-        for (int j = k_len / 2; j > 0; j >>= 1) {
-            for (int i = 0; i < L_total; ++i) {
-                int l = i ^ j;
-                if (l > i) {
-                    bool direction_up = ((i & k_len) == 0);
-                    (void)direction_up;  // 現版只做 "min" 一個方向
-
-                    EncryptedRecord rec_min = CompareSwap(sorted_array[i], sorted_array[l]);
-                    sorted_array[i]         = rec_min;
-                    // sorted_array[l] 保持原樣 (未顯式寫入 max)
-                }
-            }
-        }
+    const size_t slots = cc->GetRingDimension() / 2;
+    while (v.size() < n) {
+        Plaintext pt_max  = cc->MakeCKKSPackedPlaintext(std::vector<double>(slots, 1.0));
+        Plaintext pt_zero = cc->MakeCKKSPackedPlaintext(std::vector<double>(slots, 0.0));
+        v.push_back({cc->Encrypt(pk_cloud, pt_max), cc->Encrypt(pk_cloud, pt_zero)});
     }
 
-    if (static_cast<int>(sorted_array.size()) > k) {
-        sorted_array.resize(static_cast<size_t>(k));
+    auto sorted = bitonicfx::Sort(cc, std::move(v), kCmpStages, params.mult_depth);
+
+    std::vector<EncryptedRecord> topk;
+    for (size_t i = 0; i < sorted.size() && i < static_cast<size_t>(k); ++i) {
+        topk.push_back({sorted[i].d, sorted[i].y});
     }
 
     std::cout << "Coordinator: Bitonic Sort completed. Global Top-" << k << " selected."
               << std::endl;
-    return sorted_array;
+    return topk;
 }
 
 // --------------------------------------------------------
 // Coordinator::ParallelTreeArgMax (Algorithm 8)
-//   - Given ct_votes (packed k-NN votes), compute argmax in encrypted form.
+//   votes in slots 0..C-1 (integers 0..k), all other slots 0
+//   -> one-hot vector of the winning class (ties -> lowest index).
 // --------------------------------------------------------
 Ciphertext<DCRTPoly> Coordinator::ParallelTreeArgMax(
     const Ciphertext<DCRTPoly>& ct_votes,
@@ -541,43 +498,11 @@ Ciphertext<DCRTPoly> Coordinator::ParallelTreeArgMax(
     if (num_classes <= 1) {
         return ct_votes;
     }
-
-    Ciphertext<DCRTPoly> ct_candidates = ct_votes;
-
-    int N_rounds = static_cast<int>(std::ceil(std::log2(num_classes)));
-
-    for (int t = 0; t < N_rounds; ++t) {
-        int rotation_offset = (1 << t);
-
-        auto ct_rotated = cc->EvalRotate(ct_candidates, rotation_offset);
-
-        // mask ≈ 1 if candidates < rotated
-        auto ct_mask = ApproxLT(ct_candidates, ct_rotated);
-
-        // diff = A - B
-        auto ct_diff = cc->EvalSub(ct_candidates, ct_rotated);
-
-        // 對齊 diff 到 mask level
-        usint target_lvl = ct_mask->GetLevel();
-        auto  ct_diff_aligned =
-            cc->LevelReduce(ct_diff, nullptr, target_lvl);  // 3-arg API
-
-        // mask * diff
-        auto ct_masked_diff = cc->EvalMult(ct_mask, ct_diff_aligned);
-        ct_masked_diff      = cc->Relinearize(ct_masked_diff);
-        ct_masked_diff      = cc->Rescale(ct_masked_diff);
-
-        // Max(A,B) = A - mask*(A-B)
-        usint lvl_masked = ct_masked_diff->GetLevel();
-        auto  ct_candidates_aligned =
-            cc->LevelReduce(ct_candidates, nullptr, lvl_masked);  // 3-arg API
-
-        ct_candidates = cc->EvalSub(ct_candidates_aligned, ct_masked_diff);
-
-        std::cout << "ParallelTreeArgMax: Round " << (t + 1) << " finished." << std::endl;
+    if ((params.k_nearest + 1) * kSignGap > 0.5) {
+        throw std::runtime_error("ArgMax Error: k is too large for the sign polynomial's resolution.");
     }
-
-    return ct_candidates;
+    return onehot::OneHotArgMax(cc, ct_votes, num_classes, params.k_nearest, kSignStages,
+                                cc->GetRingDimension() / 2);
 }
 
 // --------------------------------------------------------
@@ -599,33 +524,34 @@ Ciphertext<DCRTPoly> Coordinator::aggregateAndVote(
         throw std::runtime_error("Coordinator Error: No candidates from any cloud.");
     }
 
-    // 2. Global Top-k selection
-    int k = params.k_nearest;
-    auto global_topk = BitonicTopK(merged_candidates, k);
+    // 2. Map scores from the public range [score_lo, score_hi] to [0,1]
+    if (!(params.score_hi > params.score_lo)) {
+        throw std::runtime_error("Coordinator Error: FHEParams::score_lo / score_hi are not set.");
+    }
+    const double inv = 1.0 / (params.score_hi - params.score_lo);
+    for (auto& rec : merged_candidates) {
+        rec.ct_d = cc->EvalAdd(cc->EvalMult(rec.ct_d, inv), -params.score_lo * inv);
+    }
 
-    // 3. Homomorphic voting over labels (one-hot packed vectors)
+    // 3. Global Top-k selection
+    auto global_topk = BitonicTopK(merged_candidates, params.k_nearest);
+
+    // 4. Homomorphic voting over labels (one-hot packed vectors)
     Ciphertext<DCRTPoly> ct_votes = global_topk[0].ct_y;
     for (size_t i = 1; i < global_topk.size(); ++i) {
         ct_votes = cc->EvalAdd(ct_votes, global_topk[i].ct_y);
     }
 
-    // 4. Parallel tree ArgMax to get winning class one-hot
-    int num_classes = params.num_classes;
-    auto ct_y_final = ParallelTreeArgMax(ct_votes, num_classes);
+    // 5. ArgMax -> one-hot class vector
+    auto ct_y_final = ParallelTreeArgMax(ct_votes, params.num_classes);
 
-    // 5. Final PRE to querist
+    // 6. Final PRE to querist
     if (!rk_final_map.count(querist_id)) {
         throw std::runtime_error(
             "Coordinator Error: Final PRE Key to Querist not registered!");
     }
 
-    ReEncryptionKey rk_final = rk_final_map.at(querist_id);
-
-    // 真正 PRE:
-    Ciphertext<DCRTPoly> ct_y_final_Q = cc->ReEncrypt(ct_y_final, rk_final);
-
-    // skeleton: 暫時不做 re-encrypt
-    // Ciphertext<DCRTPoly> ct_y_final_Q = ct_y_final;
+    Ciphertext<DCRTPoly> ct_y_final_Q = cc->ReEncrypt(ct_y_final, rk_final_map.at(querist_id));
 
     std::cout << "Coordinator: Aggregation complete. Result re-encrypted for Querist."
               << std::endl;

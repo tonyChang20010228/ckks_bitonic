@@ -77,7 +77,8 @@ private:
 
     // --- 核心 FHE 輔助函數 (Multi-Cloud) ---
     // CompareSwap (Chapter 5.4.2)
-    EncryptedRecord CompareSwap(const EncryptedRecord& rec_i, const EncryptedRecord& rec_j);
+    // returns {smaller, larger}; distances in [0,1]
+    std::pair<EncryptedRecord, EncryptedRecord> CompareSwap(const EncryptedRecord& rec_i, const EncryptedRecord& rec_j);
     
     // Bitonic Sort (Algorithm 7) (Chapter 5.4.2)
     std::vector<EncryptedRecord> BitonicTopK(const std::vector<EncryptedRecord>& merged_candidates, int k);
@@ -95,4 +96,4 @@ public:
     Ciphertext<DCRTPoly> aggregateAndVote(
         const std::map<std::string, std::vector<EncryptedRecord>>& multi_cloud_candidates,
         const std::string& querist_id);
-};
+};
