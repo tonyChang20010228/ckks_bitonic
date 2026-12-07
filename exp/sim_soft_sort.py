@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """How often does the approximate comparator change the coordinator's answer? PLAINTEXT model, no CKKS noise.
 
-Same bitonic network, comparator polynomial (include/sign_cmp.h) and one-hot ArgMax polynomial
-(include/sign_stages.h) as the coordinator. Each trial: L random Digits records as the merged
-candidates, one other record as the query, k=3, public score range as in exp/boot_coord.cpp.
+Same bitonic network and one-hot ArgMax polynomial (include/sign_stages.h) as the coordinator,
+repeated for every comparator design in results/sign_design.json (made by exp/sign_design.py).
+Each trial: L random Digits records as the merged candidates, one other record as the query,
+k=3, public score range as in exp/boot_coord.cpp. All designs see the same trials.
 """
+import json
 import pathlib
 import re
 
@@ -69,13 +71,18 @@ def main():
     sub = sq[::3, None] - 2 * X[::3] @ X[::3].T
     lo, hi = sub.min(), sub.max()
     lo, hi = lo - 0.01 * (hi - lo), hi + 0.01 * (hi - lo)
-    cmp_polys = stages("sign_cmp.h", "kCmpStages")
     sign_polys = stages("sign_stages.h", "kSignStages")
+    designs = json.loads((ROOT / "results" / "sign_design.json").read_text())
+    current = stages("sign_cmp.h", "kCmpStages")
+    in_use = [name for name, des in designs.items() if len(des["stages"]) == len(current)
+              and all(np.array_equal(s["coef"], c) for s, c in zip(des["stages"], current))]
 
     print("# PLAINTEXT model of the encrypted coordinator (not an encrypted measurement)")
     print(f"# digits, k={K}, classes={C}, trials={TRIALS} per row, seed 1")
     print("# control = the same ArgMax polynomial fed with the votes of an exact sort")
-    print("L,wrong_label_pct,control_wrong_label_pct,output_not_clean_onehot_pct,max_score_err_mean,max_score_err_worst")
+    print(f"# design = gap_error; comparator in include/sign_cmp.h now: {', '.join(in_use) or 'none of these'}")
+    print("design,levels_per_cswap,L,wrong_label_pct,control_wrong_label_pct,output_not_clean_onehot_pct,"
+          "max_score_err_mean,max_score_err_worst")
     rng = np.random.default_rng(1)
     for L in (8, 16, 32):
         idx = np.array([rng.choice(len(labels), L + 1, replace=False) for _ in range(TRIALS)])
@@ -86,14 +93,15 @@ def main():
         order = np.argsort(d, axis=1, kind="stable")
         exact_votes = np.take_along_axis(y, order[:, :K, None], axis=1).sum(axis=1)
         expected = exact_votes.argmax(axis=1)  # ties -> lowest class
-        sd, sy = soft_sort(d, y, cmp_polys)
-        out = onehot_argmax(sy[:, :K].sum(axis=1), sign_polys)
-        wrong = out.argmax(axis=1) != expected
-        dirty = np.abs(out - np.eye(C)[expected]).max(axis=1) >= 0.1
-        err = np.abs(sd - np.take_along_axis(d, order, axis=1)).max(axis=1)
         control = onehot_argmax(exact_votes, sign_polys).argmax(axis=1) != expected
-        print(f"{L},{100 * wrong.mean():.2f},{100 * control.mean():.2f},{100 * dirty.mean():.2f},"
-              f"{err.mean():.4f},{err.max():.4f}")
+        for name, des in designs.items():
+            sd, sy = soft_sort(d, y, [np.array(s["coef"]) for s in des["stages"]])
+            out = onehot_argmax(sy[:, :K].sum(axis=1), sign_polys)
+            wrong = out.argmax(axis=1) != expected
+            dirty = np.abs(out - np.eye(C)[expected]).max(axis=1) >= 0.1
+            err = np.abs(sd - np.take_along_axis(d, order, axis=1)).max(axis=1)
+            print(f"{name},{des['levels'] + 1},{L},{100 * wrong.mean():.2f},{100 * control.mean():.2f},"
+                  f"{100 * dirty.mean():.2f},{err.mean():.4f},{err.max():.4f}", flush=True)
 
 
 if __name__ == "__main__":

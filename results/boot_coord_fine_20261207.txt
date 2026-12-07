@@ -1,0 +1,19 @@
+# exp/boot_coord.cpp with the fine comparator, 16 threads
+## sort 3 fine
+exit=0
+# mode=sort ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.003_0.01 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=4.87809
+boot,sort,trial=0,min_gap=0.016767,max_score_err=0.00115209,labels_in_right_place=8/8,plaintext_model_places=8/8,max_diff_encrypted_vs_model=3.71595e-05,bootstraps=64,time_s=168.059,wrong:
+boot,sort,trial=1,min_gap=0.000604394,max_score_err=0.000850612,labels_in_right_place=8/8,plaintext_model_places=8/8,max_diff_encrypted_vs_model=0.00298451,bootstraps=64,time_s=167.751,wrong:
+boot,sort,trial=2,min_gap=0.00340796,max_score_err=0.00175516,labels_in_right_place=8/8,plaintext_model_places=8/8,max_diff_encrypted_vs_model=0.000224076,bootstraps=64,time_s=166.517,wrong:
+wall=524.38s maxrss=11785176kB
+## e2e 6 fine
+exit=0
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.003_0.01 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=4.93048
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00143593,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=67,cloud_s=10.4984,coordinator_s=179.192
+boot,e2e,query=1,expected=3,got=3,max_dev_from_onehot=0.000743252,gap_k_to_k+1=0.00870751,min_gap=0.00171697,bootstraps=67,cloud_s=7.65906,coordinator_s=179.896
+boot,e2e,query=2,expected=5,got=5,max_dev_from_onehot=0.00306159,gap_k_to_k+1=0.028698,min_gap=0.0020849,bootstraps=67,cloud_s=7.78371,coordinator_s=180.272
+boot,e2e,query=3,expected=3,got=3,max_dev_from_onehot=0.00200352,gap_k_to_k+1=0.0020849,min_gap=0.0020849,bootstraps=67,cloud_s=7.59346,coordinator_s=180.896
+boot,e2e,query=4,expected=5,got=5,max_dev_from_onehot=0.00323946,gap_k_to_k+1=0.0152075,min_gap=0.000858487,bootstraps=67,cloud_s=7.31993,coordinator_s=179.204
+boot,e2e,query=5,expected=5,got=5,max_dev_from_onehot=0.00150471,gap_k_to_k+1=0.0423111,min_gap=0.00858487,bootstraps=67,cloud_s=7.68585,coordinator_s=180.175
+boot,e2e,label_agreement=6/6
+wall=1171.53s maxrss=12586856kB

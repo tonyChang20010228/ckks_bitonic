@@ -1,6 +1,7 @@
 // exp/boot_coord.cpp
 // Coordinator with bootstrapping (FHEParams::boot_slots), using the src/ classes.
-// Usage: boot_coord <check|sort|e2e> <digits.csv> [repeats]
+// Usage: boot_coord <check|sort|e2e> <digits.csv> [repeats] [fine]
+//   "fine" selects the finer comparator (FHEParams::fine_comparator).
 //   check : encrypt under a cloud -> compress to 2 towers -> PRE -> bootstrap, compare with the plaintext
 //           (a ciphertext that still has many levels is returned unchanged by EvalBootstrap, so
 //            without the compression nothing would be tested)
@@ -29,6 +30,7 @@
 #undef private
 #undef protected
 #include "../include/sign_cmp.h"
+#include "../include/sign_cmp_fine.h"
 
 using Clock = std::chrono::steady_clock;
 static double secs(Clock::time_point a) { return std::chrono::duration<double>(Clock::now() - a).count(); }
@@ -44,6 +46,7 @@ int main(int argc, char** argv) {
     }
     const std::string mode = argv[1];
     const int repeats = argc > 3 ? std::stoi(argv[3]) : 3;
+    const bool fine = argc > 4 && std::string(argv[4]) == "fine";
 
     std::vector<std::vector<double>> X;
     std::vector<int> y;
@@ -77,6 +80,7 @@ int main(int argc, char** argv) {
         params.k_nearest = K;
         params.k_out_local = PER_CLOUD;
         params.num_classes = C;
+        params.fine_comparator = fine;
         {  // public score range, as in exp/repro_ch7.cpp
             double lo = 1e300, hi = -1e300;
             for (size_t a = 0; a < X.size(); a += 3)
@@ -104,7 +108,8 @@ int main(int argc, char** argv) {
         Coordinator coord(cc, params, km.getPublicKey("Coordinator"), "Coordinator");
         coord.registerFinalReKey("Querist", km.generateReKey("Coordinator", "Querist"));
         std::cout << "# mode=" << mode << " ring=32768 scale=59 depth=" << params.mult_depth << " after=" << kAfter
-                  << " boot_slots=" << kBootSlots << " NOT-128-bit-secure, score range [" << params.score_lo << ","
+                  << " boot_slots=" << kBootSlots << " comparator=" << (fine ? "0.003_0.01" : "0.01_0.05")
+                  << " NOT-128-bit-secure, score range [" << params.score_lo << ","
                   << params.score_hi << "], keygen_s=" << secs(t0) << std::endl;
 
         auto enc = [&](const std::string& id, const std::vector<double>& v) {
@@ -180,7 +185,7 @@ int main(int argc, char** argv) {
                             const int hi = lo ^ j;
                             if (hi <= lo) continue;
                             double z = md[lo] - md[hi];
-                            for (const auto& st : kCmpStages) {
+                            for (const auto& st : fine ? kCmpFineStages : kCmpStages) {
                                 double p = 0, zp = z;
                                 for (double c : st) {
                                     p += c * zp;

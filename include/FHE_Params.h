@@ -45,6 +45,11 @@ struct FHEParams {
     //    a power of two >= 2 * num_classes. Otherwise the refresh silently corrupts it.
     uint32_t boot_slots = 0;
     std::vector<uint32_t> boot_level_budget = {4, 4};
+
+    // Comparator of the coordinator's sort. false: gap 0.01, error 0.05, 11 levels per compare-swap.
+    // true: gap 0.003, error 0.01, 13 levels, about 4x fewer labels differing from exact k-NN in the
+    // plaintext model (exp/sim_soft_sort.py). Needs 13 levels after a bootstrap, or a deeper chain.
+    bool fine_comparator = false;
 };
 
 

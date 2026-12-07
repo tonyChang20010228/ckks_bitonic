@@ -2,6 +2,7 @@
 #include "../include/CloudEntities.h"
 #include "../include/bitonic_fixed.h"
 #include "../include/sign_cmp.h"
+#include "../include/sign_cmp_fine.h"
 #include "../include/sign_stages.h"
 
 #include <chrono>
@@ -457,14 +458,14 @@ void Coordinator::Refresh(Ciphertext<DCRTPoly>& ct, uint32_t need) {
 // --------------------------------------------------------
 // Coordinator::CompareSwap (Chapter 5.4.2)
 //   Returns {smaller, larger} by distance; labels follow their distance.
-//   Distances must lie in [0,1]. Costs 11 levels and throws if fewer remain
-//   (no bootstrapping here).
+//   Distances must lie in [0,1]. Costs 11 levels (13 with params.fine_comparator)
+//   and throws if fewer remain (no bootstrapping here).
 // --------------------------------------------------------
 std::pair<EncryptedRecord, EncryptedRecord> Coordinator::CompareSwap(const EncryptedRecord& rec_i,
                                                                      const EncryptedRecord& rec_j) {
     bitonicfx::Rec mn, mx;
-    bitonicfx::Cswap(cc, {rec_i.ct_d, rec_i.ct_y}, {rec_j.ct_d, rec_j.ct_y}, mn, mx, kCmpStages,
-                     params.mult_depth);
+    bitonicfx::Cswap(cc, {rec_i.ct_d, rec_i.ct_y}, {rec_j.ct_d, rec_j.ct_y}, mn, mx,
+                     params.fine_comparator ? kCmpFineStages : kCmpStages, params.mult_depth);
     return {EncryptedRecord{mn.d, mn.y}, EncryptedRecord{mx.d, mx.y}};
 }
 
@@ -501,7 +502,8 @@ std::vector<EncryptedRecord> Coordinator::BitonicTopK(
     if (params.boot_slots) {
         refresh = [this](Ciphertext<DCRTPoly>& ct, uint32_t need) { Refresh(ct, need); };
     }
-    auto sorted = bitonicfx::Sort(cc, std::move(v), kCmpStages, params.mult_depth, nullptr, refresh);
+    auto sorted = bitonicfx::Sort(cc, std::move(v), params.fine_comparator ? kCmpFineStages : kCmpStages,
+                                  params.mult_depth, nullptr, refresh);
 
     std::vector<EncryptedRecord> topk;
     for (size_t i = 0; i < sorted.size() && i < static_cast<size_t>(k); ++i) {
