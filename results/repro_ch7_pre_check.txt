@@ -1,0 +1,40 @@
+# first failure: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+pre,pre,16384,50,21,1.000000,2,1,2048,pre_trials,10
+pre,pre,16384,50,21,1.000000,2,1,2048,pre_decode_failures,10
+pre,pre,16384,50,21,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,pre,16384,50,21,1.000000,2,1,2048,control_no_pre_max_abs_err,0
+# first failure: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+pre,pre,16384,50,10,1.000000,2,1,2048,pre_trials,10
+pre,pre,16384,50,10,1.000000,2,1,2048,pre_decode_failures,10
+pre,pre,16384,50,10,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,pre,16384,50,10,1.000000,2,1,2048,control_no_pre_max_abs_err,0
+# first failure: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+pre,pre,16384,50,5,1.000000,2,1,2048,pre_trials,10
+pre,pre,16384,50,5,1.000000,2,1,2048,pre_decode_failures,10
+pre,pre,16384,50,5,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,pre,16384,50,5,1.000000,2,1,2048,control_no_pre_max_abs_err,0
+# first failure: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+pre,pre,32768,45,38,1.000000,2,1,2048,pre_trials,10
+pre,pre,32768,45,38,1.000000,2,1,2048,pre_decode_failures,10
+pre,pre,32768,45,38,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,pre,32768,45,38,1.000000,2,1,2048,control_no_pre_max_abs_err,0
+# first bad run: nonfinite=1 max_err=0
+pre,prepk,16384,50,21,1.000000,2,1,2048,pre_trials,10
+pre,prepk,16384,50,21,1.000000,2,1,2048,pre_decode_failures,10
+pre,prepk,16384,50,21,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,prepk,16384,50,21,1.000000,2,1,2048,control_no_pre_max_abs_err,7.92910182e-12
+# first failure: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+pre,prepk,16384,50,10,1.000000,2,1,2048,pre_trials,10
+pre,prepk,16384,50,10,1.000000,2,1,2048,pre_decode_failures,10
+pre,prepk,16384,50,10,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,prepk,16384,50,10,1.000000,2,1,2048,control_no_pre_max_abs_err,0
+# first failure: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+pre,prepk,16384,50,5,1.000000,2,1,2048,pre_trials,10
+pre,prepk,16384,50,5,1.000000,2,1,2048,pre_decode_failures,10
+pre,prepk,16384,50,5,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,prepk,16384,50,5,1.000000,2,1,2048,control_no_pre_max_abs_err,0
+# first bad run: nonfinite=1 max_err=0
+pre,prepk,32768,45,38,1.000000,2,1,2048,pre_trials,10
+pre,prepk,32768,45,38,1.000000,2,1,2048,pre_decode_failures,10
+pre,prepk,32768,45,38,1.000000,2,1,2048,pre_max_abs_err_ok_runs,0
+pre,prepk,32768,45,38,1.000000,2,1,2048,control_no_pre_max_abs_err,5.847521911e-10

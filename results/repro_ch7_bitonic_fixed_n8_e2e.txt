@@ -1,0 +1,42 @@
+### bitonic n=8 ring32768 scale45 depth70
+bitonic,bit8,32768,45,70,trials,3
+bitonic,bit8,32768,45,70,exceptions,0
+bitonic,bit8,32768,45,70,compare_swaps_per_sort,24
+bitonic,bit8,32768,45,70,levels_per_cswap,11
+bitonic,bit8,32768,45,70,max_level_after_sort,66
+bitonic,bit8,32768,45,70,max_dist_err_vs_sorted_truth,0.0111677
+bitonic,bit8,32768,45,70,label_position_ok_pct_when_gap_gt_0.02,100
+bitonic,bit8,32768,45,70,t_sort_s,72.3459
+RSS_kb=8901100 wall_s=240.28
+### e2e FIXED bitonic+onehot, M=2 N=2 (L=4) k=1 ring32768 scale45 depth52, 6 queries
+score range [-23.4099,8.44117]
+# q0 ref_label=7 got_label=7 out[0..11]=-0.00183716 3.05386e-06 -5.00085e-09 -1.64176e-10 2.0128e-11 -1.70927e-10 -2.72841e-10 1.01636 -1.02089e-10 6.8364e-11 -2.6259e-11 -1.74774e-10 
+# q1 ref_label=9 got_label=9 out[0..11]=-0.00122113 2.03009e-06 -2.91595e-09 3.41588e-10 -1.14437e-09 7.35706e-10 -9.21562e-10 1.16676e-09 8.19986e-11 1.00888 4.65014e-10 -1.06702e-11 
+# q2 ref_label=6 got_label=6 out[0..11]=-0.00182754 3.03779e-06 -5.16207e-09 -1.22695e-10 -8.57136e-11 -7.6657e-11 1.0155 -1.17834e-11 -2.30663e-10 4.94667e-11 2.38437e-11 1.78988e-10 
+# q3 ref_label=7 got_label=7 out[0..11]=-0.00146292 2.43372e-06 -5.42784e-09 1.79106e-10 7.38265e-10 7.25634e-10 -1.83454e-09 1.01188 -2.15452e-09 -6.90855e-10 -3.78108e-10 -7.36272e-10 
+# q4 ref_label=6 got_label=6 out[0..11]=-0.00183675 3.05299e-06 -5.12454e-09 1.53372e-10 -9.67777e-11 1.81627e-10 1.01555 -1.88858e-10 -2.00008e-10 1.6252e-11 4.39024e-11 -1.07949e-10 
+# q5 ref_label=7 got_label=7 out[0..11]=-0.00177993 2.95842e-06 -5.17068e-09 9.60097e-11 -1.37966e-10 2.43935e-10 -1.55087e-10 1.01566 1.94891e-10 2.6126e-10 2.13627e-12 -2.38375e-11 
+e2e,e2efix,32768,45,52,queries_ok,6
+e2e,e2efix,32768,45,52,queries_requested,6
+e2e,e2efix,32768,45,52,t_cloud_side_s_per_query,5.26219
+e2e,e2efix,32768,45,52,t_coordinator_s_per_query,31.8558
+e2e,e2efix,32768,45,52,t_total_s_per_query,37.3281
+e2e,e2efix,32768,45,52,label_agreement_pct,100
+e2e,e2efix,32768,45,52,cloud_to_coord_bytes_per_query,2.22401e+08
+RSS_kb=6960708 wall_s=237.38
+### e2e FIXED bitonic+onehot, M=2 N=2 (L=4) k=3 ring32768 scale45 depth52, 6 queries
+score range [-23.4099,8.44117]
+# q0 ref_label=7 got_label=7 out[0..11]=-1.03418e-06 -3.78457e-10 4.62846e-10 1.66256e-10 3.69878e-11 6.05654e-11 0.000979404 1.00391 -7.79334e-10 4.41775e-11 -5.53552e-10 -1.70792e-10 
+# q1 ref_label=6 got_label=6 out[0..11]=-7.99308e-10 -1.29259e-10 -8.54452e-11 -1.01919e-11 8.49778e-12 -3.20662e-11 1.00616 -0.00166617 -2.15198e-11 -1.24674e-06 -1.63244e-10 -6.59055e-12 
+# q2 ref_label=6 got_label=6 out[0..11]=3.73324e-10 1.91614e-09 7.56772e-10 4.66892e-10 6.97386e-10 -5.08372e-11 0.995662 0.000488238 -1.54049e-10 7.17085e-07 1.45864e-09 6.60967e-10 
+# q3 ref_label=6 got_label=6 out[0..11]=2.23495e-10 -2.47526e-10 -4.38091e-10 -5.1817e-11 -6.52549e-10 2.59979e-10 0.993247 0.00134658 9.0813e-10 -5.07905e-08 1.09042e-09 1.31518e-09 
+# q4 ref_label=7 got_label=7 out[0..11]=-7.54106e-07 -7.62318e-10 3.34104e-10 -3.39252e-10 3.54881e-10 -5.05944e-10 0.00145174 1.00597 -1.66647e-10 1.92652e-10 1.08838e-10 -1.27656e-10 
+# q5 ref_label=7 got_label=7 out[0..11]=-1.31468e-06 -1.91758e-09 1.21459e-09 -2.82521e-10 1.57573e-09 -2.4905e-10 0.000930188 1.00519 -4.85676e-10 -1.10051e-09 3.92576e-10 -3.61017e-10 
+e2e,e2efix,32768,45,52,queries_ok,6
+e2e,e2efix,32768,45,52,queries_requested,6
+e2e,e2efix,32768,45,52,t_cloud_side_s_per_query,6.25714
+e2e,e2efix,32768,45,52,t_coordinator_s_per_query,32.3832
+e2e,e2efix,32768,45,52,t_total_s_per_query,38.8605
+e2e,e2efix,32768,45,52,label_agreement_pct,100
+e2e,e2efix,32768,45,52,cloud_to_coord_bytes_per_query,2.22401e+08
+RSS_kb=7049928 wall_s=246.71

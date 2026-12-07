@@ -1,0 +1,5 @@
+### qs_filter n=64 T=16 Kt=16 kcap=32 k=5 ring=16384 scale=50 depth=39 sharpen=6 dd=cmp dc=sign de=eq compact=0 levels_mask=37 levels_total=37
+query,0,pass1_s,678.457,pass2_s,745.321,level_m,36,level_c,19,kept_plain,27,ambiguous,50,max_mask_err_unamb,4.04121e-13,plain_topk_in_mask,1
+summary,queries,1,mean_pass1_s,678.457,mean_pass2_s,745.321,max_mask_err_unamb,4.04121e-13,plain_topk_in_mask_pct,100
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:33.30
+	Maximum resident set size (kbytes): 3535636

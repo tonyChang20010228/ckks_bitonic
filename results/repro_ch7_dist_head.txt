@@ -1,0 +1,9 @@
+dist,head,16384,50,21,level_d,2
+# sample t=0 truth=-6.1875 dec_slot0=18.3516 dec_slot7=18.0156
+# sample t=1 truth=-8.35938 dec_slot0=11.8984 dec_slot7=11.9609
+# sample t=2 truth=-6.26172 dec_slot0=14.5039 dec_slot7=13.3164
+dist,head,16384,50,21,trials,20
+dist,head,16384,50,21,avg_abs_err_slot0,19.4078
+dist,head,16384,50,21,max_abs_err_slot0,27.4297
+dist,head,16384,50,21,max_rel_err_slot0,6.08359
+dist,head,16384,50,21,avg_abs_err_slot7,19.6125

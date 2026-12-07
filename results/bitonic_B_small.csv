@@ -1,0 +1,3 @@
+n,real,k,iters,slots,ring,secure,threads,stages,cswaps,levels_per_cswap,bootstraps,time_s,topk_set_ok_pct,topk_order_ok_pct,max_dist_err_topk
+8,8,3,3,64,32768,0,8,6,24,7,16,56.7665,0,0,0.174884
+8,8,3,4,64,32768,0,8,6,24,9,48,154.814,1.5625,1.5625,0.122225

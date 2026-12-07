@@ -1,0 +1,27 @@
+### argmax C=10 k=1 ring16384 scale50 depth21 trials=100
+argmax,onehot_k1,16384,50,21,trials,100
+argmax,onehot_k1,16384,50,21,exceptions,0
+argmax,onehot_k1,16384,50,21,class_correct_pct,100
+argmax,onehot_k1,16384,50,21,max_abs_dev_from_onehot_all_slots,0.0150856
+argmax,onehot_k1,16384,50,21,winner_value_mean,1.01388
+argmax,onehot_k1,16384,50,21,winner_value_min,1.01287
+argmax,onehot_k1,16384,50,21,levels_consumed,13
+argmax,onehot_k1,16384,50,21,t_argmax_s,2.73526
+### argmax C=10 k=5 ring16384 scale50 depth21 trials=100
+argmax,onehot_k5,16384,50,21,trials,100
+argmax,onehot_k5,16384,50,21,exceptions,0
+argmax,onehot_k5,16384,50,21,class_correct_pct,100
+argmax,onehot_k5,16384,50,21,max_abs_dev_from_onehot_all_slots,0.0127745
+argmax,onehot_k5,16384,50,21,winner_value_mean,0.998435
+argmax,onehot_k5,16384,50,21,winner_value_min,0.987225
+argmax,onehot_k5,16384,50,21,levels_consumed,13
+argmax,onehot_k5,16384,50,21,t_argmax_s,2.77318
+### argmax C=10 k=10 ring16384 scale50 depth21 trials=100
+argmax,onehot_k10,16384,50,21,trials,100
+argmax,onehot_k10,16384,50,21,exceptions,0
+argmax,onehot_k10,16384,50,21,class_correct_pct,100
+argmax,onehot_k10,16384,50,21,max_abs_dev_from_onehot_all_slots,0.015875
+argmax,onehot_k10,16384,50,21,winner_value_mean,0.988993
+argmax,onehot_k10,16384,50,21,winner_value_min,0.984125
+argmax,onehot_k10,16384,50,21,levels_consumed,13
+argmax,onehot_k10,16384,50,21,t_argmax_s,2.68906

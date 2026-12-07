@@ -1,0 +1,57 @@
+### tau_inv=1.0
+unit,tau1.0,16384,50,21,t_inner_product_s,0.860826
+unit,tau1.0,16384,50,21,level_after_ip,1
+unit,tau1.0,16384,50,21,t_approxlt_s,0.279525
+unit,tau1.0,16384,50,21,level_after_approxlt,8
+unit,tau1.0,16384,50,21,approxlt_out_0.10_lt_0.05,0.443902
+unit,tau1.0,16384,50,21,approxlt_out_0.05_lt_0.10,0.556098
+unit,tau1.0,16384,50,21,t_reencrypt_s,0.125606
+unit,tau1.0,16384,50,21,ct_bytes_fresh,6.0327e+06
+unit,tau1.0,16384,50,21,ct_bytes_after_reenc,6.03312e+06
+# PRE decrypt failed: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+unit,tau1.0,16384,50,21,reenc_decrypt_err,-1
+unit,tau1.0,16384,50,21,t_compareswap_s,0.420329
+unit,tau1.0,16384,50,21,level_after_cswap_1,9
+unit,tau1.0,16384,50,21,level_after_cswap_2,18
+unit,tau1.0,16384,50,21,d_value_after_cswap_2,0.234751
+unit,tau1.0,16384,50,21,level_after_cswap_3,21
+unit,tau1.0,16384,50,21,d_value_after_cswap_3,0.217979
+# cswap chain failed at step 4: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/core/include/lattice/hal/default/dcrtpoly-impl.h:l.695:DropLastElement(): DropLastElement: Removing last element of DCRTPoly renders it invalid.
+### tau_inv=8.0
+unit,tau8.0,16384,50,21,t_inner_product_s,0.94192
+unit,tau8.0,16384,50,21,level_after_ip,1
+unit,tau8.0,16384,50,21,t_approxlt_s,0.331034
+unit,tau8.0,16384,50,21,level_after_approxlt,8
+unit,tau8.0,16384,50,21,approxlt_out_0.10_lt_0.05,0.119813
+unit,tau8.0,16384,50,21,approxlt_out_0.05_lt_0.10,0.880187
+unit,tau8.0,16384,50,21,t_reencrypt_s,0.132409
+unit,tau8.0,16384,50,21,ct_bytes_fresh,6.0327e+06
+unit,tau8.0,16384,50,21,ct_bytes_after_reenc,6.03312e+06
+# PRE decrypt failed: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+unit,tau8.0,16384,50,21,reenc_decrypt_err,-1
+unit,tau8.0,16384,50,21,t_compareswap_s,0.454529
+unit,tau8.0,16384,50,21,level_after_cswap_1,9
+unit,tau8.0,16384,50,21,level_after_cswap_2,18
+unit,tau8.0,16384,50,21,d_value_after_cswap_2,0.299531
+unit,tau8.0,16384,50,21,level_after_cswap_3,21
+unit,tau8.0,16384,50,21,d_value_after_cswap_3,0.289391
+# cswap chain failed at step 4: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/core/include/lattice/hal/default/dcrtpoly-impl.h:l.695:DropLastElement(): DropLastElement: Removing last element of DCRTPoly renders it invalid.
+### tau_inv=0.015625
+unit,tau0.015625,16384,50,21,t_inner_product_s,0.965385
+unit,tau0.015625,16384,50,21,level_after_ip,1
+unit,tau0.015625,16384,50,21,t_approxlt_s,0.307827
+unit,tau0.015625,16384,50,21,level_after_approxlt,8
+unit,tau0.015625,16384,50,21,approxlt_out_0.10_lt_0.05,0.499121
+unit,tau0.015625,16384,50,21,approxlt_out_0.05_lt_0.10,0.500879
+unit,tau0.015625,16384,50,21,t_reencrypt_s,0.126015
+unit,tau0.015625,16384,50,21,ct_bytes_fresh,6.0327e+06
+unit,tau0.015625,16384,50,21,ct_bytes_after_reenc,6.03312e+06
+# PRE decrypt failed: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/encoding/ckkspackedencoding.cpp:l.453:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+unit,tau0.015625,16384,50,21,reenc_decrypt_err,-1
+unit,tau0.015625,16384,50,21,t_compareswap_s,0.418471
+unit,tau0.015625,16384,50,21,level_after_cswap_1,9
+unit,tau0.015625,16384,50,21,level_after_cswap_2,18
+unit,tau0.015625,16384,50,21,d_value_after_cswap_2,0.225132
+unit,tau0.015625,16384,50,21,level_after_cswap_3,21
+unit,tau0.015625,16384,50,21,d_value_after_cswap_3,0.212571
+# cswap chain failed at step 4: /home/wei/cpknn/ckks_bitonic/openfhe-source/src/core/include/lattice/hal/default/dcrtpoly-impl.h:l.695:DropLastElement(): DropLastElement: Removing last element of DCRTPoly renders it invalid.

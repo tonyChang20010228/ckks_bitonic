@@ -1,0 +1,10 @@
+70:        auto ct_rotated = cc->EvalRotate(ct_sum, rotation);
+dist,rotfix,16384,50,21,level_d,2
+# sample t=0 truth=-6.1875 dec_slot0=-6.1875 dec_slot7=-6.1875
+# sample t=1 truth=-8.35938 dec_slot0=-8.35937 dec_slot7=-8.35938
+# sample t=2 truth=-6.26172 dec_slot0=-6.26172 dec_slot7=-6.26172
+dist,rotfix,16384,50,21,trials,20
+dist,rotfix,16384,50,21,avg_abs_err_slot0,8.40197e-07
+dist,rotfix,16384,50,21,max_abs_err_slot0,2.30899e-06
+dist,rotfix,16384,50,21,max_rel_err_slot0,3.93281e-07
+dist,rotfix,16384,50,21,avg_abs_err_slot7,8.86292e-07

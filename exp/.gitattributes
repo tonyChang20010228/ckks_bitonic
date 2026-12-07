@@ -1,0 +1,2 @@
+# WSL runs these scripts: keep LF even with core.autocrlf=true
+*.sh text eol=lf

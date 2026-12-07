@@ -1,0 +1,6 @@
+config.ring,65536
+config.scale_bits,59
+config.boot,1
+config.security_level,HEStd_128_classic
+config.mult_depth,32
+error.context,/home/wei/cpknn/ckks_bitonic/openfhe-source/src/pke/lib/scheme/ckksrns/ckksrns-parametergeneration.cpp:l.149:ParamsGenCKKSRNSInternal(): The specified ring dimension (65536) does not comply with HE standards recommendation (131072).

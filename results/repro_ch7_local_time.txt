@@ -1,0 +1,16 @@
+local,head,16384,50,21,t_local_s_per_query,8.0023
+local,head,16384,50,21,t_local_s_per_record,0.80023
+local,head,16384,50,21,candidates_returned,10
+local,head,16384,50,21,candidate_bytes,1.15422e+08
+local,head,16384,50,21,t_local_s_per_query,15.4108
+local,head,16384,50,21,t_local_s_per_record,0.770542
+local,head,16384,50,21,candidates_returned,20
+local,head,16384,50,21,candidate_bytes,2.30844e+08
+local,head,16384,50,21,t_local_s_per_query,31.3065
+local,head,16384,50,21,t_local_s_per_record,0.782662
+local,head,16384,50,21,candidates_returned,40
+local,head,16384,50,21,candidate_bytes,4.61687e+08
+local,head,16384,50,21,t_local_s_per_query,60.957
+local,head,16384,50,21,t_local_s_per_record,0.761962
+local,head,16384,50,21,candidates_returned,80
+local,head,16384,50,21,candidate_bytes,9.23375e+08
