@@ -8,10 +8,13 @@
 //   * the label ciphertext follows the distance through the same soft mask (min and max side);
 //   * the comparator is a designed composite odd sign polynomial (exp/sign_design.py generates sign_cmp.h), not 2 iterations of 1.5z-0.5z^3;
 //   * a compare-swap that cannot finish in the remaining levels THROWS (HEAD silently stopped iterating and returned
-//     a non-0/1 mask); refresh by bootstrapping is the caller's job and is not done here.
+//     a non-0/1 mask); Sort() calls an optional caller-supplied `refresh` (bootstrapping) before each stage.
 // Distances must be normalised into [0,1] (z = a - b then lies in [-1,1]).
 #pragma once
 #include "onehot_argmax.h"
+#include <functional>
+#include <stdexcept>
+#include <string>
 
 namespace bitonicfx {
 using namespace lbcrypto;
@@ -50,9 +53,13 @@ inline void Cswap(const CryptoContext<DCRTPoly>& cc, const Rec& a, const Rec& b,
     mn.y = cc->EvalSub(b.y, my);  mx.y = cc->EvalAdd(a.y, my);
 }
 
+// Called as refresh(ct, need): replace ct by a refreshed copy if fewer than `need` levels remain.
+using Refresh = std::function<void(CT&, uint32_t)>;
+
 // Ascending bitonic sort of a power-of-two list. Returns the number of compare-swaps in `n_cswap`.
 inline std::vector<Rec> Sort(const CryptoContext<DCRTPoly>& cc, std::vector<Rec> v,
-                             const std::vector<std::vector<double>>& st, uint32_t total_depth, long* n_cswap = nullptr) {
+                             const std::vector<std::vector<double>>& st, uint32_t total_depth, long* n_cswap = nullptr,
+                             const Refresh& refresh = Refresh()) {
     const int n = (int)v.size();
     if (n & (n - 1)) throw std::runtime_error("bitonic size must be a power of two");
     long count = 0;
@@ -63,8 +70,20 @@ inline std::vector<Rec> Sort(const CryptoContext<DCRTPoly>& cc, std::vector<Rec>
                 int p = i ^ j;
                 if (p > i) pairs.emplace_back(i, p);
             }
-            std::vector<Rec> out = v;
             std::string err;
+            if (refresh) {  // every record takes part in every stage
+#pragma omp parallel for schedule(dynamic)
+                for (int c = 0; c < 2 * n; ++c) {
+                    try {
+                        refresh(c % 2 ? v[c / 2].y : v[c / 2].d, CswapLevels(st));
+                    } catch (const std::exception& e) {
+#pragma omp critical
+                        err = e.what();
+                    }
+                }
+                if (!err.empty()) throw std::runtime_error(err);
+            }
+            std::vector<Rec> out = v;
 #pragma omp parallel for
             for (int t = 0; t < (int)pairs.size(); ++t) {
                 int lo = pairs[t].first, hi = pairs[t].second;

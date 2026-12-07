@@ -1,0 +1,29 @@
+# exp/boot_coord.cpp, 16 threads
+## check 5
+exit=0
+# mode=check ring=32768 scale=59 depth=37 after=15 boot_slots=32 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=5.51761
+boot,check,trials,5
+boot,check,max_err_after_pre,1.57718e-11
+boot,check,max_err_score_after_bootstrap,1.71209e-05
+boot,check,max_err_label_after_bootstrap,2.03603e-05
+boot,check,levels_remaining_after_bootstrap,15
+boot,check,s_per_bootstrap,4.05973
+wall=49.36s maxrss=6489800kB
+## sort 3
+exit=0
+# mode=sort ring=32768 scale=59 depth=37 after=15 boot_slots=32 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=5.28805
+boot,sort,trial=0,min_gap=0.016767,max_score_err=0.010052,labels_in_right_place=6/8,plaintext_model_places=6/8,max_diff_encrypted_vs_model=0.000209899,bootstraps=48,time_s=126.553,wrong: pos0(gap 0.016767) pos1(gap 0.016767)
+boot,sort,trial=1,min_gap=0.000604394,max_score_err=0.0106198,labels_in_right_place=8/8,plaintext_model_places=8/8,max_diff_encrypted_vs_model=7.03533e-05,bootstraps=48,time_s=126.782,wrong:
+boot,sort,trial=2,min_gap=0.00340796,max_score_err=0.0111663,labels_in_right_place=8/8,plaintext_model_places=8/8,max_diff_encrypted_vs_model=0.000725359,bootstraps=48,time_s=126.938,wrong:
+wall=402.03s maxrss=11751508kB
+## e2e 6
+exit=0
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=5.46643
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00295195,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=51,cloud_s=10.8384,coordinator_s=141.804
+boot,e2e,query=1,expected=3,got=3,max_dev_from_onehot=0.000996212,gap_k_to_k+1=0.00870751,min_gap=0.00171697,bootstraps=51,cloud_s=7.28276,coordinator_s=142.266
+boot,e2e,query=2,expected=5,got=5,max_dev_from_onehot=0.00334143,gap_k_to_k+1=0.028698,min_gap=0.0020849,bootstraps=51,cloud_s=7.50766,coordinator_s=141.269
+boot,e2e,query=3,expected=3,got=3,max_dev_from_onehot=0.00260583,gap_k_to_k+1=0.0020849,min_gap=0.0020849,bootstraps=51,cloud_s=7.62378,coordinator_s=140.41
+boot,e2e,query=4,expected=5,got=5,max_dev_from_onehot=0.00218314,gap_k_to_k+1=0.0152075,min_gap=0.000858487,bootstraps=51,cloud_s=7.90008,coordinator_s=139.895
+boot,e2e,query=5,expected=5,got=5,max_dev_from_onehot=0.00336997,gap_k_to_k+1=0.0423111,min_gap=0.00858487,bootstraps=51,cloud_s=7.66484,coordinator_s=140.382
+boot,e2e,label_agreement=6/6
+wall=929.91s maxrss=12449616kB

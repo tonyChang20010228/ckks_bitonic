@@ -74,6 +74,10 @@ public:
 class Coordinator : public DataCloud {
 private:
     std::map<std::string, ReEncryptionKey> rk_final_map; // rk_{coordinator -> querist}
+    long n_bootstraps = 0;
+
+    // Bootstraps ct if fewer than `need` levels remain; does nothing when params.boot_slots == 0.
+    void Refresh(Ciphertext<DCRTPoly>& ct, uint32_t need);
 
     // --- 核心 FHE 輔助函數 (Multi-Cloud) ---
     // CompareSwap (Chapter 5.4.2)
@@ -91,6 +95,9 @@ public:
         : DataCloud(context, p, pk, id) {}
 
     void registerFinalReKey(const std::string& dest_id, const ReEncryptionKey& rk);
+
+    // bootstraps performed by this coordinator so far
+    long bootstrapCount() const { return n_bootstraps; }
 
     // 核心聚合：MultiCloud_kNN_Aggregation (Algorithm 11)
     Ciphertext<DCRTPoly> aggregateAndVote(

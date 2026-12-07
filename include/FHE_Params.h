@@ -37,6 +37,14 @@ struct FHEParams {
     // Must be set by the caller (score_hi > score_lo). Scores outside it give wrong results silently.
     double score_lo = 0.0;
     double score_hi = 0.0;
+
+    // Bootstrapping at the coordinator; 0 = off. When on:
+    //  * mult_depth is the TOTAL depth = levels wanted after a refresh
+    //    + FHECKKSRNS::GetBootstrapDepth(boot_level_budget, UNIFORM_TERNARY), and scale_bits should be 59;
+    //  * every vector that may be refreshed (scores, one-hot labels) MUST repeat with period boot_slots,
+    //    a power of two >= 2 * num_classes. Otherwise the refresh silently corrupts it.
+    uint32_t boot_slots = 0;
+    std::vector<uint32_t> boot_level_budget = {4, 4};
 };
 
 

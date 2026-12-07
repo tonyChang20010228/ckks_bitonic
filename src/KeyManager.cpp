@@ -30,6 +30,11 @@ KeyManager::KeyManager(const FHEParams& p) : params(p) {
     // 我們把它設為 60，給解密預留足夠的「緩衝區」。
     parameters.SetFirstModSize(60);
 
+    if (params.boot_slots) {
+        parameters.SetSecretKeyDist(UNIFORM_TERNARY);
+        parameters.SetScalingTechnique(FLEXIBLEAUTO);
+    }
+
     // 2. 建立並初始化上下文
      cc = GenCryptoContext(parameters);
 
@@ -39,6 +44,10 @@ KeyManager::KeyManager(const FHEParams& p) : params(p) {
     cc->Enable(LEVELEDSHE);
     cc->Enable(ADVANCEDSHE);
     cc->Enable(PRE);
+    if (params.boot_slots) {
+        cc->Enable(FHE);
+        cc->EvalBootstrapSetup(params.boot_level_budget, {0, 0}, params.boot_slots);
+    }
     // 3. 執行 CKKS 參數生成 (OpenFHE 自動在 KeyGen 中生成，這裡可以移除或保留，但 KeyGen() 才是主要調用)
     // cc->GenerateKeys(); 
     
@@ -178,6 +187,15 @@ void KeyManager::generateFHEAuxKeys(const std::string& source_id, const std::vec
 
     std::cout << "KM: Generated FHE Aux Keys (Relin/Rot) using " << source_id << "'s SK." << std::endl;
     std::cout << "KM: Aux Keys injected into CryptoContext." << std::endl;
+}
+
+// Bootstrapping keys; the relinearisation key from generateSingleKeyPair(id, true) is also needed.
+void KeyManager::generateBootstrapKeys(const std::string& id) {
+    if (!params.boot_slots) {
+        throw std::runtime_error("KeyManager Error: FHEParams::boot_slots is 0, bootstrapping is off.");
+    }
+    cc->EvalBootstrapKeyGen(entity_keys.at(id).sk, params.boot_slots);
+    std::cout << "KM: Generated bootstrapping keys for " << id << std::endl;
 }
 
 // Rotation keys for Coordinator::ParallelTreeArgMax

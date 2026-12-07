@@ -177,8 +177,38 @@ ring 16384、scale 50、depth 21、HYBRID、FLEXIBLEAUTOEXT。100 筆 Digits 記
 
 - 解密誤差是對所有 slot 取最大值。tower ≥2 時另外在 Coordinator 金鑰下做一次平方，誤差 ≤6e-8，表示剩下的層可以用。
 - 壓縮每個候選約 5 ms；兩個密文的重加密從 47 ms 降到 6–19 ms。
-- **這只是傳輸大小，端到端還沒有省到。** tower 數−1 就是 Coordinator 剩下可用的層數，而一次比較交換要 11 層。現在的 Coordinator 沒有 bootstrapping，需要那些層，所以不能直接壓。壓到 1–2 層要等 Coordinator 能 bootstrapping（理論上 bootstrapping 的輸入本來就是低層密文，但這裡沒有實作也沒有測試），而且支援 bootstrapping 的參數會不同，大小要重量。
+- **這只是傳輸大小，端到端還沒有省到。** tower 數−1 就是 Coordinator 剩下可用的層數，而一次比較交換要 11 層。要壓到 1–2 層，Coordinator 必須能 bootstrapping：原型已做、也單獨測過「壓到 2 層 → 重加密 → bootstrap」可行（下一節），但端到端流程還沒有接上壓縮；支援 bootstrapping 的參數不同，大小要重量。
 - **更正：** `LevelReduce` 只在 `FIXEDMANUAL` 下有作用；本專案是 `FLEXIBLEAUTOEXT`，實測降 10 層後 tower 數仍是 23。`exp/repro_ch7.cpp` 的 `lr` 選項因此沒有作用，先前「BV 下降到 2–20 個 tower 仍失敗」的結論撤回（BV 搭配少量 tower 其實沒測過）。
+
+## Coordinator 加 bootstrapping：排 8 筆（2026-12-07，[exp/boot_coord.cpp](../exp/boot_coord.cpp)）
+
+**做了什麼。** `src/` 的 Coordinator 多了可選的 bootstrapping（`FHEParams::boot_slots`，預設 0 就是原本行為，原本的 demo 仍通過）。排序的每一階之前、以及 ArgMax 之前，層數不夠的密文就 bootstrap。用稀疏 slot（32），所以**距離和 one-hot 標籤都必須以 32 為週期重複編碼**，不照做會算錯而且不會報錯。這是資料端要配合的新條件。
+
+參數：ring 32768、scale 59、深度 37（bootstrap 後剩 15 層）、**不是 128-bit 安全**、16 執行緒。原始輸出：[results/boot_coord_20261207.txt](../results/boot_coord_20261207.txt)。
+
+| 測試 | 結果 |
+|---|---|
+| 壓到 2 層 → 重加密 → bootstrap（5 次） | 距離誤差 1.7e-5、標籤誤差 2.0e-5、回到 15 層、每次約 4.1 s |
+| 8 筆排序（3 組隨機資料） | 每組 48 次 bootstrap、約 127 s；距離最大誤差 0.011；標籤位置 6/8、8/8、8/8 |
+| 端到端（2 朵雲各 4 筆 Digits、k=3、10 類、6 個查詢） | **標籤 6/6 和明文一致**；與 one-hot 最大偏差 0.0034；每查詢 51 次 bootstrap；雲端 7–11 s、Coordinator 140–142 s；尖峰記憶體 12.4 GB |
+
+- 第 1 組排序有兩筆放錯位置（兩者距離只差 0.017）。同一組多項式的明文模型放錯一模一樣的位置，加密結果和模型最多差 7e-4，所以原因是**近似比較器**：每次軟交換會讓距離偏移最多約 0.01，差距小於約 0.02 的兩筆可能顛倒。
+- 端到端有 3 個查詢的第 3、4 名差距小於比較器的 gap 0.01，標籤仍然一致，但這不保證每次都會。
+- 只確認層數很低的密文會真的 bootstrap；`EvalBootstrap` 遇到層數還很多的密文會原樣回傳。
+- 端到端**沒有**使用上一節的壓縮：雲端仍送完整密文。這組參數下的密文大小沒有量。
+
+**近似比較器多常改變分類結果**（[exp/sim_soft_sort.py](../exp/sim_soft_sort.py)，**明文模型，不是加密量測**；每列 20000 次、候選是 Digits 隨機抽的記錄；輸出 [results/sim_soft_sort.txt](../results/sim_soft_sort.txt)）：
+
+| 候選數 L | 標籤與精確 kNN 不同 | 輸出不是乾淨的 one-hot | 距離最大誤差（最壞） |
+|---|---|---|---|
+| 8 | 2.3% | 3.7% | 0.015 |
+| 16 | 3.4% | 4.9% | 0.020 |
+| 32 | 3.4% | 4.4% | 0.031 |
+
+- 對照組（精確排序後同一個 ArgMax 多項式）是 0%，所以這些差異都來自比較器。
+- 因此**不能宣稱標籤 100% 一致**。要降低就得用更小 gap 的比較器（層數更多）；還沒試。
+- 實際的候選是各雲過濾後的近鄰，距離分布和隨機抽樣不同，這個比例可能不同，沒有評估。
+- L=16 的加密成本估計（**外推**）：約 224 次 bootstrap、每查詢約 10 分鐘。
 
 ## 準確率：明文基準（2026-12-07，[exp/plain_accuracy.py](../exp/plain_accuracy.py)）
 **明文 k-NN，不是加密量測。** Digits、500 筆測試／1297 筆資料庫、k=5。原始輸出：[results/plain_accuracy_digits.txt](../results/plain_accuracy_digits.txt)。
@@ -193,7 +223,7 @@ ring 16384、scale 50、depth 21、HYBRID、FLEXIBLEAUTOEXT。100 筆 Digits 記
 - 100 組切分裡沒有一組同時得到 98.2% 和 98.8%（兩種 Top-3 定義都沒有）；另外試的 6 種常見固定切分也沒有。稿件沒寫切分方式和 Top-3 定義，所以不能說稿件的數字一定錯，只能說目前重現不出來。
 
 ## 還沒解決的事
-- **規模**：depth 52 只夠 L=4。論文規模（L 到數千）需要 bootstrapping，每次比較交換 11 層、階數 O(log²L)；plan B 的量測是每次比較交換約 3.2 次 bootstrap，所以 Coordinator 不可能直接排 M×K_out 筆，必須先由本地過濾把候選壓到很小。
+- **規模**：不用 bootstrapping 時 depth 52 只夠 L=4；加了 bootstrapping 已跑通 L=8（約 141 s）。論文規模（L 到數千）仍做不到：每次比較交換 11 層、階數 O(log²L)；plan B 的量測是每次比較交換約 3.2 次 bootstrap，所以 Coordinator 不可能直接排 M×K_out 筆，必須先由本地過濾把候選壓到很小。
 - **本地過濾**：論文的 pivot Quick-Select 已有加密版（上一節），非模糊記錄的遮罩正確、壓縮會因門檻附近的單筆記錄而整批失敗（見上一節的診斷）、成本外推每朵雲每查詢約 40 小時；packed Bitonic 是另一條備案（更快，但準確度在 n=64 也不足）。兩者都還沒接上 Coordinator，HEAD 的占位程式沒有動。
 - **論文參數**：ring 16384／depth 21 下，這條流程只能排 2 筆候選。
 

@@ -61,8 +61,10 @@ inline std::vector<int> RotationsNeeded(int C) {
     return r;
 }
 
+// period = 0: one vote block in slots 0..C-1. period = P (>= 2C): the votes repeat every P slots
+// (needed for sparse-slot bootstrapping), and so does the output.
 inline CT OneHotArgMax(const CryptoContext<DCRTPoly>& cc, const CT& votes, int C, int k_max,
-                       const std::vector<std::vector<double>>& sign_stages, size_t slots) {
+                       const std::vector<std::vector<double>>& sign_stages, size_t slots, size_t period = 0) {
     const double sigma = (double)k_max + 1.0;                 // |x_s| <= k_max + 0.5 < sigma
     auto vs = cc->EvalMult(votes, 1.0 / sigma);               // v' = v / sigma
     auto u = cc->EvalAdd(vs, cc->EvalRotate(vs, -C));
@@ -71,7 +73,10 @@ inline CT OneHotArgMax(const CryptoContext<DCRTPoly>& cc, const CT& votes, int C
     for (int s = 1; s < C; ++s) {
         auto r = cc->EvalRotate(u, s);
         std::vector<double> off(slots, -1.0 / sigma);
-        for (int c = 0; c < C; ++c) off[c] = ((c + s) < C ? 0.5 : -0.5) / sigma;
+        for (size_t i = 0; i < slots; ++i) {
+            const int c = (int)(period ? i % period : i);
+            if (c < C) off[i] = ((c + s) < C ? 0.5 : -0.5) / sigma;
+        }
         Plaintext poff = cc->MakeCKKSPackedPlaintext(off);
         auto x = cc->EvalAdd(cc->EvalSub(vs, r), poff);
         for (size_t st = 0; st + 1 < sign_stages.size(); ++st) x = OddPoly(cc, x, sign_stages[st], 1.0, 0.0);

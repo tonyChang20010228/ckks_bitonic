@@ -1,0 +1,7 @@
+# PLAINTEXT model of the encrypted coordinator (not an encrypted measurement)
+# digits, k=3, classes=10, trials=20000 per row, seed 1
+# control = the same ArgMax polynomial fed with the votes of an exact sort
+L,wrong_label_pct,control_wrong_label_pct,output_not_clean_onehot_pct,max_score_err_mean,max_score_err_worst
+8,2.28,0.00,3.69,0.0035,0.0147
+16,3.36,0.00,4.93,0.0056,0.0203
+32,3.37,0.00,4.40,0.0082,0.0314

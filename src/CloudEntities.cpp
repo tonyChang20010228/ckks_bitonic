@@ -433,6 +433,28 @@ void Coordinator::registerFinalReKey(const std::string& dest_id, const ReEncrypt
 }
 
 // --------------------------------------------------------
+// Coordinator::Refresh (sparse-slot bootstrapping, see FHEParams::boot_slots)
+//   Safe to call from several OpenMP threads on different ciphertexts.
+// --------------------------------------------------------
+void Coordinator::Refresh(Ciphertext<DCRTPoly>& ct, uint32_t need) {
+    if (!params.boot_slots) {
+        return;
+    }
+    const uint32_t used = ct->GetLevel() + ct->GetNoiseScaleDeg() - 1;
+    if (used + need <= static_cast<uint32_t>(params.mult_depth)) {
+        return;
+    }
+    auto sparse = ct->Clone();
+    sparse->SetSlots(params.boot_slots);  // valid only for vectors with that period
+    ct = cc->EvalBootstrap(sparse);
+    if (ct->GetLevel() + ct->GetNoiseScaleDeg() - 1 + need > static_cast<uint32_t>(params.mult_depth)) {
+        throw std::runtime_error("Coordinator Error: bootstrapping leaves too few levels; raise mult_depth.");
+    }
+#pragma omp atomic
+    ++n_bootstraps;
+}
+
+// --------------------------------------------------------
 // Coordinator::CompareSwap (Chapter 5.4.2)
 //   Returns {smaller, larger} by distance; labels follow their distance.
 //   Distances must lie in [0,1]. Costs 11 levels and throws if fewer remain
@@ -475,7 +497,11 @@ std::vector<EncryptedRecord> Coordinator::BitonicTopK(
         v.push_back({cc->Encrypt(pk_cloud, pt_max), cc->Encrypt(pk_cloud, pt_zero)});
     }
 
-    auto sorted = bitonicfx::Sort(cc, std::move(v), kCmpStages, params.mult_depth);
+    bitonicfx::Refresh refresh;
+    if (params.boot_slots) {
+        refresh = [this](Ciphertext<DCRTPoly>& ct, uint32_t need) { Refresh(ct, need); };
+    }
+    auto sorted = bitonicfx::Sort(cc, std::move(v), kCmpStages, params.mult_depth, nullptr, refresh);
 
     std::vector<EncryptedRecord> topk;
     for (size_t i = 0; i < sorted.size() && i < static_cast<size_t>(k); ++i) {
@@ -502,7 +528,7 @@ Ciphertext<DCRTPoly> Coordinator::ParallelTreeArgMax(
         throw std::runtime_error("ArgMax Error: k is too large for the sign polynomial's resolution.");
     }
     return onehot::OneHotArgMax(cc, ct_votes, num_classes, params.k_nearest, kSignStages,
-                                cc->GetRingDimension() / 2);
+                                cc->GetRingDimension() / 2, params.boot_slots);
 }
 
 // --------------------------------------------------------
@@ -534,7 +560,23 @@ Ciphertext<DCRTPoly> Coordinator::aggregateAndVote(
     }
 
     // 3. Global Top-k selection
+    if (params.boot_slots && (params.boot_slots & (params.boot_slots - 1) ||
+                              params.boot_slots < 2 * static_cast<uint32_t>(params.num_classes))) {
+        throw std::runtime_error("Coordinator Error: boot_slots must be a power of two >= 2 * num_classes.");
+    }
     auto global_topk = BitonicTopK(merged_candidates, params.k_nearest);
+
+    // Labels are refreshed one by one here: their values are in [0,1], the vote sums are not.
+    uint32_t argmax_levels = 1;  // scaling by 1/(k+1)
+    for (const auto& stage : kSignStages) {
+        argmax_levels += bitonicfx::PolyDepth(stage.size());
+    }
+    for (int m = 1; m < params.num_classes - 1; m <<= 1) {
+        ++argmax_levels;  // product tree over C-1 factors
+    }
+    for (auto& rec : global_topk) {
+        Refresh(rec.ct_y, argmax_levels);
+    }
 
     // 4. Homomorphic voting over labels (one-hot packed vectors)
     Ciphertext<DCRTPoly> ct_votes = global_topk[0].ct_y;
