@@ -1,0 +1,8 @@
+# filter_e2e digits.csv 64 1297 leakcheck, 2026-12-08. Ring 32768, depth 37: NOT 128-bit secure.
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=64 positions=64 features=64 Kout=16 k=5 label_ciphertexts=1 keygen_s=7.74468 data_encrypt_s=4.46593
+leak,query_row,1297,decryptions,200,single_max_D,4.03154e-06,mean_max_D,2.56222e-07,single_max_Y,0.00070111,mean_max_Y,4.41247e-05,slope_D,6.66379e-07,corr_D,0.208658,slope_Y,1.06894e-06,corr_Y,0.0287262,samples_D,48,samples_Y,480
+filter,query_row,1297,stages,20,bootstraps,39,distance_s,3.23599,filter_s,368.161,pre_s,0.0237804,total_s,371.421
+output,query_row,1297,max_err_D_vs_model,5.38996e-05,max_err_Y_vs_model,0.00120139,max_abs_D_minus_1_beyond_Kout,4.03154e-06,max_abs_Y_beyond_Kout,0.00070111,sent_ciphertexts,2,towers,2,sent_MB,2.10407
+vote,query_row,1297,encrypted,4,exact_knn,4,true_label,4,class4=3.99376/4,class6=1.00349/1
+summary,vote_matches_exact_knn,1/1
+wall=385.81s maxrss=14239736kB

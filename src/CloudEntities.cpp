@@ -1,6 +1,7 @@
 // src/CloudEntities.cpp
 #include "../include/CloudEntities.h"
 #include "../include/bitonic_fixed.h"
+#include "../include/packed_topk.h"
 #include "../include/sign_cmp.h"
 #include "../include/sign_cmp_fine.h"
 #include "../include/sign_stages.h"
@@ -253,6 +254,157 @@ std::vector<EncryptedRecord> DataCloud::performLocalkNN(
               << "): PRE completed. Ciphertexts ready for Coordinator." << std::endl;
 
     return reencrypted_results;
+}
+
+// ======================================================
+// DataCloud - packed local filter (slot-packed Bitonic top-K, include/packed_topk.h)
+// ======================================================
+void DataCloud::loadPackedData(const CiphertextVector& features, const Ciphertext<DCRTPoly>& norms_packed,
+                               const CiphertextVector& labels_packed) {
+    ct_features      = features;
+    ct_norms_packed  = norms_packed;
+    ct_labels_packed = labels_packed;
+    std::cout << "DataCloud (" << cloud_id << "): Loaded " << features.size() << " records for the packed filter."
+              << std::endl;
+}
+
+Ciphertext<DCRTPoly> DataCloud::PackedDistances(const Ciphertext<DCRTPoly>& ct_query) {
+    const uint32_t n = params.filter_positions, slots = cc->GetRingDimension() / 2;
+    const size_t records = ct_features.size();
+    if (!records || records > n || !(params.distance_bound > 0)) {
+        throw std::runtime_error("PackedDistances Error: need 1..filter_positions records and distance_bound > 0.");
+    }
+    std::vector<int> rot_indexes;  // sums the 1024-periodic product into every slot
+    for (int i = 1; i < 1024; i *= 2) {
+        rot_indexes.push_back(i);
+    }
+
+    // The result is bootstrapped right away, so the distance computation runs on a short modulus chain.
+    const auto query = cc->Compress(ct_query, kInputTowers);
+    auto mask = [&](size_t from, size_t to, double value) {  // value at positions from..to-1 of every block
+        std::vector<double> v(slots, 0.0);
+        for (uint32_t s = 0; s < slots; ++s) {
+            if (s % n >= from && s % n < to) {
+                v[s] = value;
+            }
+        }
+        return cc->MakeCKKSPackedPlaintext(v);
+    };
+
+    // sum_j (-2 <x_j, q> / bound) at position j: every InnerProduct is replicated in all slots,
+    // so a public mask selects its position and no rotation is needed for packing.
+    Ciphertext<DCRTPoly> sum;
+#pragma omp parallel
+    {
+        Ciphertext<DCRTPoly> part;
+#pragma omp for schedule(dynamic, 1) nowait
+        for (int j = 0; j < static_cast<int>(records); ++j) {
+            auto ip = InnerProduct(ct_features[j], query, rot_indexes);
+            Plaintext select = mask(j, j + 1, -2.0 / params.distance_bound);
+            auto at_j = cc->EvalMult(ip, select);
+            part = part ? cc->EvalAdd(part, at_j) : at_j;
+        }
+#pragma omp critical
+        if (part) {
+            sum = sum ? cc->EvalAdd(sum, part) : part;
+        }
+    }
+
+    // + ||x_j||^2 / bound (packed by the data owner, 1 at padding) + ||q||^2 / bound at real positions
+    auto qq = InnerProduct(query, query, rot_indexes);
+    Plaintext real = mask(0, records, 1.0 / params.distance_bound);
+    sum = cc->EvalAdd(sum, cc->EvalMult(qq, real));
+    return cc->EvalAdd(sum, ct_norms_packed);
+}
+
+PackedCandidates DataCloud::performPackedFilter(const Ciphertext<DCRTPoly>& ct_query,
+                                                const std::string& coordinator_id) {
+    using Clock = std::chrono::steady_clock;
+    auto since = [](Clock::time_point t) { return std::chrono::duration<double>(Clock::now() - t).count(); };
+
+    const uint32_t n = params.filter_positions, kout = params.k_out_local, slots = cc->GetRingDimension() / 2;
+    if (!n || (n & (n - 1)) || n < 2 * kout || n > slots / 2 || (kout & (kout - 1)) ||
+        kout < static_cast<uint32_t>(params.k_nearest)) {
+        throw std::runtime_error("PackedFilter Error: bad filter_positions / k_out_local, see FHE_Params.h.");
+    }
+    if (ct_labels_packed.size() != topk::LabelCiphertexts(slots, n, params.num_classes)) {
+        throw std::runtime_error("PackedFilter Error: wrong number of packed label ciphertexts.");
+    }
+    if (!rk_out_map.count(coordinator_id)) {
+        throw std::runtime_error("PackedFilter Error: PRE key to the coordinator not registered.");
+    }
+    filter_stats = FilterStats();
+
+    // 1. distances
+    auto t = Clock::now();
+    PackedCandidates out{PackedDistances(ct_query), ct_labels_packed};
+    filter_stats.distance_s = since(t);
+
+    // 2. oblivious top-kout
+    const auto& poly = kCmpFineStages;
+    const uint32_t need = topk::StageLevels(poly);
+    auto remaining = [&](const Ciphertext<DCRTPoly>& ct) {
+        return static_cast<uint32_t>(params.mult_depth) - ct->GetLevel() - (ct->GetNoiseScaleDeg() - 1);
+    };
+    t = Clock::now();
+    const auto network = topk::Network(n, kout);
+    for (size_t s = 0; s < network.size(); ++s) {
+        // refresh whatever cannot finish this stage; D has period n, the labels use every slot
+        std::vector<std::pair<Ciphertext<DCRTPoly>*, uint32_t>> stale;
+        if (remaining(out.ct_d) < need) {
+            stale.push_back({&out.ct_d, n});
+        }
+        for (auto& ct : out.ct_y) {
+            if (remaining(ct) < need) {
+                stale.push_back({&ct, slots});
+            }
+        }
+        std::string failure;  // an exception must not leave the parallel region
+#pragma omp parallel for schedule(dynamic, 1)
+        for (int i = 0; i < static_cast<int>(stale.size()); ++i) {
+            try {
+                auto in = cc->Compress(*stale[i].first, 2)->Clone();
+                in->SetSlots(stale[i].second);
+                *stale[i].first = cc->EvalBootstrap(in);
+                if (remaining(*stale[i].first) < need) {
+                    throw std::runtime_error("PackedFilter Error: too few levels after bootstrap; raise mult_depth.");
+                }
+            } catch (const std::exception& e) {
+#pragma omp critical
+                failure = e.what();
+            }
+        }
+        if (!failure.empty()) {
+            throw std::runtime_error(failure);
+        }
+        filter_stats.bootstraps += stale.size();
+        // the last stage also zeroes every position >= kout
+        topk::Stage(cc, network[s], n, slots, out.ct_d, out.ct_y, poly, s + 1 == network.size() ? kout : 0);
+    }
+    filter_stats.stages = network.size();
+    std::vector<double> far(slots, 0.0);  // zeroed positions become the maximal distance
+    for (uint32_t s = 0; s < slots; ++s) {
+        far[s] = s % n < kout ? 0.0 : 1.0;
+    }
+    Plaintext pt_far = cc->MakeCKKSPackedPlaintext(far);
+    out.ct_d = cc->EvalAdd(out.ct_d, pt_far);
+    filter_stats.filter_s = since(t);
+
+    // 3. compress (if asked) and re-encrypt for the coordinator
+    t = Clock::now();
+    const ReEncryptionKey rk = rk_out_map.at(coordinator_id);
+    auto send = [&](Ciphertext<DCRTPoly>& ct) {
+        if (params.send_towers) {
+            ct = cc->Compress(ct, params.send_towers);
+        }
+        ct = cc->ReEncrypt(ct, rk);
+    };
+    send(out.ct_d);
+    for (auto& ct : out.ct_y) {
+        send(ct);
+    }
+    filter_stats.pre_s = since(t);
+    return out;
 }
 
 // ======================================================

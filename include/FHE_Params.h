@@ -56,6 +56,17 @@ struct FHEParams {
     // this many towers and re-encrypts; the coordinator then bootstraps them, so boot_slots must be on.
     // Clouds and coordinator must be built from the same value.
     uint32_t send_towers = 0;
+
+    // Slot-packed Bitonic top-K local filter (DataCloud::performPackedFilter), an alternative to the
+    // paper's Quick-Select; 0 = off. The value is the number of positions per cloud: a power of two,
+    // >= 2 * k_out_local, <= ring_dim / 4, and >= the records of the cloud. When on:
+    //  * k_out_local is a power of two >= k_nearest;
+    //  * scale_bits 59 and mult_depth = 15 + FHECKKSRNS::GetBootstrapDepth(boot_level_budget, UNIFORM_TERNARY);
+    //  * distance_bound is a PUBLIC upper bound of ||x - q||^2 (the number of features for features in
+    //    [0,1]). Distances above it give wrong results silently.
+    // The result is approximate k-NN: records closer than the comparator resolves are blended.
+    uint32_t filter_positions = 0;
+    double distance_bound = 0.0;
 };
 
 
@@ -67,6 +78,13 @@ struct FHEParams {
 struct EncryptedRecord {
     Ciphertext<Element> ct_d; // 使用 Element
     Ciphertext<Element> ct_y; // 使用 Element
+};
+
+// Output of the packed local filter: the layout of include/packed_topk.h, positions 0..k_out_local-1
+// hold the cloud's nearest records (ascending); all other positions are distance 1 and label 0.
+struct PackedCandidates {
+    Ciphertext<Element> ct_d;               // distance / distance_bound
+    std::vector<Ciphertext<Element>> ct_y;  // one-hot labels, filter_positions per class
 };
 
 // 實體金鑰結構 (Entity Keys)

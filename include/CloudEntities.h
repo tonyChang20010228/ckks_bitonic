@@ -20,6 +20,15 @@ protected:
     
     std::map<std::string, ReEncryptionKey> rk_out_map; // rk_{cloud -> coordinator}
 
+    // Data of the packed local filter (loadPackedData)
+    CiphertextVector ct_features;
+    Ciphertext<DCRTPoly> ct_norms_packed;
+    CiphertextVector ct_labels_packed;
+
+    // ||x_j - q||^2 / distance_bound of every record, packed into one ciphertext (include/packed_topk.h);
+    // padding positions are 1.
+    Ciphertext<DCRTPoly> PackedDistances(const Ciphertext<DCRTPoly>& ct_query);
+
     // --- 核心 FHE 輔助函數 (Single-Cloud) ---
     // Inner Product: ct_x * ct_q -> RotSum (Chapter 5.3.1)
     Ciphertext<DCRTPoly> InnerProduct(const Ciphertext<DCRTPoly>& ct_x, const Ciphertext<DCRTPoly>& ct_q, const std::vector<int>& rot_list);
@@ -62,8 +71,34 @@ public:
     const std::string& getCloudId() const { return cloud_id; }
     // 核心計算：SingleCloud_kNN (Algorithm 2)
     std::vector<EncryptedRecord> performLocalkNN(
-        const Ciphertext<DCRTPoly>& ct_query, 
+        const Ciphertext<DCRTPoly>& ct_query,
         const std::string& coordinator_id);
+
+    // --- packed local filter (FHEParams::filter_positions), see include/packed_topk.h ---
+    // Prepared once by the data owner under this cloud's public key:
+    //   features[j]   : x_j repeated with period 1024 (may be compressed to kInputTowers towers)
+    //   norms_packed  : ||x_j||^2 / distance_bound at position j, 1 at padding positions (period filter_positions)
+    //   labels_packed : topk::LabelSlots of the one-hot labels, 0 at padding positions
+    void loadPackedData(const CiphertextVector& features, const Ciphertext<DCRTPoly>& norms_packed,
+                        const CiphertextVector& labels_packed);
+
+    // distances -> packing -> oblivious top-k_out_local -> everything else zeroed -> PRE.
+    // The query is x repeated with period 1024, encrypted under this cloud's key.
+    // Not yet consumed by Coordinator::aggregateAndVote, which takes one ciphertext per candidate.
+    PackedCandidates performPackedFilter(const Ciphertext<DCRTPoly>& ct_query, const std::string& coordinator_id);
+
+    struct FilterStats {
+        double distance_s = 0, filter_s = 0, pre_s = 0;
+        long bootstraps = 0;
+        size_t stages = 0;
+    };
+    const FilterStats& lastFilterStats() const { return filter_stats; }
+
+    // Features need no more towers than this: one product, one mask, then the filter bootstraps.
+    static constexpr uint32_t kInputTowers = 4;
+
+private:
+    FilterStats filter_stats;
 };
 
 

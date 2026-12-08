@@ -45,6 +45,10 @@ public:
     // Bootstrapping keys (needs FHEParams::boot_slots > 0); call for the coordinator.
     void generateBootstrapKeys(const std::string& id);
 
+    // Rotation and bootstrapping keys of the packed local filter (needs FHEParams::filter_positions > 0);
+    // call for every data cloud after generateSingleKeyPair(id, true).
+    void generateFilterKeys(const std::string& id);
+
     // 獲取特定實體的金鑰組 (用於傳遞公鑰給其他實體，並在 KM 內部獲取 sk)
     EntityKeys getEntityKeys(const std::string& id) const {
         return entity_keys.at(id);

@@ -4,6 +4,7 @@
 #include "../include/onehot_argmax.h"
 #include <stdexcept>
 #include <algorithm>
+#include <set>
 
 // --------------------------------------------------------
 // KeyManager::Constructor - 初始化 FHE CryptoContext
@@ -30,7 +31,8 @@ KeyManager::KeyManager(const FHEParams& p) : params(p) {
     // 我們把它設為 60，給解密預留足夠的「緩衝區」。
     parameters.SetFirstModSize(60);
 
-    if (params.boot_slots) {
+    const bool bootstrapping = params.boot_slots || params.filter_positions;
+    if (bootstrapping) {
         parameters.SetSecretKeyDist(UNIFORM_TERNARY);
         parameters.SetScalingTechnique(FLEXIBLEAUTO);
     }
@@ -44,9 +46,20 @@ KeyManager::KeyManager(const FHEParams& p) : params(p) {
     cc->Enable(LEVELEDSHE);
     cc->Enable(ADVANCEDSHE);
     cc->Enable(PRE);
-    if (params.boot_slots) {
+    if (bootstrapping) {
         cc->Enable(FHE);
-        cc->EvalBootstrapSetup(params.boot_level_budget, {0, 0}, params.boot_slots);
+        // one precomputation per slot count used: the coordinator's, the filter's distances and its labels
+        std::set<uint32_t> boot_sizes;
+        if (params.boot_slots) {
+            boot_sizes.insert(params.boot_slots);
+        }
+        if (params.filter_positions) {
+            boot_sizes.insert(params.filter_positions);
+            boot_sizes.insert(cc->GetRingDimension() / 2);
+        }
+        for (uint32_t size : boot_sizes) {
+            cc->EvalBootstrapSetup(params.boot_level_budget, {0, 0}, size);
+        }
     }
     // 3. 執行 CKKS 參數生成 (OpenFHE 自動在 KeyGen 中生成，這裡可以移除或保留，但 KeyGen() 才是主要調用)
     // cc->GenerateKeys(); 
@@ -196,6 +209,23 @@ void KeyManager::generateBootstrapKeys(const std::string& id) {
     }
     cc->EvalBootstrapKeyGen(entity_keys.at(id).sk, params.boot_slots);
     std::cout << "KM: Generated bootstrapping keys for " << id << std::endl;
+}
+
+// Keys of DataCloud::performPackedFilter, on top of the relinearisation key and the InnerProduct rotations.
+void KeyManager::generateFilterKeys(const std::string& id) {
+    if (!params.filter_positions) {
+        throw std::runtime_error("KeyManager Error: FHEParams::filter_positions is 0, the packed filter is off.");
+    }
+    const PrivateKey<Element> sk = entity_keys.at(id).sk;
+    std::vector<int> rot_list;
+    for (int j = 1; j < static_cast<int>(params.filter_positions); j *= 2) {
+        rot_list.push_back(j);
+        rot_list.push_back(-j);
+    }
+    cc->EvalRotateKeyGen(sk, rot_list);
+    cc->EvalBootstrapKeyGen(sk, params.filter_positions);
+    cc->EvalBootstrapKeyGen(sk, cc->GetRingDimension() / 2);
+    std::cout << "KM: Generated packed-filter keys for " << id << std::endl;
 }
 
 // Rotation keys for Coordinator::ParallelTreeArgMax

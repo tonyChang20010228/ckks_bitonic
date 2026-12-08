@@ -1,0 +1,51 @@
+# DataCloud::performPackedFilter, 2026-12-08. Ring 32768, depth 37: NOT 128-bit secure. i9, 16 threads, WSL.
+
+## filter_e2e digits.csv 1297 1297 1360 1374 1384 checkpack
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=1297 positions=2048 features=64 Kout=16 k=5 label_ciphertexts=2 keygen_s=9.56134 data_encrypt_s=100.237
+pack,query_row,1297,max_err_packed_distance,7.45515e-13
+filter,query_row,1297,stages,45,bootstraps,133,distance_s,61.0994,filter_s,900.373,pre_s,0.0323122,total_s,961.504
+output,query_row,1297,max_err_D_vs_model,0.00193048,max_err_Y_vs_model,0.0004163,max_abs_D_minus_1_beyond_Kout,8.87044e-06,max_abs_Y_beyond_Kout,4.18159e-05,sent_ciphertexts,3,towers,2,sent_MB,3.1561
+vote,query_row,1297,encrypted,4,exact_knn,4,true_label,4,class4=4.99886/5
+pack,query_row,1360,max_err_packed_distance,8.39898e-13
+filter,query_row,1360,stages,45,bootstraps,133,distance_s,61.2478,filter_s,893.94,pre_s,0.0313995,total_s,955.219
+output,query_row,1360,max_err_D_vs_model,0.00176615,max_err_Y_vs_model,0.0135164,max_abs_D_minus_1_beyond_Kout,6.3641e-06,max_abs_Y_beyond_Kout,0.00113917,sent_ciphertexts,3,towers,2,sent_MB,3.1561
+vote,query_row,1360,encrypted,8,exact_knn,8,true_label,3,class3=2.009/2,class8=2.99534/3
+pack,query_row,1374,max_err_packed_distance,8.40106e-13
+filter,query_row,1374,stages,45,bootstraps,133,distance_s,61.1683,filter_s,896.271,pre_s,0.0307044,total_s,957.469
+output,query_row,1374,max_err_D_vs_model,0.00169767,max_err_Y_vs_model,0.0146397,max_abs_D_minus_1_beyond_Kout,1.79379e-05,max_abs_Y_beyond_Kout,0.00228102,sent_ciphertexts,3,towers,2,sent_MB,3.1561
+vote,query_row,1374,encrypted,8,exact_knn,8,true_label,8,class8=3.00296/3,class9=1.99009/2
+pack,query_row,1384,max_err_packed_distance,8.45018e-13
+filter,query_row,1384,stages,45,bootstraps,133,distance_s,60.9964,filter_s,899.734,pre_s,0.0309703,total_s,960.762
+output,query_row,1384,max_err_D_vs_model,0.00183485,max_err_Y_vs_model,0.0161874,max_abs_D_minus_1_beyond_Kout,1.19889e-05,max_abs_Y_beyond_Kout,0.00151133,sent_ciphertexts,3,towers,2,sent_MB,3.1561
+vote,query_row,1384,encrypted,5,exact_knn,5,true_label,9,class5=3.00067/3,class9=2.00322/2
+summary,vote_matches_exact_knn,4/4
+wall=4193.99s maxrss=19785664kB
+
+## filter_e2e digits.csv 64 1297 1360 checkpack
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=64 positions=64 features=64 Kout=16 k=5 label_ciphertexts=1 keygen_s=7.86409 data_encrypt_s=4.66315
+pack,query_row,1297,max_err_packed_distance,6.42569e-13
+filter,query_row,1297,stages,20,bootstraps,39,distance_s,3.41357,filter_s,370.263,pre_s,0.0258929,total_s,373.703
+output,query_row,1297,max_err_D_vs_model,5.40258e-05,max_err_Y_vs_model,0.00147394,max_abs_D_minus_1_beyond_Kout,4.33704e-06,max_abs_Y_beyond_Kout,0.000838694,sent_ciphertexts,2,towers,2,sent_MB,2.10407
+vote,query_row,1297,encrypted,4,exact_knn,4,true_label,4,class4=3.99397/4,class6=1.00345/1
+pack,query_row,1360,max_err_packed_distance,6.0188e-13
+filter,query_row,1360,stages,20,bootstraps,39,distance_s,3.33374,filter_s,369.746,pre_s,0.0221144,total_s,373.111
+output,query_row,1360,max_err_D_vs_model,2.50596e-05,max_err_Y_vs_model,0.00151557,max_abs_D_minus_1_beyond_Kout,4.60609e-06,max_abs_Y_beyond_Kout,0.000385716,sent_ciphertexts,2,towers,2,sent_MB,2.10407
+vote,query_row,1360,encrypted,8,exact_knn,8,true_label,3,class3=1.3614/1,class8=3.63557/4
+summary,vote_matches_exact_knn,2/2
+wall=766.50s maxrss=14965448kB
+
+## regression: src/main.cpp demo
+Final Classification Vector: [ -2.26663e-06 1.00272 -0.0010808 ]  expected class 1, max deviation from one-hot 0.00271606
+PASS
+
+## regression: boot_coord e2e digits.csv 1
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.01_0.05 send_towers=0 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=5.15755
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00294644,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=51,cloud_s=10.3895,coordinator_s=143.157,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,label_agreement=1/1
+
+## regression: packed_stage digits.csv (sample stages, after moving the network into include/packed_topk.h)
+# ring=32768 scale=59 depth=37 after=15 NOT-128-bit-secure, N=2048 records=1297 Kout=16 network_stages=45 comparator=0.003_0.01 levels_per_stage=14 setup_s=10.2187 features=64 label_ciphertexts=2 parallel_boots=3
+stage,0,offset,1,pairs,1024,boot_mode,serial,boot_D_s,5.71527,boot_Y0_s,7.26944,boot_Y1_s,6.93923,boot_total_s,19.9239,compare_exchange_s,1.76566,stage_total_s,21.6896,err_D_after_boot,6.63722e-05,err_Y_after_boot,0.000192861,err_D_after_stage,6.67375e-05,err_Y_after_stage,0.00503747
+stage,1,offset,2,pairs,1024,boot_mode,parallel,boot_D_s,0,boot_Y0_s,0,boot_Y1_s,0,boot_total_s,18.4892,compare_exchange_s,1.53788,stage_total_s,20.027,err_D_after_boot,0.000114362,err_Y_after_boot,0.00505788,err_D_after_stage,0.000127654,err_Y_after_stage,0.00502477
+stage,15,offset,32,pairs,512,boot_mode,parallel,boot_D_s,0,boot_Y0_s,0,boot_Y1_s,0,boot_total_s,18.5419,compare_exchange_s,1.51959,stage_total_s,20.0615,err_D_after_boot,0.000157687,err_Y_after_boot,0.00513936,err_D_after_stage,0.000160311,err_Y_after_stage,0.00679163
+wall=72.83s maxrss=15426208kB

@@ -433,9 +433,37 @@ M=10、K_out=16、1000 個查詢、兩段 `fine`。「最壞上界」＝特徵�
 - 距離整體偏低 0.59–0.95（平方距離）。偏移量之間差約 0.36，和第 k、k+1 名距離差的中位數（約 0.4–0.6）同級，所以上面沒加雜訊的 MNIST 明文模擬可能略樂觀；沒有量化。
 - **不含**距離計算（784 維）、Coordinator、遮掉第 16 名以後的步驟。只有 1 個查詢，是成本量測，不是正確率。
 
+## 打包 Bitonic 過濾接進 `src/`：雲端這一段（2026-12-08，[exp/filter_e2e.cpp](../exp/filter_e2e.cpp)）
+`DataCloud::performPackedFilter`：加密距離 → 打包 → top-16 → 遮掉第 16 名以後 → PRE 給 Coordinator。`FHEParams::filter_positions` 預設 0（關閉）；`performLocalkNN` 和占位程式沒有改。網路和比較交換搬到 [include/packed_topk.h](../include/packed_topk.h)。**換掉了稿件的演算法，老師還沒同意。**
+
+- 距離沿用稿件的一筆一密文內積，第 j 筆乘上只在位置 j 非零的公開遮罩再相加，不需要旋轉。
+- 資料擁有者要多上傳兩樣（和查詢無關）：打包好的範數、打包好的 one-hot 標籤。
+- 遮蔽併在最後一個 stage，不多花層數。
+
+**加密實測，非 128-bit 安全**（ring 32768、深度 37）。Digits 1297 筆、4 個先前用過的查詢，原始輸出：[results/filter_e2e_20261208.txt](../results/filter_e2e_20261208.txt)。
+
+| 項目 | 實測 |
+|---|---|
+| 距離計算＋打包 | 61.0–61.2 s |
+| 過濾（45 個 stage、133 次 bootstrap） | 894–900 s |
+| PRE | 0.03 s |
+| **一朵雲一個查詢合計** | **955–962 s（約 16 分鐘）** |
+| 尖峰記憶體 | 19.8 GB |
+| 傳給 Coordinator | 3 個密文、2 層、**3.16 MB** |
+| 打包後距離和明文的誤差 | 最大 8.5e-13 |
+| 前 16 個位置和明文模型的誤差 | 距離最大 1.9e-3、標籤最大 0.016 |
+| **前 5 名投票和精確 kNN** | **4/4 相同** |
+
+- 距離誤差 1.9e-3（約 31 原始平方距離單位）和先前量到的固定偏移同量級；這次只記最大絕對值，沒有再檢查方向。
+- 4 個查詢是功能驗證，不是正確率。
+- **第 16 名以後的殘留**（解密出來距離最大偏離 1 有 1.8e-5、標籤最大 2.3e-3）：另跑 64 筆、1 個查詢，同一個密文解密 200 次取平均（`leakcheck`，[原始輸出](../results/filter_leakcheck_20261208.txt)）。標籤最大值 7.0e-4 → 4.4e-5、距離 4.0e-6 → 2.6e-7，都約縮小 16 倍，和每次解密加獨立隨機雜訊的預期（√200≈14）相符。平均後的殘留和遮掉前的值看不出相關（標籤 r=0.03、480 個樣本；距離 r=0.21、48 個樣本，不顯著；斜率約 1e-6）。
+  - 這只說明在約 4e-5 的解析度內看不到資料。持有私鑰的 Coordinator 可以不加解密雜訊直接看密文，**更小的殘留沒有檢查，也沒有安全性證明**。
+- 回歸檢查通過：`src/main.cpp` 示範 PASS、`boot_coord` 端到端 1/1、`packed_stage` 每個 stage 20.0–21.7 s（和改動前相近）。
+- **這不是端到端：** `Coordinator::aggregateAndVote` 吃的是一個候選一個密文，還不能接收打包的候選。上面的投票是測試程式解密後算的。
+
 ## 還沒解決的事
 - **規模**：不用 bootstrapping 時 depth 52 只夠 L=4；加了 bootstrapping 已跑通 L=8（約 141 s）。論文規模（L 到數千）仍做不到：每次比較交換 11 層、階數 O(log²L)；plan B 的量測是每次比較交換約 3.2 次 bootstrap，所以 Coordinator 不可能直接排 M×K_out 筆，必須先由本地過濾把候選壓到很小。
-- **本地過濾**：論文的 pivot Quick-Select 已有加密版（上一節），非模糊記錄的遮罩正確、壓縮會因門檻附近的單筆記錄而整批失敗（見上一節的診斷）、成本外推每朵雲每查詢約 40 小時；packed Bitonic 是另一條備案（更快，但準確度在 n=64 也不足）。兩者都還沒接上 Coordinator，HEAD 的占位程式沒有動。
+- **本地過濾**：論文的 pivot Quick-Select 已有加密版（上一節），非模糊記錄的遮罩正確、壓縮會因門檻附近的單筆記錄而整批失敗（見上一節的診斷）、成本外推每朵雲每查詢約 40 小時；打包 Bitonic top-K 是替代方案：雲端這一段已接進 `src/`（預設關閉，見上一節），但 Coordinator 還不能接收它的輸出。早期 n=64 版本準確度不足，換精細比較器後的結果見上面各節。`performLocalkNN` 的占位程式沒有動。
 - **論文參數**：ring 16384／depth 21 下，這條流程只能排 2 筆候選。
 
 ## 不確定與限制
@@ -454,6 +482,8 @@ bash exp/repro_build.sh <repo 的 /mnt 路徑> <HEAD 原始碼目錄>
 
 執行檔在 `~/cpknn/repro/repro_ch7`，模式：`pre`、`unit`、`dist`、`local`、`e2e`，參數見檔頭註解。
 
-本地過濾（packed）建置與執行：`bash exp/build_packed.sh <repo 的 /mnt 路徑>`，再 `bash exp/run_packed_mid.sh <n> <查詢數> <K_cap>`（從 WSL 執行，輸出在 `~/cpknn/repro/packed_filter`）。
+`src/` 的打包過濾：`exp/filter_e2e.cpp` 和 `src/KeyManager.cpp`、`src/CloudEntities.cpp`、`src/Querist.cpp` 一起編譯、連結 OpenFHE（目前沒有建置腳本），執行 `filter_e2e <digits.csv> <筆數> <查詢列號>... [checkpack] [leakcheck]`。1297 筆需要約 20 GB 記憶體。
+
+早期的 packed 原型建置與執行：`bash exp/build_packed.sh <repo 的 /mnt 路徑>`，再 `bash exp/run_packed_mid.sh <n> <查詢數> <K_cap>`（從 WSL 執行，輸出在 `~/cpknn/repro/packed_filter`）。
 
 本地過濾（pivot Quick-Select）：`bash exp/build_qs.sh <repo 的 /mnt 路徑>`，再 `bash exp/run_qs.sh <輸出名> --n 32 --queries 2 --T 8 --Kt 8 --kcap 16 --k 5 --compact 1 --sharpen 6 --esq 2`（從 WSL 執行）。診斷：加 `--only 1 --debug 1`，再 `python3 exp/diag_compact.py results/<輸出名>.txt exp/sign_eq.h 32 16 2`；失敗頻率：`python3 exp/sim_compact_fail.py ~/cpknn/repro/digits.csv exp results/qs_diag_n32_q1.txt 2000`。
