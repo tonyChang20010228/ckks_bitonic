@@ -50,6 +50,12 @@ struct FHEParams {
     // true: gap 0.003, error 0.01, 13 levels, about 4x fewer labels differing from exact k-NN in the
     // plaintext model (exp/sim_soft_sort.py). Needs 13 levels after a bootstrap, or a deeper chain.
     bool fine_comparator = false;
+
+    // Shrink candidates before they leave a data cloud; 0 = send full ciphertexts. When set (>= 2),
+    // the cloud maps its scores to [0,1] itself (the range is public), compresses scores and labels to
+    // this many towers and re-encrypts; the coordinator then bootstraps them, so boot_slots must be on.
+    // Clouds and coordinator must be built from the same value.
+    uint32_t send_towers = 0;
 };
 
 

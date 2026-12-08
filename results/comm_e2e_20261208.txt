@@ -1,0 +1,43 @@
+# End-to-end with and without compression at the clouds (FHEParams::send_towers), run 2026-12-08.
+# Command: boot_coord e2e digits.csv <repeats> [towers=N]; 2 clouds x 4 records, k=3, 10 classes.
+=== demo (default parameters)
+exit=0
+PASS
+=== towers=0 (full)
+exit=0
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.01_0.05 send_towers=0 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=5.39381
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00295402,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=51,cloud_s=9.29552,coordinator_s=136.428,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,query=1,expected=3,got=3,max_dev_from_onehot=0.00100038,gap_k_to_k+1=0.00870751,min_gap=0.00171697,bootstraps=51,cloud_s=7.81354,coordinator_s=138.344,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,query=2,expected=5,got=5,max_dev_from_onehot=0.00333844,gap_k_to_k+1=0.028698,min_gap=0.0020849,bootstraps=51,cloud_s=7.66953,coordinator_s=134.978,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,query=3,expected=3,got=3,max_dev_from_onehot=0.00261821,gap_k_to_k+1=0.0020849,min_gap=0.0020849,bootstraps=51,cloud_s=8.70095,coordinator_s=136.619,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,query=4,expected=5,got=5,max_dev_from_onehot=0.00218158,gap_k_to_k+1=0.0152075,min_gap=0.000858487,bootstraps=51,cloud_s=7.20881,coordinator_s=135.583,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,query=5,expected=5,got=5,max_dev_from_onehot=0.0033672,gap_k_to_k+1=0.0423111,min_gap=0.00858487,bootstraps=51,cloud_s=7.56305,coordinator_s=135.965,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,label_agreement=6/6
+wall=924.02s maxrss=12535708kB
+=== towers=2
+exit=0
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.01_0.05 send_towers=2 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=5.1401
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00292937,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=99,cloud_s=8.79226,coordinator_s=226.509,sent_ciphertexts=16,max_towers_sent=2,sent_MB=16.8307
+boot,e2e,query=1,expected=3,got=3,max_dev_from_onehot=0.00100055,gap_k_to_k+1=0.00870751,min_gap=0.00171697,bootstraps=99,cloud_s=9.71721,coordinator_s=223.195,sent_ciphertexts=16,max_towers_sent=2,sent_MB=16.8307
+boot,e2e,query=2,expected=5,got=5,max_dev_from_onehot=0.00335012,gap_k_to_k+1=0.028698,min_gap=0.0020849,bootstraps=99,cloud_s=9.14637,coordinator_s=221.197,sent_ciphertexts=16,max_towers_sent=2,sent_MB=16.8307
+boot,e2e,query=3,expected=3,got=3,max_dev_from_onehot=0.00256808,gap_k_to_k+1=0.0020849,min_gap=0.0020849,bootstraps=99,cloud_s=8.68501,coordinator_s=222.475,sent_ciphertexts=16,max_towers_sent=2,sent_MB=16.8307
+boot,e2e,query=4,expected=5,got=5,max_dev_from_onehot=0.00217738,gap_k_to_k+1=0.0152075,min_gap=0.000858487,bootstraps=99,cloud_s=9.40999,coordinator_s=222.623,sent_ciphertexts=16,max_towers_sent=2,sent_MB=16.8307
+boot,e2e,query=5,expected=5,got=5,max_dev_from_onehot=0.00336103,gap_k_to_k+1=0.0423111,min_gap=0.00858487,bootstraps=99,cloud_s=8.6375,coordinator_s=222.559,sent_ciphertexts=16,max_towers_sent=2,sent_MB=16.8307
+boot,e2e,label_agreement=6/6
+wall=1492.82s maxrss=12170456kB
+=== towers=13
+exit=0
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.01_0.05 send_towers=13 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=4.99408
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00294603,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=83,cloud_s=8.10399,coordinator_s=189.812,sent_ciphertexts=16,max_towers_sent=13,sent_MB=109.137
+boot,e2e,query=1,expected=3,got=3,max_dev_from_onehot=0.00099599,gap_k_to_k+1=0.00870751,min_gap=0.00171697,bootstraps=83,cloud_s=6.97358,coordinator_s=188.404,sent_ciphertexts=16,max_towers_sent=13,sent_MB=109.137
+boot,e2e,label_agreement=2/2
+wall=427.88s maxrss=12149904kB
+=== towers=24
+exit=0
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.01_0.05 send_towers=24 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=4.62541
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00292461,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=67,cloud_s=8.87142,coordinator_s=160.199,sent_ciphertexts=16,max_towers_sent=24,sent_MB=201.443
+boot,e2e,query=1,expected=3,got=3,max_dev_from_onehot=0.00100126,gap_k_to_k+1=0.00870751,min_gap=0.00171697,bootstraps=67,cloud_s=8.96309,coordinator_s=160.489,sent_ciphertexts=16,max_towers_sent=24,sent_MB=201.443
+boot,e2e,label_agreement=2/2
+wall=371.58s maxrss=12375812kB
+=== done
+

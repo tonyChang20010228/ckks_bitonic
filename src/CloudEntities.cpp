@@ -226,17 +226,26 @@ std::vector<EncryptedRecord> DataCloud::performLocalkNN(
 
     ReEncryptionKey rk = rk_out_map.at(coordinator_id);
 
+    if (params.send_towers) {
+        // 2 towers is the least a ciphertext can have and still be bootstrapped.
+        if (params.send_towers < 2 || !params.boot_slots || !(params.score_hi > params.score_lo)) {
+            throw std::runtime_error("DataCloud Error: send_towers needs >= 2, boot_slots and the score range.");
+        }
+    }
+
     for (const auto& rec : local_topk) {
+        EncryptedRecord out = rec;
+        if (params.send_towers) {
+            // Normalise here: afterwards the coordinator has no level left to spend before bootstrapping.
+            const double inv = 1.0 / (params.score_hi - params.score_lo);
+            out.ct_d = cc->EvalAdd(cc->EvalMult(out.ct_d, inv), -params.score_lo * inv);
+            out.ct_d = cc->Compress(out.ct_d, params.send_towers);
+            out.ct_y = cc->Compress(out.ct_y, params.send_towers);
+        }
+
         EncryptedRecord reenc_rec;
-
-        // 真正 PRE:
-        reenc_rec.ct_d = cc->ReEncrypt(rec.ct_d, rk);
-        reenc_rec.ct_y = cc->ReEncrypt(rec.ct_y, rk);
-
-        // skeleton: 不做 re-encrypt，直接沿用
-        // reenc_rec.ct_d = rec.ct_d;
-        // reenc_rec.ct_y = rec.ct_y;
-
+        reenc_rec.ct_d = cc->ReEncrypt(out.ct_d, rk);
+        reenc_rec.ct_y = cc->ReEncrypt(out.ct_y, rk);
         reencrypted_results.push_back(reenc_rec);
     }
 
@@ -553,12 +562,18 @@ Ciphertext<DCRTPoly> Coordinator::aggregateAndVote(
     }
 
     // 2. Map scores from the public range [score_lo, score_hi] to [0,1]
+    //    (already done by the clouds when they compress, see FHEParams::send_towers)
     if (!(params.score_hi > params.score_lo)) {
         throw std::runtime_error("Coordinator Error: FHEParams::score_lo / score_hi are not set.");
     }
-    const double inv = 1.0 / (params.score_hi - params.score_lo);
-    for (auto& rec : merged_candidates) {
-        rec.ct_d = cc->EvalAdd(cc->EvalMult(rec.ct_d, inv), -params.score_lo * inv);
+    if (params.send_towers && !params.boot_slots) {
+        throw std::runtime_error("Coordinator Error: compressed candidates need boot_slots.");
+    }
+    if (!params.send_towers) {
+        const double inv = 1.0 / (params.score_hi - params.score_lo);
+        for (auto& rec : merged_candidates) {
+            rec.ct_d = cc->EvalAdd(cc->EvalMult(rec.ct_d, inv), -params.score_lo * inv);
+        }
     }
 
     // 3. Global Top-k selection

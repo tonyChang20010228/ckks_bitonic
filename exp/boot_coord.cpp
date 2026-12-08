@@ -1,7 +1,9 @@
 // exp/boot_coord.cpp
 // Coordinator with bootstrapping (FHEParams::boot_slots), using the src/ classes.
-// Usage: boot_coord <check|sort|e2e> <digits.csv> [repeats] [fine]
+// Usage: boot_coord <check|sort|e2e> <digits.csv> [repeats] [fine] [towers=N]
 //   "fine" selects the finer comparator (FHEParams::fine_comparator).
+//   "towers=N" makes the clouds compress candidates before sending them (FHEParams::send_towers, e2e only).
+//   e2e reports the serialized size of everything the clouds send to the coordinator.
 //   check : encrypt under a cloud -> compress to 2 towers -> PRE -> bootstrap, compare with the plaintext
 //           (a ciphertext that still has many levels is returned unchanged by EvalBootstrap, so
 //            without the compression nothing would be tested)
@@ -9,6 +11,10 @@
 //   e2e   : 2 clouds x 4 Digits records, k=3, 10 classes, full protocol, label compared with plaintext k-NN
 // Ring 32768, NOT 128-bit secure.
 #include "openfhe.h"
+#include "ciphertext-ser.h"
+#include "cryptocontext-ser.h"
+#include "key/key-ser.h"
+#include "scheme/ckksrns/ckksrns-ser.h"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -46,7 +52,17 @@ int main(int argc, char** argv) {
     }
     const std::string mode = argv[1];
     const int repeats = argc > 3 ? std::stoi(argv[3]) : 3;
-    const bool fine = argc > 4 && std::string(argv[4]) == "fine";
+    bool fine = false;
+    uint32_t send_towers = 0;
+    for (int i = 4; i < argc; ++i) {
+        const std::string opt = argv[i];
+        if (opt == "fine") fine = true;
+        else if (opt.rfind("towers=", 0) == 0) send_towers = std::stoul(opt.substr(7));
+        else {
+            std::cerr << "unknown option " << opt << "\n";
+            return 2;
+        }
+    }
 
     std::vector<std::vector<double>> X;
     std::vector<int> y;
@@ -81,6 +97,7 @@ int main(int argc, char** argv) {
         params.k_out_local = PER_CLOUD;
         params.num_classes = C;
         params.fine_comparator = fine;
+        params.send_towers = send_towers;
         {  // public score range, as in exp/repro_ch7.cpp
             double lo = 1e300, hi = -1e300;
             for (size_t a = 0; a < X.size(); a += 3)
@@ -109,7 +126,7 @@ int main(int argc, char** argv) {
         coord.registerFinalReKey("Querist", km.generateReKey("Coordinator", "Querist"));
         std::cout << "# mode=" << mode << " ring=32768 scale=59 depth=" << params.mult_depth << " after=" << kAfter
                   << " boot_slots=" << kBootSlots << " comparator=" << (fine ? "0.003_0.01" : "0.01_0.05")
-                  << " NOT-128-bit-secure, score range [" << params.score_lo << ","
+                  << " send_towers=" << send_towers << " NOT-128-bit-secure, score range [" << params.score_lo << ","
                   << params.score_hi << "], keygen_s=" << secs(t0) << std::endl;
 
         auto enc = [&](const std::string& id, const std::vector<double>& v) {
@@ -260,6 +277,16 @@ int main(int argc, char** argv) {
                 for (auto& cl : clouds)
                     cand[cl.getCloudId()] = cl.performLocalkNN(querist.encryptQuery(tiled, cl.getPublicKey()), "Coordinator");
                 const double t_cloud = secs(ta);
+                size_t sent_bytes = 0, sent_cts = 0, sent_towers = 0;
+                for (const auto& kv : cand)
+                    for (const auto& rec : kv.second)
+                        for (const auto& c : {rec.ct_d, rec.ct_y}) {
+                            std::stringstream ss;
+                            Serial::Serialize(c, ss, SerType::BINARY);
+                            sent_bytes += ss.str().size();
+                            sent_towers = std::max(sent_towers, (size_t)c->GetElements()[0].GetNumOfElements());
+                            ++sent_cts;
+                        }
                 const long boots0 = coord.bootstrapCount();
                 ta = Clock::now();
                 auto ct = coord.aggregateAndVote(cand, "Querist");
@@ -283,7 +310,8 @@ int main(int argc, char** argv) {
                 std::cout << "boot,e2e,query=" << qi << ",expected=" << expected << ",got=" << got
                           << ",max_dev_from_onehot=" << dev << ",gap_k_to_k+1=" << k_gap << ",min_gap=" << min_gap
                           << ",bootstraps=" << coord.bootstrapCount() - boots0 << ",cloud_s=" << t_cloud
-                          << ",coordinator_s=" << t_coord << std::endl;
+                          << ",coordinator_s=" << t_coord << ",sent_ciphertexts=" << sent_cts
+                          << ",max_towers_sent=" << sent_towers << ",sent_MB=" << sent_bytes / 1e6 << std::endl;
             }
             std::cout << "boot,e2e,label_agreement=" << agree << "/" << repeats << std::endl;
         } else {

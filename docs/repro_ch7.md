@@ -177,7 +177,7 @@ ring 16384、scale 50、depth 21、HYBRID、FLEXIBLEAUTOEXT。100 筆 Digits 記
 
 - 解密誤差是對所有 slot 取最大值。tower ≥2 時另外在 Coordinator 金鑰下做一次平方，誤差 ≤6e-8，表示剩下的層可以用。
 - 壓縮每個候選約 5 ms；兩個密文的重加密從 47 ms 降到 6–19 ms。
-- **這只是傳輸大小，端到端還沒有省到。** tower 數−1 就是 Coordinator 剩下可用的層數，而一次比較交換要 11 層。要壓到 1–2 層，Coordinator 必須能 bootstrapping：原型已做、也單獨測過「壓到 2 層 → 重加密 → bootstrap」可行（下一節），但端到端流程還沒有接上壓縮；支援 bootstrapping 的參數不同，大小要重量。
+- **這一節只是傳輸大小。** tower 數−1 就是 Coordinator 剩下可用的層數，而一次比較交換要 11 層。要壓到 1–2 層，Coordinator 必須能 bootstrapping，那是另一組參數；端到端的實測見後面「壓縮接上端到端」一節。本表的 ring 16384 大小**不能**直接當成端到端的通訊量。
 - **更正：** `LevelReduce` 只在 `FIXEDMANUAL` 下有作用；本專案是 `FLEXIBLEAUTOEXT`，實測降 10 層後 tower 數仍是 23。`exp/repro_ch7.cpp` 的 `lr` 選項因此沒有作用，先前「BV 下降到 2–20 個 tower 仍失敗」的結論撤回（BV 搭配少量 tower 其實沒測過）。
 
 ## Coordinator 加 bootstrapping：排 8 筆（2026-12-07，[exp/boot_coord.cpp](../exp/boot_coord.cpp)）
@@ -195,7 +195,7 @@ ring 16384、scale 50、depth 21、HYBRID、FLEXIBLEAUTOEXT。100 筆 Digits 記
 - 第 1 組排序有兩筆放錯位置（兩者距離只差 0.017）。同一組多項式的明文模型放錯一模一樣的位置，加密結果和模型最多差 7e-4，所以原因是**近似比較器**：每次軟交換會讓距離偏移最多約 0.01，差距小於約 0.02 的兩筆可能顛倒。
 - 端到端有 3 個查詢的第 3、4 名差距小於比較器的 gap 0.01，標籤仍然一致，但這不保證每次都會。
 - 只確認層數很低的密文會真的 bootstrap；`EvalBootstrap` 遇到層數還很多的密文會原樣回傳。
-- 端到端**沒有**使用上一節的壓縮：雲端仍送完整密文。這組參數下的密文大小沒有量。
+- 這組端到端沒有用壓縮（雲端送完整密文）；加上壓縮的結果見後面「壓縮接上端到端」一節。
 
 **近似比較器多常改變分類結果**（[exp/sim_soft_sort.py](../exp/sim_soft_sort.py)，**明文模型，不是加密量測**；每列 20000 次、候選是 Digits 隨機抽的記錄；輸出 [results/sim_soft_sort.txt](../results/sim_soft_sort.txt)）：
 
@@ -234,6 +234,27 @@ ring 16384、scale 50、depth 21、HYBRID、FLEXIBLEAUTOEXT。100 筆 Digits 記
 - 預設仍是原比較器：不用 bootstrapping 的 demo（depth 52）放不下 13 層的版本；demo 已重跑通過。
 - 精細版有一組（兩筆距離只差 0.0006）加密結果和明文模型差到 0.003，比原比較器的最大差 7e-4 大。推測是多項式較陡、CKKS 雜訊被放大，沒有驗證。
 - 加密只有 3 組排序和 6 個查詢，看不出 0.5% 和 2.3% 的差別；比例的結論來自明文模擬。
+
+## 壓縮接上端到端（2026-12-08，`FHEParams::send_towers`，預設關閉）
+
+**做了什麼。** 開啟時，雲端先把分數用公開範圍正規化到 [0,1]，把距離和標籤密文壓到指定的 tower 數，再重加密；Coordinator 收到後在需要時 bootstrap。正規化移到雲端是因為壓到 2 層後，Coordinator 沒有多的層可以先做這一步。預設 0 就是原本行為，原本的 demo 仍通過。
+
+設定和上一節相同（ring 32768、深度 37、**非 128-bit**、原比較器、2 朵雲各 4 筆、k=3）。傳輸量是 16 個密文序列化後的實際大小。原始輸出：[results/comm_e2e_20261208.txt](../results/comm_e2e_20261208.txt)。
+
+| 送出的 tower 數 | 雲端送出（8 個候選） | bootstrap／查詢 | Coordinator | 雲端＋Coordinator | 標籤一致 |
+|---|---|---|---|---|---|
+| 38（不壓縮） | 314.7 MB | 51 | 136.3 s | 144.4 s | 6/6 |
+| 24 | 201.4 MB | 67 | 160.3 s | 169.3 s | 2/2 |
+| 13 | 109.1 MB | 83 | 189.1 s | 196.6 s | 2/2 |
+| 2 | 16.8 MB | 99 | 223.1 s | 232.2 s | 6/6 |
+
+時間是各查詢的平均；尖峰記憶體約 12.1–12.5 GB，四組相近。
+
+- **壓到 2 層：傳輸量少約 19 倍，計算多約 88 s（61%）。** 不壓縮時密文帶來的層數夠做前 3 階排序；壓縮後這 3 階也要 bootstrap（多 48 次）。
+- **網路快的時候壓縮反而比較慢。** 只算計算加傳輸（**推算**，假設兩朵雲的資料依序經過 Coordinator 的同一條連線）：頻寬高於約 36 Mbit/s 時不壓縮最快；低於約 21 Mbit/s 時壓到 2 層最快。
+- 每個候選：不壓縮 39.3 MB、2 層 2.10 MB。外推到 M=10、K_out=2048 是約 806 GB 和 43 GB（**外推**；Coordinator 目前也排不了那麼多筆）。
+- 19 倍是跟「同一組參數的不壓縮密文」比。跟稿件參數（ring 16384、depth 21）的 11.55 MB 比，2.10 MB 是少 5.5 倍。
+- 24 層和 13 層各只跑 2 個查詢。
 
 ## 準確率：明文基準（2026-12-07，[exp/plain_accuracy.py](../exp/plain_accuracy.py)）
 **明文 k-NN，不是加密量測。** Digits、500 筆測試／1297 筆資料庫、k=5。原始輸出：[results/plain_accuracy_digits.txt](../results/plain_accuracy_digits.txt)。
