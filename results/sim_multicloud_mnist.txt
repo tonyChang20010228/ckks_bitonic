@@ -1,0 +1,30 @@
+# PLAINTEXT model, not an encrypted measurement; no CKKS or bootstrapping noise
+# MNIST database=60000 train, queries=first 1000 test, M=10 (6000 per cloud, padded to 8192, 55 stages), K_out=16
+# distances = squared Euclidean on [0,1] pixels; worst-case bound 784, calibrated bound 291 (1.2 x max pairwise distance of 2000 spare test images)
+# largest query-database distance 266.3, median nearest 19.4
+# exact k-NN accuracy k=3: 96.20%
+# exact k-NN accuracy k=5: 96.10%
+bound,bound_value,distances_over_bound,filter,coord,k,agree_pct,agree_lo95,agree_hi95,acc_pct,acc_lo95,acc_hi95,topk_dist_err_median,topk_dist_err_p99,topk_dist_err_max,argmax_not_onehot_pct
+worst_case,784,0,exact,exact,3,100.00,99.62,100.00,96.20,94.83,97.22,0.000,0.000,0.000,0.00
+worst_case,784,0,exact,exact,5,100.00,99.62,100.00,96.10,94.71,97.13,0.000,0.000,0.000,0.00
+worst_case,784,0,exact,fine,3,99.60,98.98,99.84,96.00,94.60,97.05,0.994,2.709,3.361,0.20
+worst_case,784,0,exact,fine,5,99.40,98.70,99.72,96.30,94.94,97.30,1.220,2.735,3.361,0.20
+worst_case,784,0,fine,exact,3,99.90,99.44,99.98,96.30,94.94,97.30,0.497,1.258,1.507,0.00
+worst_case,784,0,fine,exact,5,99.60,98.98,99.84,96.10,94.71,97.13,0.616,1.298,1.507,0.00
+worst_case,784,0,fine,fine,3,99.60,98.98,99.84,96.00,94.60,97.05,1.247,2.935,3.340,0.20
+worst_case,784,0,fine,fine,5,99.40,98.70,99.72,95.90,94.49,96.96,1.461,3.039,3.515,0.10
+calibrated,291,0,exact,exact,3,100.00,99.62,100.00,96.20,94.83,97.22,0.000,0.000,0.000,0.00
+calibrated,291,0,exact,exact,5,100.00,99.62,100.00,96.10,94.71,97.13,0.000,0.000,0.000,0.00
+calibrated,291,0,exact,fine,3,99.50,98.83,99.79,96.40,95.06,97.39,0.311,0.762,0.997,0.30
+calibrated,291,0,exact,fine,5,99.50,98.83,99.79,96.20,94.83,97.22,0.381,0.854,1.209,0.20
+calibrated,291,0,fine,exact,3,99.80,99.27,99.95,96.20,94.83,97.22,0.352,0.842,1.152,0.00
+calibrated,291,0,fine,exact,5,99.80,99.27,99.95,96.10,94.71,97.13,0.396,0.879,1.152,0.00
+calibrated,291,0,fine,fine,3,99.40,98.70,99.72,96.30,94.94,97.30,0.522,1.139,1.520,0.30
+calibrated,291,0,fine,fine,5,99.60,98.98,99.84,96.10,94.71,97.13,0.597,1.194,1.520,0.00
+
+# fine/fine: gap = distance(rank k+1) - distance(rank k); margin = winner votes - runner-up votes
+bound,k,disagreeing_queries,comparator_resolution,median_gap,gap_below_resolution_pct,disagree_with_margin_le1_pct,all_with_margin_le1_pct
+worst_case,3,4,2.35,0.649,89.3,100.0,8.6
+worst_case,5,6,2.35,0.420,97.7,83.3,3.9
+calibrated,3,6,0.87,0.649,58.4,100.0,8.6
+calibrated,5,4,0.87,0.420,75.2,75.0,3.9
