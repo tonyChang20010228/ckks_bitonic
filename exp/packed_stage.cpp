@@ -1,17 +1,20 @@
 // exp/packed_stage.cpp
 // Cost and accuracy of ONE stage of the slot-packed Bitonic top-K local filter at full size.
 //
-// Layout (ring 32768, 16384 slots, N = 2048 positions = 1297 records padded):
+// Layout (ring 32768, 16384 slots, N positions = records padded to a power of two):
 //   D       : distance of position j in slot c*N+j for every c (period N, so it bootstraps sparsely)
-//   Y0 / Y1 : one-hot label, class c of position j in slot c*N+j; classes 0-7 and 8-9
-// One round = bootstrap D, Y0, Y1, then one compare-exchange stage of the network in exp/sim_topk_filter.py.
+//   Y0..    : one-hot label, 16384/N classes per ciphertext (N=2048: classes 0-7 and 8-9; N=8192: five)
+// One round = bootstrap D and every Y, then one compare-exchange stage of the network in exp/sim_topk_filter.py.
 // The decrypted result is compared with a plaintext model of the same stage after every step.
+// The distance is the squared distance divided by the number of features (public bound, features in [0,1]).
 // Ring 32768 with this depth is NOT 128-bit secure.
 //
-// Usage: packed_stage <digits.csv> [coarse] [full] [query=ROW]   (ROW >= 1297; the first 1297 rows are the database)
-//   default: three sample stages, each preceded by a bootstrap
-//   full   : every stage of the network (bootstrapping only when levels run out), then the first k=5
-//            positions are compared with exact k-NN
+// Usage: packed_stage <data.csv> [coarse] [full] [query=ROW] [records=R] [par=P]
+//   data.csv: label, features; the first R rows (default 1297) are the database, ROW >= R is the query
+//   par=P   : how many ciphertexts are bootstrapped at the same time (default all of them)
+//   default : three sample stages, each preceded by a bootstrap
+//   full    : every stage of the network (bootstrapping only when levels run out), then the first k=5
+//             positions are compared with exact k-NN
 #include "openfhe.h"
 #include "packed_sort.h"
 #include "../include/sign_cmp.h"
@@ -32,7 +35,8 @@ using onehot::CT;
 using Clock = std::chrono::steady_clock;
 static double secs(Clock::time_point a) { return std::chrono::duration<double>(Clock::now() - a).count(); }
 
-static const uint32_t kN = 2048, kRecords = 1297, kKout = 16, kC = 10, kSlots = 16384, kAfter = 15;
+static const uint32_t kKout = 16, kC = 10, kSlots = 16384, kAfter = 15;
+static uint32_t kN = 2048, kRecords = 1297;  // set from records= before anything else uses them
 
 using Pairs = std::vector<std::pair<uint32_t, uint32_t>>;  // (position receiving the min, ... the max)
 
@@ -102,21 +106,33 @@ static void Stage(const CryptoContext<DCRTPoly>& cc, const Pairs& pairs, CT& D, 
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cerr << "usage: packed_stage <digits.csv> [coarse] [full]\n";
+        std::cerr << "usage: packed_stage <data.csv> [coarse] [full] [query=ROW] [records=R] [par=P]\n";
         return 2;
     }
     bool coarse = false, full = false;
-    size_t query_row = kRecords;
+    size_t query_row = 0;
+    int par = 0;
     for (int i = 2; i < argc; ++i) {
         const std::string opt = argv[i];
         if (opt == "coarse") coarse = true;
         else if (opt == "full") full = true;
         else if (opt.rfind("query=", 0) == 0) query_row = std::stoul(opt.substr(6));
+        else if (opt.rfind("records=", 0) == 0) kRecords = std::stoul(opt.substr(8));
+        else if (opt.rfind("par=", 0) == 0) par = std::stoi(opt.substr(4));
         else {
             std::cerr << "unknown option " << opt << "\n";
             return 2;
         }
     }
+    if (kRecords <= kKout || kRecords > kSlots / 2) {
+        std::cerr << "records must be in (" << kKout << ", " << kSlots / 2 << "]\n";
+        return 2;
+    }
+    for (kN = 2 * kKout; kN < kRecords;) kN *= 2;
+    if (!query_row) query_row = kRecords;
+    const uint32_t per = kSlots / kN;                // classes held by one label ciphertext
+    const uint32_t nY = (kC + per - 1) / per;        // label ciphertexts
+    if (par <= 0) par = 1 + nY;
     const auto& poly = coarse ? kCmpStages : kCmpFineStages;
 
     std::vector<int> lab;
@@ -137,14 +153,15 @@ int main(int argc, char** argv) {
     }
 
     try {
-        // plaintext model: distance / 64 (data-independent bound for features in [0,1]); padding = 1
+        // plaintext model: distance / #features (data-independent bound for features in [0,1]); padding = 1
         std::vector<double> md(kN, 1.0);
         std::vector<std::vector<double>> my(kC, std::vector<double>(kN, 0.0));
         const std::vector<double>& q = X[query_row];
+        const double bound = static_cast<double>(q.size());
         for (uint32_t j = 0; j < kRecords; ++j) {
             double s = 0;
             for (size_t r = 0; r < q.size(); ++r) s += (X[j][r] - q[r]) * (X[j][r] - q[r]);
-            md[j] = s / 64.0;
+            md[j] = s / bound;
             my[lab[j]][j] = 1.0;
         }
 
@@ -178,16 +195,18 @@ int main(int argc, char** argv) {
         std::cout << "# ring=32768 scale=59 depth=" << depth << " after=" << kAfter << " NOT-128-bit-secure, N=" << kN
                   << " records=" << kRecords << " Kout=" << kKout << " network_stages=" << net.size()
                   << " comparator=" << (coarse ? "0.01_0.05" : "0.003_0.01")
-                  << " levels_per_stage=" << packed::StageLevels(poly) << " setup_s=" << secs(t0) << std::endl;
+                  << " levels_per_stage=" << packed::StageLevels(poly) << " setup_s=" << secs(t0)
+                  << " features=" << q.size() << " label_ciphertexts=" << nY << " parallel_boots=" << par << std::endl;
 
         auto vecD = [&]() {
             std::vector<double> v(kSlots);
             for (uint32_t s = 0; s < kSlots; ++s) v[s] = md[s % kN];
             return v;
         };
-        auto vecY = [&](int i) {  // i=0: classes 0..7, i=1: classes 8,9 repeated (period 2N)
+        auto vecY = [&](uint32_t i) {  // classes i*per.. ; a last, partly filled ciphertext repeats them
+            const uint32_t first = i * per, count = std::min(per, kC - first);
             std::vector<double> v(kSlots);
-            for (uint32_t s = 0; s < kSlots; ++s) v[s] = my[i == 0 ? s / kN : 8 + (s / kN) % 2][s % kN];
+            for (uint32_t s = 0; s < kSlots; ++s) v[s] = my[first + (s / kN) % count][s % kN];
             return v;
         };
         auto enc = [&](const std::vector<double>& v) {
@@ -210,7 +229,13 @@ int main(int argc, char** argv) {
         };
 
         CT D = enc(vecD());
-        std::vector<CT> Y = {enc(vecY(0)), enc(vecY(1))};
+        std::vector<CT> Y;
+        for (uint32_t i = 0; i < nY; ++i) Y.push_back(enc(vecY(i)));
+        auto err_labels = [&]() {
+            double e = 0;
+            for (uint32_t i = 0; i < nY; ++i) e = std::max(e, maxerr(Y[i], vecY(i)));
+            return e;
+        };
 
         // a sort stage with offset 1, one with offset 2, and a merge stage that leaves half the positions idle
         std::vector<size_t> picks = {0, 1, 15};
@@ -231,25 +256,28 @@ int main(int argc, char** argv) {
             } else if (r == 0) {  // one after another, to time each size on its own
                 boot(D, kN);
                 tb_d = secs(ta);
-                auto t = Clock::now();
-                boot(Y[0], kSlots);
-                tb_y0 = secs(t);
-                t = Clock::now();
-                boot(Y[1], kSlots);
-                tb_y1 = secs(t);
-            } else {
-#pragma omp parallel sections
-                {
-#pragma omp section
-                    boot(D, kN);
-#pragma omp section
-                    boot(Y[0], kSlots);
-#pragma omp section
-                    boot(Y[1], kSlots);
+                for (uint32_t i = 0; i < nY; ++i) {
+                    auto t = Clock::now();
+                    boot(Y[i], kSlots);
+                    if (i == 0) tb_y0 = secs(t);
+                    if (i == 1) tb_y1 = secs(t);
                 }
+            } else {
+                std::string failure;  // an exception must not leave the parallel region
+#pragma omp parallel for num_threads(par) schedule(dynamic, 1)
+                for (int i = 0; i <= (int)nY; ++i) {
+                    try {
+                        if (i == 0) boot(D, kN);
+                        else boot(Y[i - 1], kSlots);
+                    } catch (const std::exception& e) {
+#pragma omp critical
+                        failure = e.what();
+                    }
+                }
+                if (!failure.empty()) throw std::runtime_error(failure);
             }
             tb_all = secs(ta);
-            const double eb_d = maxerr(D, vecD()), eb_y = std::max(maxerr(Y[0], vecY(0)), maxerr(Y[1], vecY(1)));
+            const double eb_d = maxerr(D, vecD()), eb_y = err_labels();
 
             const Pairs& pairs = net[picks[r]];
             ta = Clock::now();
@@ -283,20 +311,21 @@ int main(int argc, char** argv) {
                       << ",boot_D_s," << tb_d << ",boot_Y0_s," << tb_y0 << ",boot_Y1_s," << tb_y1
                       << ",boot_total_s," << tb_all << ",compare_exchange_s," << ts << ",stage_total_s," << tb_all + ts
                       << ",err_D_after_boot," << eb_d << ",err_Y_after_boot," << eb_y << ",err_D_after_stage,"
-                      << maxerr(D, vecD()) << ",err_Y_after_stage,"
-                      << std::max(maxerr(Y[0], vecY(0)), maxerr(Y[1], vecY(1))) << std::endl;
+                      << maxerr(D, vecD()) << ",err_Y_after_stage," << err_labels() << std::endl;
         }
         if (full) {
-            // first k positions of the filter output against exact k-NN (distances in raw squared units)
+            // first k positions of the filter output against exact k-NN. Distances are printed as squared
+            // distances: on the 0..16 pixel values for Digits, on the [0,1] features otherwise.
             const int k = 5;
-            const double raw = 64.0 * 256.0;
+            const double raw = q.size() == 64 ? 64.0 * 256.0 : bound;
             auto decv = [&](const CT& c) {
                 Plaintext pt;
                 cc->Decrypt(kp.secretKey, c, &pt);
                 return pt->GetRealPackedValue();
             };
             const auto dv = decv(D);
-            const std::vector<std::vector<double>> yv = {decv(Y[0]), decv(Y[1])};
+            std::vector<std::vector<double>> yv;
+            for (const auto& c : Y) yv.push_back(decv(c));
             std::vector<uint32_t> ord(kRecords);
             for (uint32_t j = 0; j < kRecords; ++j) ord[j] = j;
             std::stable_sort(ord.begin(), ord.end(), [&](uint32_t a, uint32_t b) { return d0[a] < d0[b]; });
@@ -304,7 +333,7 @@ int main(int argc, char** argv) {
             for (int i = 0; i < k; ++i) {
                 std::vector<double> ye(kC);
                 for (uint32_t c = 0; c < kC; ++c) {
-                    ye[c] = yv[c / 8][(c % 8) * kN + i];
+                    ye[c] = yv[c / per][(c % per) * kN + i];
                     v_enc[c] += ye[c];
                     v_mod[c] += my[c][i];
                 }
@@ -318,7 +347,8 @@ int main(int argc, char** argv) {
             double e_d = 0, e_y = 0;
             for (uint32_t i = 0; i < kKout; ++i) {
                 e_d = std::max(e_d, std::abs(dv[i] - md[i]));
-                for (uint32_t c = 0; c < kC; ++c) e_y = std::max(e_y, std::abs(yv[c / 8][(c % 8) * kN + i] - my[c][i]));
+                for (uint32_t c = 0; c < kC; ++c)
+                    e_y = std::max(e_y, std::abs(yv[c / per][(c % per) * kN + i] - my[c][i]));
             }
             std::cout << "final,vote_encrypted," << win(v_enc) << ",vote_model," << win(v_mod) << ",vote_exact_knn,"
                       << win(v_ex) << ",true_label," << lab[query_row] << ",max_err_vs_model_first_Kout_D," << e_d
