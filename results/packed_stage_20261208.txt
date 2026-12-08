@@ -1,0 +1,6 @@
+# packed_stage digits.csv  (3 stages of the top-K network, run 2026-12-08)
+# ring=32768 scale=59 depth=37 after=15 NOT-128-bit-secure, N=2048 records=1297 Kout=16 network_stages=45 comparator=0.003_0.01 levels_per_stage=14 setup_s=9.23729
+stage,0,offset,1,pairs,1024,boot_mode,serial,boot_D_s,6.83849,boot_Y0_s,8.83075,boot_Y1_s,9.28412,boot_total_s,24.9534,compare_exchange_s,2.11056,stage_total_s,27.0639,err_D_after_boot,6.37045e-05,err_Y_after_boot,0.000173808,err_D_after_stage,6.34286e-05,err_Y_after_stage,0.00350244
+stage,1,offset,2,pairs,1024,boot_mode,parallel,boot_D_s,0,boot_Y0_s,0,boot_Y1_s,0,boot_total_s,19.8105,compare_exchange_s,1.82018,stage_total_s,21.6307,err_D_after_boot,0.000111534,err_Y_after_boot,0.00354163,err_D_after_stage,0.000110331,err_Y_after_stage,0.00354479
+stage,15,offset,32,pairs,512,boot_mode,parallel,boot_D_s,0,boot_Y0_s,0,boot_Y1_s,0,boot_total_s,18.942,compare_exchange_s,1.68124,stage_total_s,20.6232,err_D_after_boot,0.000165347,err_Y_after_boot,0.00351525,err_D_after_stage,0.000161878,err_Y_after_stage,0.00444714
+wall=80.83s maxrss=15464200kB

@@ -1,0 +1,43 @@
+# packed_stage digits.csv full query=ROW for ROW=1360,1374,1384 (first three rows whose exact 5-NN vote margin is <= 1), run 2026-12-08
+=== query 1360
+# ring=32768 scale=59 depth=37 after=15 NOT-128-bit-secure, N=2048 records=1297 Kout=16 network_stages=45 comparator=0.003_0.01 levels_per_stage=14 setup_s=8.63825
+top,0,exact_dist,540,encrypted_dist,519.198,model_dist,545.647,exact_label,8,encrypted_label,8,encrypted_label_weight,0.822688
+top,1,exact_dist,567,encrypted_dist,546.132,model_dist,573.108,exact_label,3,encrypted_label,3,encrypted_label_weight,0.879817
+top,2,exact_dist,573,encrypted_dist,545.534,model_dist,573.424,exact_label,3,encrypted_label,3,encrypted_label_weight,0.889144
+top,3,exact_dist,611,encrypted_dist,585.868,model_dist,610.896,exact_label,8,encrypted_label,8,encrypted_label_weight,0.95054
+top,4,exact_dist,635,encrypted_dist,615.935,model_dist,642.924,exact_label,8,encrypted_label,8,encrypted_label_weight,0.996112
+final,vote_encrypted,8,vote_model,8,vote_exact_knn,8,true_label,3,max_err_vs_model_first_Kout_D,0.00170225,Y,0.0204882
+votes,encrypted,class3=2.00743,class8=2.99588
+votes,model,class3=2.00857,class8=2.99572
+votes,exact,class3=2,class8=3
+final,query_row,1360,shift_first_Kout_min,-27.8897,max,-25.0282,exact_dist_rank5,635,rank6,659
+final,stages,45,bootstrap_rounds,43,filter_total_s,860.598
+wall=913.88s maxrss=16465072kB
+=== query 1374
+# ring=32768 scale=59 depth=37 after=15 NOT-128-bit-secure, N=2048 records=1297 Kout=16 network_stages=45 comparator=0.003_0.01 levels_per_stage=14 setup_s=8.80857
+top,0,exact_dist,442,encrypted_dist,410.88,model_dist,437.4,exact_label,8,encrypted_label,8,encrypted_label_weight,1.00289
+top,1,exact_dist,617,encrypted_dist,592.743,model_dist,618.402,exact_label,9,encrypted_label,9,encrypted_label_weight,0.500411
+top,2,exact_dist,618,encrypted_dist,592.243,model_dist,618.363,exact_label,8,encrypted_label,8,encrypted_label_weight,0.500476
+top,3,exact_dist,683,encrypted_dist,670.651,model_dist,697.064,exact_label,9,encrypted_label,9,encrypted_label_weight,0.571517
+top,4,exact_dist,704,encrypted_dist,673.633,model_dist,698.881,exact_label,8,encrypted_label,8,encrypted_label_weight,0.570156
+final,vote_encrypted,8,vote_model,8,vote_exact_knn,8,true_label,8,max_err_vs_model_first_Kout_D,0.00172133,Y,0.0380411
+votes,encrypted,class8=2.99801,class9=1.99005
+votes,model,class8=3.002,class9=1.99085
+votes,exact,class8=3,class9=2
+final,query_row,1374,shift_first_Kout_min,-28.2023,max,-24.0773,exact_dist_rank5,704,rank6,796
+final,stages,45,bootstrap_rounds,43,filter_total_s,843.371
+wall=898.48s maxrss=16640384kB
+=== query 1384
+# ring=32768 scale=59 depth=37 after=15 NOT-128-bit-secure, N=2048 records=1297 Kout=16 network_stages=45 comparator=0.003_0.01 levels_per_stage=14 setup_s=8.84653
+top,0,exact_dist,536,encrypted_dist,522.859,model_dist,550.576,exact_label,5,encrypted_label,5,encrypted_label_weight,0.500362
+top,1,exact_dist,567,encrypted_dist,523.722,model_dist,550.597,exact_label,9,encrypted_label,9,encrypted_label_weight,0.503383
+top,2,exact_dist,601,encrypted_dist,580.48,model_dist,607.305,exact_label,9,encrypted_label,9,encrypted_label_weight,0.694407
+top,3,exact_dist,612,encrypted_dist,583.859,model_dist,611.928,exact_label,5,encrypted_label,5,encrypted_label_weight,0.688049
+top,4,exact_dist,757,encrypted_dist,726.216,model_dist,753.655,exact_label,5,encrypted_label,5,encrypted_label_weight,1.00536
+final,vote_encrypted,5,vote_model,5,vote_exact_knn,5,true_label,9,max_err_vs_model_first_Kout_D,0.00177985,Y,0.0165427
+votes,encrypted,class5=2.99752,class9=2.00942
+votes,model,class5=3.00057,class9=2.00476
+votes,exact,class5=3,class9=2
+final,query_row,1384,shift_first_Kout_min,-29.1611,max,-26.5649,exact_dist_rank5,757,rank6,789
+final,stages,45,bootstrap_rounds,43,filter_total_s,848.505
+wall=901.84s maxrss=16223652kB
