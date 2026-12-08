@@ -29,6 +29,14 @@ protected:
     // padding positions are 1.
     Ciphertext<DCRTPoly> PackedDistances(const Ciphertext<DCRTPoly>& ct_query);
 
+    // Bootstraps, in parallel, every (ciphertext, slot count) with fewer than `need` levels left; returns how many.
+    long RefreshPacked(const std::vector<std::pair<Ciphertext<DCRTPoly>*, uint32_t>>& cts, uint32_t need);
+
+    // Runs compare-exchange stages (topk::Network) on packed candidates, bootstrapping as needed; keep > 0 is
+    // passed to the last stage (topk::Stage). Returns the number of bootstraps.
+    long RunPackedNetwork(PackedCandidates& cand, const std::vector<std::vector<std::pair<uint32_t, uint32_t>>>& network,
+                          uint32_t keep);
+
     // --- 核心 FHE 輔助函數 (Single-Cloud) ---
     // Inner Product: ct_x * ct_q -> RotSum (Chapter 5.3.1)
     Ciphertext<DCRTPoly> InnerProduct(const Ciphertext<DCRTPoly>& ct_x, const Ciphertext<DCRTPoly>& ct_q, const std::vector<int>& rot_list);
@@ -84,7 +92,7 @@ public:
 
     // distances -> packing -> oblivious top-k_out_local -> everything else zeroed -> PRE.
     // The query is x repeated with period 1024, encrypted under this cloud's key.
-    // Not yet consumed by Coordinator::aggregateAndVote, which takes one ciphertext per candidate.
+    // The result goes to Coordinator::aggregateAndVotePacked.
     PackedCandidates performPackedFilter(const Ciphertext<DCRTPoly>& ct_query, const std::string& coordinator_id);
 
     struct FilterStats {
@@ -138,4 +146,22 @@ public:
     Ciphertext<DCRTPoly> aggregateAndVote(
         const std::map<std::string, std::vector<EncryptedRecord>>& multi_cloud_candidates,
         const std::string& querist_id);
+
+    // The same aggregation for DataCloud::performPackedFilter outputs (one per cloud, already re-encrypted to this
+    // coordinator): merge -> Bitonic sort of the M * k_out_local candidates -> vote of the first k_nearest ->
+    // one-hot ArgMax -> PRE to the querist. Needs M * k_out_local <= filter_positions and the keys of
+    // KeyManager::generatePackedCoordinatorKeys.
+    Ciphertext<DCRTPoly> aggregateAndVotePacked(const std::map<std::string, PackedCandidates>& candidates,
+                                                const std::string& querist_id);
+
+    struct MergeStats {
+        double sort_s = 0, vote_s = 0, pre_s = 0;
+        long bootstraps = 0;
+        size_t stages = 0;
+    };
+    const MergeStats& lastMergeStats() const { return merge_stats; }
+
+private:
+    MergeStats merge_stats;
+    Ciphertext<DCRTPoly> last_votes;  // vote vector of the last aggregateAndVotePacked (for tests)
 };

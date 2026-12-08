@@ -1,0 +1,61 @@
+# DataCloud::performPackedFilter + Coordinator::aggregateAndVotePacked, 2026-12-08. Ring 32768, depth 37: NOT 128-bit secure. i9, 16 threads, WSL.
+# All parties ran one after another on one machine.
+
+## e2e_packed digits.csv 1297 2 1297 1360 1374 1384
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=1297 clouds=2 positions=1024 label_ciphertexts=1 features=64 Kout=16 k=5 mode=full
+keys,Cloud0,records,649,keygen_s,8.24058,data_encrypt_s,50.5333
+cloud,Cloud0,query_row,1297,stages,40,bootstraps,79,distance_s,31.1201,filter_s,749.632,pre_s,0.0217387,max_err_D_vs_model,0.0017001,max_err_Y_vs_model,0.000437119
+cloud,Cloud0,query_row,1360,stages,40,bootstraps,79,distance_s,30.754,filter_s,744.516,pre_s,0.0225532,max_err_D_vs_model,0.00153746,max_err_Y_vs_model,0.0200272
+cloud,Cloud0,query_row,1374,stages,40,bootstraps,79,distance_s,30.7077,filter_s,742.583,pre_s,0.0205455,max_err_D_vs_model,0.00148517,max_err_Y_vs_model,0.00911142
+cloud,Cloud0,query_row,1384,stages,40,bootstraps,79,distance_s,31.1633,filter_s,743.499,pre_s,0.0205636,max_err_D_vs_model,0.00160869,max_err_Y_vs_model,0.00859243
+keys,Cloud1,records,648,keygen_s,7.37479,data_encrypt_s,41.7354
+cloud,Cloud1,query_row,1297,stages,40,bootstraps,79,distance_s,30.9937,filter_s,746.113,pre_s,0.0204115,max_err_D_vs_model,0.00171658,max_err_Y_vs_model,0.000388506
+cloud,Cloud1,query_row,1360,stages,40,bootstraps,79,distance_s,30.9991,filter_s,744.856,pre_s,0.0203633,max_err_D_vs_model,0.00153801,max_err_Y_vs_model,0.0139352
+cloud,Cloud1,query_row,1374,stages,40,bootstraps,79,distance_s,30.805,filter_s,743.102,pre_s,0.0195523,max_err_D_vs_model,0.0015382,max_err_Y_vs_model,0.0181974
+cloud,Cloud1,query_row,1384,stages,40,bootstraps,79,distance_s,30.9375,filter_s,742.212,pre_s,0.0221959,max_err_D_vs_model,0.00159652,max_err_Y_vs_model,0.0112483
+keys,Coordinator,keygen_s,7.7183
+coord,query_row,1297,stages,15,bootstraps,31,sort_s,279.184,vote_s,20.3513,pre_s,0.00905187,total_s,299.545,max_err_votes_vs_model,0.000968296,max_abs_other_vote_slots,4.98997e-05
+result,query_row,1297,encrypted,4,max_dev_from_onehot,0.00492644,model,4,exact_knn,4,true_label,4,votes4=5.001/5.00072/5
+coord,query_row,1360,stages,15,bootstraps,31,sort_s,278.712,vote_s,20.0778,pre_s,0.00792125,total_s,298.798,max_err_votes_vs_model,0.000966515,max_abs_other_vote_slots,3.46867e-05
+result,query_row,1360,encrypted,8,max_dev_from_onehot,0.0138283,model,8,exact_knn,8,true_label,3,votes3=2.00083/2.00061/2,votes8=3.00439/3.0038/3
+coord,query_row,1374,stages,15,bootstraps,31,sort_s,278.695,vote_s,20.449,pre_s,0.00979682,total_s,299.154,max_err_votes_vs_model,0.00146761,max_abs_other_vote_slots,5.7301e-05
+result,query_row,1374,encrypted,8,max_dev_from_onehot,0.0126223,model,8,exact_knn,8,true_label,8,votes8=3.003/3.00153/3,votes9=1.99108/1.9918/2
+coord,query_row,1384,stages,15,bootstraps,31,sort_s,279.354,vote_s,20.5385,pre_s,0.00886355,total_s,299.902,max_err_votes_vs_model,0.00122544,max_abs_other_vote_slots,4.04572e-05
+result,query_row,1384,encrypted,5,max_dev_from_onehot,0.00521304,model,5,exact_knn,5,true_label,9,votes5=3.00873/3.0075/3,votes9=1.98846/1.98867/2
+summary,label_matches_exact_knn,4/4
+wall=7521.30s maxrss=18869744kB
+
+## e2e_packed digits.csv 64 2 1297 1360
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=64 clouds=2 positions=32 label_ciphertexts=1 features=64 Kout=16 k=5 mode=full
+keys,Cloud0,records,32,keygen_s,5.93673,data_encrypt_s,2.24018
+cloud,Cloud0,query_row,1297,stages,15,bootstraps,29,distance_s,1.90403,filter_s,274.687,pre_s,0.0208628,max_err_D_vs_model,4.1692e-05,max_err_Y_vs_model,0.0018235
+cloud,Cloud0,query_row,1360,stages,15,bootstraps,29,distance_s,1.88143,filter_s,272.731,pre_s,0.0215519,max_err_D_vs_model,1.8754e-05,max_err_Y_vs_model,0.00104713
+keys,Cloud1,records,32,keygen_s,5.75492,data_encrypt_s,2.2331
+cloud,Cloud1,query_row,1297,stages,15,bootstraps,29,distance_s,1.81352,filter_s,273.201,pre_s,0.0193708,max_err_D_vs_model,3.57425e-05,max_err_Y_vs_model,0.00110094
+cloud,Cloud1,query_row,1360,stages,15,bootstraps,29,distance_s,1.67103,filter_s,273.69,pre_s,0.0211781,max_err_D_vs_model,1.88718e-05,max_err_Y_vs_model,0.000806348
+keys,Coordinator,keygen_s,6.10097
+coord,query_row,1297,stages,15,bootstraps,31,sort_s,279.213,vote_s,20.6824,pre_s,0.00901932,total_s,299.908,max_err_votes_vs_model,0.000481575,max_abs_other_vote_slots,2.43728e-05
+result,query_row,1297,encrypted,4,max_dev_from_onehot,0.00879103,model,4,exact_knn,4,true_label,4,votes4=4.00261/4.00304/4,votes6=1.00173/1.00125/1
+coord,query_row,1360,stages,15,bootstraps,31,sort_s,278.552,vote_s,20.3068,pre_s,0.00912947,total_s,298.868,max_err_votes_vs_model,0.000744468,max_abs_other_vote_slots,4.07435e-05
+result,query_row,1360,encrypted,8,max_dev_from_onehot,0.0120552,model,8,exact_knn,8,true_label,3,votes3=1.50301/1.50284/1,votes8=3.48906/3.48931/4
+summary,label_matches_exact_knn,2/2
+wall=1726.08s maxrss=14437504kB
+
+## e2e_packed digits.csv 1297 3 1360 1384 synthetic positions=2048
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=1297 clouds=3 positions=2048 label_ciphertexts=2 features=64 Kout=16 k=5 mode=synthetic-candidates
+keys,Coordinator,keygen_s,8.6752
+coord,query_row,1360,stages,21,bootstraps,65,sort_s,422.366,vote_s,22.0864,pre_s,0.00911836,total_s,444.47,max_err_votes_vs_model,0.000544062,max_abs_other_vote_slots,5.1488e-05
+result,query_row,1360,encrypted,8,max_dev_from_onehot,0.0138394,model,8,exact_knn,8,true_label,3,votes3=1.99668/1.99645/2,votes8=3.00242/3.00274/3
+coord,query_row,1384,stages,21,bootstraps,65,sort_s,423.583,vote_s,21.8805,pre_s,0.00962668,total_s,445.484,max_err_votes_vs_model,0.00106605,max_abs_other_vote_slots,3.89076e-05
+result,query_row,1384,encrypted,5,max_dev_from_onehot,0.00601608,model,5,exact_knn,5,true_label,9,votes5=2.99772/2.99826/3,votes9=1.99718/1.997/2
+summary,label_matches_exact_knn,2/2
+wall=902.64s maxrss=17231480kB
+
+## regression: src/main.cpp
+Final Classification Vector: [ -2.26564e-06 1.00272 -0.00108081 ]  expected class 1, max deviation from one-hot 0.00271603
+PASS
+
+## regression: boot_coord e2e digits.csv 1
+# mode=e2e ring=32768 scale=59 depth=37 after=15 boot_slots=32 comparator=0.01_0.05 send_towers=0 NOT-128-bit-secure, score range [-23.4099,8.44117], keygen_s=5.2488
+boot,e2e,query=0,expected=7,got=7,max_dev_from_onehot=0.00294046,gap_k_to_k+1=0.00576413,min_gap=0.00576413,bootstraps=51,cloud_s=9.88879,coordinator_s=143.341,sent_ciphertexts=16,max_towers_sent=38,sent_MB=314.727
+boot,e2e,label_agreement=1/1

@@ -49,6 +49,10 @@ public:
     // call for every data cloud after generateSingleKeyPair(id, true).
     void generateFilterKeys(const std::string& id);
 
+    // Keys of Coordinator::aggregateAndVotePacked: the filter keys, one rotation for collecting the votes and
+    // the ArgMax rotations. The relinearisation key is also needed, as for a data cloud.
+    void generatePackedCoordinatorKeys(const std::string& id);
+
     // 獲取特定實體的金鑰組 (用於傳遞公鑰給其他實體，並在 KM 內部獲取 sk)
     EntityKeys getEntityKeys(const std::string& id) const {
         return entity_keys.at(id);

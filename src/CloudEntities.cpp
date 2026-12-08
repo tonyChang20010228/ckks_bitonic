@@ -317,6 +317,55 @@ Ciphertext<DCRTPoly> DataCloud::PackedDistances(const Ciphertext<DCRTPoly>& ct_q
     return cc->EvalAdd(sum, ct_norms_packed);
 }
 
+long DataCloud::RefreshPacked(const std::vector<std::pair<Ciphertext<DCRTPoly>*, uint32_t>>& cts, uint32_t need) {
+    auto remaining = [&](const Ciphertext<DCRTPoly>& ct) {
+        return static_cast<uint32_t>(params.mult_depth) - ct->GetLevel() - (ct->GetNoiseScaleDeg() - 1);
+    };
+    std::vector<std::pair<Ciphertext<DCRTPoly>*, uint32_t>> stale;
+    for (const auto& ct : cts) {
+        if (remaining(*ct.first) < need) {
+            stale.push_back(ct);
+        }
+    }
+    std::string failure;  // an exception must not leave the parallel region
+#pragma omp parallel for schedule(dynamic, 1)
+    for (int i = 0; i < static_cast<int>(stale.size()); ++i) {
+        try {
+            auto in = cc->Compress(*stale[i].first, 2)->Clone();
+            in->SetSlots(stale[i].second);
+            *stale[i].first = cc->EvalBootstrap(in);
+            if (remaining(*stale[i].first) < need) {
+                throw std::runtime_error("PackedFilter Error: too few levels after bootstrap; raise mult_depth.");
+            }
+        } catch (const std::exception& e) {
+#pragma omp critical
+            failure = e.what();
+        }
+    }
+    if (!failure.empty()) {
+        throw std::runtime_error(failure);
+    }
+    return static_cast<long>(stale.size());
+}
+
+long DataCloud::RunPackedNetwork(PackedCandidates&                                               cand,
+                                 const std::vector<std::vector<std::pair<uint32_t, uint32_t>>>& network,
+                                 uint32_t                                                        keep) {
+    const uint32_t n = params.filter_positions, slots = cc->GetRingDimension() / 2;
+    const auto&    poly = kCmpFineStages;
+    long           bootstraps = 0;
+    for (size_t s = 0; s < network.size(); ++s) {
+        // refresh whatever cannot finish this stage; D has period n, the labels use every slot
+        std::vector<std::pair<Ciphertext<DCRTPoly>*, uint32_t>> cts{{&cand.ct_d, n}};
+        for (auto& ct : cand.ct_y) {
+            cts.push_back({&ct, slots});
+        }
+        bootstraps += RefreshPacked(cts, topk::StageLevels(poly));
+        topk::Stage(cc, network[s], n, slots, cand.ct_d, cand.ct_y, poly, s + 1 == network.size() ? keep : 0);
+    }
+    return bootstraps;
+}
+
 PackedCandidates DataCloud::performPackedFilter(const Ciphertext<DCRTPoly>& ct_query,
                                                 const std::string& coordinator_id) {
     using Clock = std::chrono::steady_clock;
@@ -340,47 +389,10 @@ PackedCandidates DataCloud::performPackedFilter(const Ciphertext<DCRTPoly>& ct_q
     PackedCandidates out{PackedDistances(ct_query), ct_labels_packed};
     filter_stats.distance_s = since(t);
 
-    // 2. oblivious top-kout
-    const auto& poly = kCmpFineStages;
-    const uint32_t need = topk::StageLevels(poly);
-    auto remaining = [&](const Ciphertext<DCRTPoly>& ct) {
-        return static_cast<uint32_t>(params.mult_depth) - ct->GetLevel() - (ct->GetNoiseScaleDeg() - 1);
-    };
+    // 2. oblivious top-kout; the last stage also zeroes every position >= kout
     t = Clock::now();
     const auto network = topk::Network(n, kout);
-    for (size_t s = 0; s < network.size(); ++s) {
-        // refresh whatever cannot finish this stage; D has period n, the labels use every slot
-        std::vector<std::pair<Ciphertext<DCRTPoly>*, uint32_t>> stale;
-        if (remaining(out.ct_d) < need) {
-            stale.push_back({&out.ct_d, n});
-        }
-        for (auto& ct : out.ct_y) {
-            if (remaining(ct) < need) {
-                stale.push_back({&ct, slots});
-            }
-        }
-        std::string failure;  // an exception must not leave the parallel region
-#pragma omp parallel for schedule(dynamic, 1)
-        for (int i = 0; i < static_cast<int>(stale.size()); ++i) {
-            try {
-                auto in = cc->Compress(*stale[i].first, 2)->Clone();
-                in->SetSlots(stale[i].second);
-                *stale[i].first = cc->EvalBootstrap(in);
-                if (remaining(*stale[i].first) < need) {
-                    throw std::runtime_error("PackedFilter Error: too few levels after bootstrap; raise mult_depth.");
-                }
-            } catch (const std::exception& e) {
-#pragma omp critical
-                failure = e.what();
-            }
-        }
-        if (!failure.empty()) {
-            throw std::runtime_error(failure);
-        }
-        filter_stats.bootstraps += stale.size();
-        // the last stage also zeroes every position >= kout
-        topk::Stage(cc, network[s], n, slots, out.ct_d, out.ct_y, poly, s + 1 == network.size() ? kout : 0);
-    }
+    filter_stats.bootstraps = RunPackedNetwork(out, network, kout);
     filter_stats.stages = network.size();
     std::vector<double> far(slots, 0.0);  // zeroed positions become the maximal distance
     for (uint32_t s = 0; s < slots; ++s) {
@@ -767,4 +779,113 @@ Ciphertext<DCRTPoly> Coordinator::aggregateAndVote(
     std::cout << "Coordinator: Aggregation complete. Result re-encrypted for Querist."
               << std::endl;
     return ct_y_final_Q;
+}
+
+// --------------------------------------------------------
+// Coordinator::aggregateAndVotePacked (Algorithm 11 on the packed candidates of performPackedFilter)
+// --------------------------------------------------------
+Ciphertext<DCRTPoly> Coordinator::aggregateAndVotePacked(const std::map<std::string, PackedCandidates>& candidates,
+                                                         const std::string&                             querist_id) {
+    using Clock = std::chrono::steady_clock;
+    auto since = [](Clock::time_point t) { return std::chrono::duration<double>(Clock::now() - t).count(); };
+
+    const uint32_t n = params.filter_positions, kout = params.k_out_local, slots = cc->GetRingDimension() / 2;
+    const uint32_t C = params.num_classes, k = params.k_nearest, M = candidates.size();
+    if (!n || !M || static_cast<uint64_t>(M) * kout > n || 2 * k > n) {
+        throw std::runtime_error("Coordinator Error: need M * k_out_local <= filter_positions and 2k <= it.");
+    }
+    if ((k + 1) * kSignGap > 0.5) {
+        throw std::runtime_error("ArgMax Error: k is too large for the sign polynomial's resolution.");
+    }
+    const uint32_t labels = topk::LabelCiphertexts(slots, n, C), per = slots / n;
+    for (const auto& kv : candidates) {
+        if (kv.second.ct_y.size() != labels) {
+            throw std::runtime_error("Coordinator Error: wrong number of label ciphertexts from " + kv.first);
+        }
+    }
+    if (!rk_final_map.count(querist_id)) {
+        throw std::runtime_error("Coordinator Error: Final PRE Key to Querist not registered!");
+    }
+    merge_stats = MergeStats();
+    auto t = Clock::now();
+
+    // 1. merge: cloud i goes to positions i*kout .. i*kout+kout-1. A cloud's other positions are zero once the
+    //    "far" ones are taken out of D, so one rotation per cloud and no multiplication.
+    std::vector<double> far(slots), pad(slots);
+    for (uint32_t s = 0; s < slots; ++s) {
+        far[s] = s % n < kout ? 0.0 : 1.0;
+        pad[s] = s % n < M * kout ? 0.0 : 1.0;  // unused positions: maximal distance, no label
+    }
+    Plaintext        pt_far = cc->MakeCKKSPackedPlaintext(far);
+    Plaintext        pt_pad = cc->MakeCKKSPackedPlaintext(pad);
+    PackedCandidates all;
+    for (auto it = candidates.rbegin(); it != candidates.rend(); ++it) {
+        auto d = cc->EvalSub(it->second.ct_d, pt_far);
+        if (!all.ct_d) {
+            all.ct_d = d;
+            all.ct_y = it->second.ct_y;
+            continue;
+        }
+        all.ct_d = cc->EvalAdd(cc->EvalRotate(all.ct_d, -static_cast<int>(kout)), d);
+        for (uint32_t i = 0; i < labels; ++i) {
+            all.ct_y[i] = cc->EvalAdd(cc->EvalRotate(all.ct_y[i], -static_cast<int>(kout)), it->second.ct_y[i]);
+        }
+    }
+    all.ct_d = cc->EvalAdd(all.ct_d, pt_pad);
+
+    // 2. global Bitonic sort: afterwards the first positions are the nearest, ascending
+    uint32_t span = 2;
+    while (span < M * kout || span < 2 * k) {
+        span *= 2;
+    }
+    const auto network      = topk::Network(span, span / 2);
+    merge_stats.bootstraps  = RunPackedNetwork(all, network, 0);
+    merge_stats.stages      = network.size();
+    merge_stats.sort_s      = since(t);
+
+    // 3. votes of the k nearest into slots 0..C-1
+    t = Clock::now();
+    uint32_t need = 2;  // slot selection below, and ArgMax's scaling by 1/(k+1)
+    for (const auto& stage : kSignStages) {
+        need += bitonicfx::PolyDepth(stage.size());
+    }
+    for (uint32_t m = 1; m < C - 1; m <<= 1) {
+        ++need;  // product tree over C-1 factors
+    }
+    std::vector<std::pair<Ciphertext<DCRTPoly>*, uint32_t>> stale;
+    for (auto& ct : all.ct_y) {
+        stale.push_back({&ct, slots});
+    }
+    merge_stats.bootstraps += RefreshPacked(stale, need);
+
+    Ciphertext<DCRTPoly> votes;
+    for (int i = static_cast<int>(labels) - 1; i >= 0; --i) {
+        auto sum = all.ct_y[i], rotated = all.ct_y[i];
+        for (uint32_t r = 1; r < k; ++r) {
+            rotated = cc->EvalRotate(rotated, 1);
+            sum     = cc->EvalAdd(sum, rotated);
+        }
+        // slot b*n now holds the votes of class i*per+b; move them to slot b (Horner: b rotations by n-1)
+        const int            count = static_cast<int>(std::min(per, C - i * per));
+        Ciphertext<DCRTPoly> block;
+        for (int b = count - 1; b >= 0; --b) {
+            std::vector<double> select(slots, 0.0);
+            select[static_cast<size_t>(b) * n] = 1.0;
+            Plaintext pt_select = cc->MakeCKKSPackedPlaintext(select);
+            auto      one       = cc->EvalMult(sum, pt_select);
+            block = block ? cc->EvalAdd(cc->EvalRotate(block, static_cast<int>(n) - 1), one) : one;
+        }
+        votes = votes ? cc->EvalAdd(cc->EvalRotate(votes, -static_cast<int>(per)), block) : block;
+    }
+    last_votes = votes;
+
+    // 4. ArgMax -> one-hot class vector
+    auto ct_y_final = onehot::OneHotArgMax(cc, votes, C, k, kSignStages, slots);
+    merge_stats.vote_s = since(t);
+
+    // 5. Final PRE to querist
+    t = Clock::now();
+    Ciphertext<DCRTPoly> out = cc->ReEncrypt(ct_y_final, rk_final_map.at(querist_id));
+    merge_stats.pre_s = since(t);
+    return out;
 }

@@ -228,6 +228,13 @@ void KeyManager::generateFilterKeys(const std::string& id) {
     std::cout << "KM: Generated packed-filter keys for " << id << std::endl;
 }
 
+// Keys of Coordinator::aggregateAndVotePacked, on top of the relinearisation key.
+void KeyManager::generatePackedCoordinatorKeys(const std::string& id) {
+    generateFilterKeys(id);
+    cc->EvalRotateKeyGen(entity_keys.at(id).sk, {static_cast<int>(params.filter_positions) - 1});
+    generateArgMaxKeys(id);
+}
+
 // Rotation keys for Coordinator::ParallelTreeArgMax
 void KeyManager::generateArgMaxKeys(const std::string& id) {
     cc->EvalRotateKeyGen(entity_keys.at(id).sk, onehot::RotationsNeeded(params.num_classes));
