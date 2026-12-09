@@ -1,0 +1,90 @@
+# e2e_packed on the UCI split, run 2026-12-09. Ring 32768, depth 37: NOT 128-bit secure. i9, 16 threads, WSL.
+# Database: optdigits.tra (3823 records, row j on cloud j % 2). Queries: first 12 rows of the UCI test set (sklearn digits order). 3 batches of 4 queries.
+# Parties run one after another on one machine. 'expected' lines were computed in plaintext before the run.
+
+## expected (plaintext exact k-NN, k=5)
+rows=3835 columns=65 range=[0.0,1.0]
+expected,query_row,3823,exact_knn,0,true_label,0,votes=5/0/0/0/0/0/0/0/0/0,gap_k_to_k+1=0.000183
+expected,query_row,3824,exact_knn,1,true_label,1,votes=0/5/0/0/0/0/0/0/0/0,gap_k_to_k+1=0.001282
+expected,query_row,3825,exact_knn,1,true_label,2,votes=0/3/2/0/0/0/0/0/0/0,gap_k_to_k+1=0.001099
+expected,query_row,3826,exact_knn,3,true_label,3,votes=0/0/0/5/0/0/0/0/0/0,gap_k_to_k+1=0.000427
+expected,query_row,3827,exact_knn,4,true_label,4,votes=0/0/0/0/5/0/0/0/0/0,gap_k_to_k+1=0.001099
+expected,query_row,3828,exact_knn,9,true_label,5,votes=0/0/0/0/0/1/0/0/0/4,gap_k_to_k+1=0.001221
+expected,query_row,3829,exact_knn,6,true_label,6,votes=0/0/0/0/0/0/5/0/0/0,gap_k_to_k+1=0.000305
+expected,query_row,3830,exact_knn,7,true_label,7,votes=0/0/0/0/0/0/0/5/0/0,gap_k_to_k+1=0.002808
+expected,query_row,3831,exact_knn,8,true_label,8,votes=0/0/0/0/0/0/0/0/5/0,gap_k_to_k+1=0.000916
+expected,query_row,3832,exact_knn,9,true_label,9,votes=0/0/0/0/0/0/0/0/0/5,gap_k_to_k+1=0.000305
+expected,query_row,3833,exact_knn,0,true_label,0,votes=5/0/0/0/0/0/0/0/0/0,gap_k_to_k+1=0.001160
+expected,query_row,3834,exact_knn,1,true_label,1,votes=0/5/0/0/0/0/0/0/0/0,gap_k_to_k+1=0.000183
+
+## batch 1: e2e_packed optdigits_e2e.csv 3823 2 <4 query rows>
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=3823 clouds=2 positions=2048 label_ciphertexts=2 features=64 Kout=16 k=5 mode=full
+keys,Cloud0,records,1912,keygen_s,8.54825,data_encrypt_s,145.827
+cloud,Cloud0,query_row,3823,stages,45,bootstraps,133,distance_s,88.8763,filter_s,878.819,pre_s,0.0304506,max_err_D_vs_model,0.000164776,max_err_Y_vs_model,0.000338666
+cloud,Cloud0,query_row,3824,stages,45,bootstraps,133,distance_s,83.2616,filter_s,844.213,pre_s,0.0280334,max_err_D_vs_model,0.000219747,max_err_Y_vs_model,0.000668228
+cloud,Cloud0,query_row,3825,stages,45,bootstraps,133,distance_s,83.0668,filter_s,841.241,pre_s,0.0295138,max_err_D_vs_model,0.000214495,max_err_Y_vs_model,0.0176843
+cloud,Cloud0,query_row,3826,stages,45,bootstraps,133,distance_s,83.1347,filter_s,838.497,pre_s,0.0284343,max_err_D_vs_model,0.000212695,max_err_Y_vs_model,0.000272591
+keys,Cloud1,records,1911,keygen_s,6.71006,data_encrypt_s,111.435
+cloud,Cloud1,query_row,3823,stages,45,bootstraps,133,distance_s,81.9895,filter_s,825.784,pre_s,0.0304163,max_err_D_vs_model,0.000165497,max_err_Y_vs_model,0.000316444
+cloud,Cloud1,query_row,3824,stages,45,bootstraps,133,distance_s,81.9984,filter_s,834.776,pre_s,0.0302541,max_err_D_vs_model,0.000171149,max_err_Y_vs_model,0.000415645
+cloud,Cloud1,query_row,3825,stages,45,bootstraps,133,distance_s,82.6822,filter_s,850.966,pre_s,0.0305193,max_err_D_vs_model,0.000207987,max_err_Y_vs_model,0.0122479
+cloud,Cloud1,query_row,3826,stages,45,bootstraps,133,distance_s,84.0831,filter_s,853.495,pre_s,0.0324172,max_err_D_vs_model,0.000175499,max_err_Y_vs_model,0.00028099
+keys,Coordinator,keygen_s,7.08212
+coord,query_row,3823,stages,15,bootstraps,47,sort_s,284.665,vote_s,20.4385,pre_s,0.0132616,total_s,305.12,max_err_votes_vs_model,0.000974693,max_abs_other_vote_slots,3.69679e-05
+result,query_row,3823,encrypted,0,max_dev_from_onehot,7.31364e-05,model,0,exact_knn,0,true_label,0,votes0=4.9978/4.99776/5
+coord,query_row,3824,stages,15,bootstraps,47,sort_s,283.104,vote_s,20.1781,pre_s,0.0111573,total_s,303.294,max_err_votes_vs_model,0.000986347,max_abs_other_vote_slots,2.44003e-05
+result,query_row,3824,encrypted,1,max_dev_from_onehot,0.00130666,model,1,exact_knn,1,true_label,1,votes1=4.99906/4.9994/5
+coord,query_row,3825,stages,15,bootstraps,47,sort_s,280.166,vote_s,20.2573,pre_s,0.00894375,total_s,300.439,max_err_votes_vs_model,0.00228889,max_abs_other_vote_slots,0.00168603
+result,query_row,3825,encrypted,1,max_dev_from_onehot,0.00722404,model,1,exact_knn,1,true_label,2,votes1=2.84729/2.84763/3,votes2=2.14717/2.14713/2
+coord,query_row,3826,stages,15,bootstraps,47,sort_s,277.122,vote_s,20.1564,pre_s,0.0106022,total_s,297.305,max_err_votes_vs_model,0.00100311,max_abs_other_vote_slots,3.94136e-05
+result,query_row,3826,encrypted,3,max_dev_from_onehot,0.00551851,model,3,exact_knn,3,true_label,3,votes3=4.99325/4.99425/5
+summary,label_matches_exact_knn,4/4
+wall=9596.40s maxrss=23196836kB
+
+## batch 2: e2e_packed optdigits_e2e.csv 3823 2 <4 query rows>
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=3823 clouds=2 positions=2048 label_ciphertexts=2 features=64 Kout=16 k=5 mode=full
+keys,Cloud0,records,1912,keygen_s,7.17142,data_encrypt_s,136.126
+cloud,Cloud0,query_row,3827,stages,45,bootstraps,133,distance_s,83.0545,filter_s,848.225,pre_s,0.0378656,max_err_D_vs_model,0.000297696,max_err_Y_vs_model,0.000621637
+cloud,Cloud0,query_row,3828,stages,45,bootstraps,133,distance_s,84.5425,filter_s,840.497,pre_s,0.0285508,max_err_D_vs_model,0.000180958,max_err_Y_vs_model,0.00570445
+cloud,Cloud0,query_row,3829,stages,45,bootstraps,133,distance_s,82.7877,filter_s,829.422,pre_s,0.0285277,max_err_D_vs_model,0.000209806,max_err_Y_vs_model,0.000222292
+cloud,Cloud0,query_row,3830,stages,45,bootstraps,133,distance_s,81.7177,filter_s,827.597,pre_s,0.0323225,max_err_D_vs_model,0.000261288,max_err_Y_vs_model,0.000353954
+keys,Cloud1,records,1911,keygen_s,7.23633,data_encrypt_s,118.054
+cloud,Cloud1,query_row,3827,stages,45,bootstraps,133,distance_s,84.8415,filter_s,841.804,pre_s,0.0316647,max_err_D_vs_model,0.00025401,max_err_Y_vs_model,0.000426296
+cloud,Cloud1,query_row,3828,stages,45,bootstraps,133,distance_s,83.0465,filter_s,845.19,pre_s,0.0309069,max_err_D_vs_model,0.000207524,max_err_Y_vs_model,0.0372535
+cloud,Cloud1,query_row,3829,stages,45,bootstraps,133,distance_s,83.3451,filter_s,841.373,pre_s,0.0281818,max_err_D_vs_model,0.000174337,max_err_Y_vs_model,0.000234312
+cloud,Cloud1,query_row,3830,stages,45,bootstraps,133,distance_s,82.8678,filter_s,839.957,pre_s,0.0293839,max_err_D_vs_model,0.000249121,max_err_Y_vs_model,0.000554711
+keys,Coordinator,keygen_s,7.02796
+coord,query_row,3827,stages,15,bootstraps,47,sort_s,284.801,vote_s,20.5632,pre_s,0.00827124,total_s,305.373,max_err_votes_vs_model,0.00186532,max_abs_other_vote_slots,6.2375e-05
+result,query_row,3827,encrypted,4,max_dev_from_onehot,0.00715439,model,4,exact_knn,4,true_label,4,votes4=4.98799/4.9886/5
+coord,query_row,3828,stages,15,bootstraps,47,sort_s,282.214,vote_s,20.2952,pre_s,0.00903028,total_s,302.522,max_err_votes_vs_model,0.00608037,max_abs_other_vote_slots,0.000411542
+result,query_row,3828,encrypted,9,max_dev_from_onehot,0.0140284,model,9,exact_knn,9,true_label,5,votes3=0.0589891/0.0555185/0,votes5=0.886193/0.892274/1,votes9=4.05276/4.05037/4
+coord,query_row,3829,stages,15,bootstraps,47,sort_s,277.567,vote_s,19.952,pre_s,0.00905248,total_s,297.529,max_err_votes_vs_model,0.000941653,max_abs_other_vote_slots,3.07068e-05
+result,query_row,3829,encrypted,6,max_dev_from_onehot,0.00823769,model,6,exact_knn,6,true_label,6,votes6=4.98894/4.98944/5
+coord,query_row,3830,stages,15,bootstraps,47,sort_s,278.144,vote_s,20.0721,pre_s,0.00826285,total_s,298.225,max_err_votes_vs_model,0.00134707,max_abs_other_vote_slots,5.86374e-05
+result,query_row,3830,encrypted,7,max_dev_from_onehot,0.00952925,model,7,exact_knn,7,true_label,7,votes7=4.99585/4.99658/5
+summary,label_matches_exact_knn,4/4
+wall=9513.09s maxrss=23093204kB
+
+## batch 3: e2e_packed optdigits_e2e.csv 3823 2 <4 query rows>
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=3823 clouds=2 positions=2048 label_ciphertexts=2 features=64 Kout=16 k=5 mode=full
+keys,Cloud0,records,1912,keygen_s,6.94104,data_encrypt_s,136.846
+cloud,Cloud0,query_row,3831,stages,45,bootstraps,133,distance_s,83.0002,filter_s,832.111,pre_s,0.0399342,max_err_D_vs_model,0.00022945,max_err_Y_vs_model,0.000318778
+cloud,Cloud0,query_row,3832,stages,45,bootstraps,133,distance_s,83.6192,filter_s,857.192,pre_s,0.0306113,max_err_D_vs_model,0.00018296,max_err_Y_vs_model,0.000347753
+cloud,Cloud0,query_row,3833,stages,45,bootstraps,133,distance_s,83.4641,filter_s,841.426,pre_s,0.0289991,max_err_D_vs_model,0.000167891,max_err_Y_vs_model,0.000537454
+cloud,Cloud0,query_row,3834,stages,45,bootstraps,133,distance_s,83.2546,filter_s,836.197,pre_s,0.0285651,max_err_D_vs_model,0.0002269,max_err_Y_vs_model,0.00054776
+keys,Cloud1,records,1911,keygen_s,6.49827,data_encrypt_s,110.228
+cloud,Cloud1,query_row,3831,stages,45,bootstraps,133,distance_s,83.3028,filter_s,839.52,pre_s,0.0281864,max_err_D_vs_model,0.00020667,max_err_Y_vs_model,0.000365343
+cloud,Cloud1,query_row,3832,stages,45,bootstraps,133,distance_s,82.158,filter_s,838.454,pre_s,0.0273025,max_err_D_vs_model,0.000221368,max_err_Y_vs_model,0.00038738
+cloud,Cloud1,query_row,3833,stages,45,bootstraps,133,distance_s,83.7189,filter_s,842.686,pre_s,0.0289541,max_err_D_vs_model,0.000227297,max_err_Y_vs_model,0.00031165
+cloud,Cloud1,query_row,3834,stages,45,bootstraps,133,distance_s,82.4174,filter_s,826.923,pre_s,0.0290864,max_err_D_vs_model,0.000235566,max_err_Y_vs_model,0.000312053
+keys,Coordinator,keygen_s,7.28286
+coord,query_row,3831,stages,15,bootstraps,47,sort_s,276.467,vote_s,20.3328,pre_s,0.00921748,total_s,296.809,max_err_votes_vs_model,0.000862204,max_abs_other_vote_slots,5.63034e-05
+result,query_row,3831,encrypted,8,max_dev_from_onehot,0.011136,model,8,exact_knn,8,true_label,8,votes8=5.00017/5.00058/5
+coord,query_row,3832,stages,15,bootstraps,47,sort_s,276.929,vote_s,20.5638,pre_s,0.00850018,total_s,297.503,max_err_votes_vs_model,0.000689808,max_abs_other_vote_slots,3.60758e-05
+result,query_row,3832,encrypted,9,max_dev_from_onehot,0.0150431,model,9,exact_knn,9,true_label,9,votes9=5.01207/5.01198/5
+coord,query_row,3833,stages,15,bootstraps,47,sort_s,277.7,vote_s,19.6339,pre_s,0.00770109,total_s,297.354,max_err_votes_vs_model,0.000952307,max_abs_other_vote_slots,2.75069e-05
+result,query_row,3833,encrypted,0,max_dev_from_onehot,0.00260603,model,0,exact_knn,0,true_label,0,votes0=5.0024/5.00144/5
+coord,query_row,3834,stages,15,bootstraps,47,sort_s,275.109,vote_s,20.0466,pre_s,0.00839967,total_s,295.173,max_err_votes_vs_model,0.00216379,max_abs_other_vote_slots,2.97892e-05
+result,query_row,3834,encrypted,1,max_dev_from_onehot,0.00376179,model,1,exact_knn,1,true_label,1,votes1=5.00809/5.00899/5
+summary,label_matches_exact_knn,4/4
+wall=9586.86s maxrss=23289344kB
