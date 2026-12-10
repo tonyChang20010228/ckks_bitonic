@@ -1,0 +1,75 @@
+# Cloud-count scan with e2e_packed on the UCI split, 2026-12-09/10. Ring 32768, depth 37: NOT 128-bit secure. i9, 16 threads, WSL.
+# Database: optdigits.tra (3823 records, row j on cloud j % M). Queries: first 2 rows of the UCI test set. All parties run one after another.
+
+## synth10
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=3823 clouds=10 positions=512 label_ciphertexts=1 features=64 Kout=16 k=5 mode=synthetic-candidates
+keys,Coordinator,keygen_s,7.4632
+coord,query_row,3823,stages,36,bootstraps,73,sort_s,633.385,vote_s,19.4096,pre_s,0.010749,total_s,652.808,max_err_votes_vs_model,0.000525582,max_abs_other_vote_slots,3.79892e-05
+result,query_row,3823,encrypted,0,max_dev_from_onehot,0.00105465,model,0,exact_knn,0,true_label,0,votes0=4.99553/4.99552/5
+summary,label_matches_exact_knn,1/1
+wall=697.81s maxrss=15339820kB
+
+## M5
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=3823 clouds=5 positions=1024 label_ciphertexts=1 features=64 Kout=16 k=5 mode=full
+keys,Cloud0,records,765,keygen_s,7.34791,data_encrypt_s,55.0748
+cloud,Cloud0,query_row,3823,stages,40,bootstraps,79,distance_s,33.3756,filter_s,698.169,pre_s,0.0177202,max_err_D_vs_model,0.000786294,max_err_Y_vs_model,0.000491199
+cloud,Cloud0,query_row,3824,stages,40,bootstraps,79,distance_s,34.4597,filter_s,693.96,pre_s,0.0189903,max_err_D_vs_model,0.00085131,max_err_Y_vs_model,0.000401525
+keys,Cloud1,records,765,keygen_s,7.07622,data_encrypt_s,45.6381
+cloud,Cloud1,query_row,3823,stages,40,bootstraps,79,distance_s,33.5067,filter_s,687.506,pre_s,0.0225287,max_err_D_vs_model,0.000782165,max_err_Y_vs_model,0.000243121
+cloud,Cloud1,query_row,3824,stages,40,bootstraps,79,distance_s,32.8929,filter_s,678.62,pre_s,0.0403366,max_err_D_vs_model,0.000811517,max_err_Y_vs_model,0.000251532
+keys,Cloud2,records,765,keygen_s,7.63835,data_encrypt_s,43.8171
+cloud,Cloud2,query_row,3823,stages,40,bootstraps,79,distance_s,32.8313,filter_s,678.458,pre_s,0.0195238,max_err_D_vs_model,0.000733617,max_err_Y_vs_model,0.000191222
+cloud,Cloud2,query_row,3824,stages,40,bootstraps,79,distance_s,32.6586,filter_s,676.169,pre_s,0.0194986,max_err_D_vs_model,0.000827242,max_err_Y_vs_model,0.00031532
+keys,Cloud3,records,764,keygen_s,6.53344,data_encrypt_s,43.7746
+cloud,Cloud3,query_row,3823,stages,40,bootstraps,79,distance_s,32.5418,filter_s,695.357,pre_s,0.0213573,max_err_D_vs_model,0.000758772,max_err_Y_vs_model,0.000268684
+cloud,Cloud3,query_row,3824,stages,40,bootstraps,79,distance_s,33.2864,filter_s,689.552,pre_s,0.0194525,max_err_D_vs_model,0.000805658,max_err_Y_vs_model,0.000313423
+keys,Cloud4,records,764,keygen_s,6.54382,data_encrypt_s,44.7536
+cloud,Cloud4,query_row,3823,stages,40,bootstraps,79,distance_s,33.1874,filter_s,709.375,pre_s,0.0197981,max_err_D_vs_model,0.00076337,max_err_Y_vs_model,0.000450525
+cloud,Cloud4,query_row,3824,stages,40,bootstraps,79,distance_s,35.6571,filter_s,740.803,pre_s,0.0203099,max_err_D_vs_model,0.000777361,max_err_Y_vs_model,0.000368369
+keys,Coordinator,keygen_s,7.67984
+coord,query_row,3823,stages,28,bootstraps,57,sort_s,517.478,vote_s,20.1745,pre_s,0.009959,total_s,537.662,max_err_votes_vs_model,0.00120705,max_abs_other_vote_slots,5.37413e-05
+result,query_row,3823,encrypted,0,max_dev_from_onehot,0.00526246,model,0,exact_knn,0,true_label,0,votes0=4.98817/4.98844/5
+coord,query_row,3824,stages,28,bootstraps,57,sort_s,545.605,vote_s,20.7877,pre_s,0.00925652,total_s,566.409,max_err_votes_vs_model,0.000867203,max_abs_other_vote_slots,5.66186e-05
+result,query_row,3824,encrypted,1,max_dev_from_onehot,0.00132477,model,1,exact_knn,1,true_label,1,votes1=4.99811/4.99884/5
+summary,label_matches_exact_knn,2/2
+wall=9167.50s maxrss=19069848kB
+
+## M10
+# ring=32768 scale=59 depth=37 NOT-128-bit-secure, records=3823 clouds=10 positions=512 label_ciphertexts=1 features=64 Kout=16 k=5 mode=full
+keys,Cloud0,records,383,keygen_s,8.14683,data_encrypt_s,30.4613
+cloud,Cloud0,query_row,3823,stages,35,bootstraps,69,distance_s,20.668,filter_s,666.634,pre_s,0.0221675,max_err_D_vs_model,0.000657737,max_err_Y_vs_model,0.000617817
+cloud,Cloud0,query_row,3824,stages,35,bootstraps,69,distance_s,17.7518,filter_s,645.146,pre_s,0.0225976,max_err_D_vs_model,0.000691503,max_err_Y_vs_model,0.000407945
+keys,Cloud1,records,383,keygen_s,7.08753,data_encrypt_s,23.9288
+cloud,Cloud1,query_row,3823,stages,35,bootstraps,69,distance_s,17.5082,filter_s,640.768,pre_s,0.0217603,max_err_D_vs_model,0.000627249,max_err_Y_vs_model,0.000286932
+cloud,Cloud1,query_row,3824,stages,35,bootstraps,69,distance_s,17.7072,filter_s,634.428,pre_s,0.0193535,max_err_D_vs_model,0.000686604,max_err_Y_vs_model,0.00735528
+keys,Cloud2,records,383,keygen_s,6.54608,data_encrypt_s,23.6777
+cloud,Cloud2,query_row,3823,stages,35,bootstraps,69,distance_s,17.1196,filter_s,635.341,pre_s,0.0200213,max_err_D_vs_model,0.000624994,max_err_Y_vs_model,0.000322018
+cloud,Cloud2,query_row,3824,stages,35,bootstraps,69,distance_s,17.3607,filter_s,639.748,pre_s,0.022082,max_err_D_vs_model,0.000717246,max_err_Y_vs_model,0.000310297
+keys,Cloud3,records,382,keygen_s,6.44011,data_encrypt_s,23.6692
+cloud,Cloud3,query_row,3823,stages,35,bootstraps,69,distance_s,17.154,filter_s,638.259,pre_s,0.0202892,max_err_D_vs_model,0.000660745,max_err_Y_vs_model,0.000364742
+cloud,Cloud3,query_row,3824,stages,35,bootstraps,69,distance_s,17.1553,filter_s,635.672,pre_s,0.0203177,max_err_D_vs_model,0.0006832,max_err_Y_vs_model,0.000432885
+keys,Cloud4,records,382,keygen_s,6.61813,data_encrypt_s,23.5201
+cloud,Cloud4,query_row,3823,stages,35,bootstraps,69,distance_s,17.0069,filter_s,633.544,pre_s,0.0196229,max_err_D_vs_model,0.000629005,max_err_Y_vs_model,0.00030744
+cloud,Cloud4,query_row,3824,stages,35,bootstraps,69,distance_s,16.9539,filter_s,637.789,pre_s,0.021369,max_err_D_vs_model,0.000686899,max_err_Y_vs_model,0.000353843
+keys,Cloud5,records,382,keygen_s,6.43722,data_encrypt_s,23.6076
+cloud,Cloud5,query_row,3823,stages,35,bootstraps,69,distance_s,17.1287,filter_s,638.292,pre_s,0.0195828,max_err_D_vs_model,0.000632094,max_err_Y_vs_model,0.000425627
+cloud,Cloud5,query_row,3824,stages,35,bootstraps,69,distance_s,17.1904,filter_s,636.949,pre_s,0.0193304,max_err_D_vs_model,0.000704717,max_err_Y_vs_model,0.00220688
+keys,Cloud6,records,382,keygen_s,6.45707,data_encrypt_s,23.7453
+cloud,Cloud6,query_row,3823,stages,35,bootstraps,69,distance_s,17.2104,filter_s,635.098,pre_s,0.0196027,max_err_D_vs_model,0.000652181,max_err_Y_vs_model,0.00041825
+cloud,Cloud6,query_row,3824,stages,35,bootstraps,69,distance_s,17.1468,filter_s,639.537,pre_s,0.019641,max_err_D_vs_model,0.00068715,max_err_Y_vs_model,0.000451051
+keys,Cloud7,records,382,keygen_s,6.113,data_encrypt_s,23.744
+cloud,Cloud7,query_row,3823,stages,35,bootstraps,69,distance_s,17.1619,filter_s,635.64,pre_s,0.0194586,max_err_D_vs_model,0.000645297,max_err_Y_vs_model,0.000302526
+cloud,Cloud7,query_row,3824,stages,35,bootstraps,69,distance_s,17.1285,filter_s,634.454,pre_s,0.020528,max_err_D_vs_model,0.000709085,max_err_Y_vs_model,0.000552037
+keys,Cloud8,records,382,keygen_s,6.46974,data_encrypt_s,23.7838
+cloud,Cloud8,query_row,3823,stages,35,bootstraps,69,distance_s,17.1493,filter_s,636.685,pre_s,0.0193825,max_err_D_vs_model,0.000667527,max_err_Y_vs_model,0.000288805
+cloud,Cloud8,query_row,3824,stages,35,bootstraps,69,distance_s,17.0615,filter_s,632.677,pre_s,0.0197283,max_err_D_vs_model,0.000671419,max_err_Y_vs_model,0.000391323
+keys,Cloud9,records,382,keygen_s,6.06976,data_encrypt_s,23.6871
+cloud,Cloud9,query_row,3823,stages,35,bootstraps,69,distance_s,17.1312,filter_s,644.208,pre_s,0.0201328,max_err_D_vs_model,0.00065863,max_err_Y_vs_model,0.000306707
+cloud,Cloud9,query_row,3824,stages,35,bootstraps,69,distance_s,17.1552,filter_s,633.596,pre_s,0.0202887,max_err_D_vs_model,0.000679214,max_err_Y_vs_model,0.0101124
+keys,Coordinator,keygen_s,6.69722
+coord,query_row,3823,stages,36,bootstraps,73,sort_s,654.957,vote_s,20.0809,pre_s,0.00859278,total_s,675.046,max_err_votes_vs_model,0.000994596,max_abs_other_vote_slots,4.287e-05
+result,query_row,3823,encrypted,0,max_dev_from_onehot,0.000300113,model,0,exact_knn,0,true_label,0,votes0=4.99688/4.99653/5
+coord,query_row,3824,stages,36,bootstraps,73,sort_s,654.829,vote_s,20.3099,pre_s,0.00892702,total_s,675.148,max_err_votes_vs_model,0.00155254,max_abs_other_vote_slots,3.50584e-05
+result,query_row,3824,encrypted,1,max_dev_from_onehot,0.00288197,model,1,exact_knn,1,true_label,1,votes1=4.99525/4.9968/5
+summary,label_matches_exact_knn,2/2
+wall=14800.67s maxrss=17932724kB
