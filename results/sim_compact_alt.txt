@@ -1,0 +1,5 @@
+n,T,Kt,kcap,k,trials,miss_pct_current,miss_pct_current_2k,miss_pct_two_way,miss_pct_current_fine,miss_pct_two_way_fine,miss_pct_sort_mask,miss_pct_sort_mask_fine,miss_pct_no_pivot,miss_pct_no_pivot_fine,miss_pct_no_pivot_exact
+16,8,4,8,3,2000,4.3,2.9,0.4,2.0,0.1,75.2,0.0,15.1,0.0,0.0
+32,8,8,16,5,2000,10.1,7.8,1.1,4.5,0.4,86.3,0.0,36.5,0.0,0.0
+64,16,16,32,5,2000,17.8,17.8,4.4,6.7,2.0,78.2,0.0,50.1,0.0,0.0
+128,16,16,32,5,2000,25.8,23.7,8.6,11.8,3.7,69.0,0.0,51.6,0.0,0.0
