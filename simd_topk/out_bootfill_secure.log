@@ -1,0 +1,39 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 9.2s RSS 27.91 GB
+q2 prec 17 min gap 2.68e-08 reps 2
+layer 14 unused 87.5% f3x0 const  mean(x) +0.4376 min|x| 2.7e-08  bias [-7.61121524e-10 -1.14408657e-09] spread 2.3e-10 max|err| 2.0e-09  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  62s
+layer 14 unused 87.5% f3x0 random mean(x) +0.0197 min|x| 2.7e-08  bias [-6.32912312e-12  4.80352750e-12] spread 2.4e-10 max|err| 8.6e-10  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  53s
+layer 14 unused 87.5% f3x1 const  mean(x) +0.7518 min|x| 5.9e-08  bias [-1.32917464e-07 -1.31580954e-07] spread 2.4e-10 max|err| 1.3e-07  flips [1, 1]/256 (smallest used |x|: 91 pos 165 neg)  53s
+layer 14 unused 87.5% f3x1 random mean(x) +0.0338 min|x| 5.9e-08  bias [ 4.97537631e-12 -1.34844640e-12] spread 2.4e-10 max|err| 8.2e-10  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  53s
+layer 14 unused 87.5% f3x5 const  mean(x) +0.8795 min|x| 1.3e-06  bias [-5.45442426e-07 -5.58573964e-07] spread 2.4e-10 max|err| 5.6e-07  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  52s
+layer 14 unused 87.5% f3x5 random mean(x) +0.0436 min|x| 1.3e-06  bias [-3.60638156e-14  6.17860765e-13] spread 2.3e-10 max|err| 9.0e-10  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  52s
+layer 35 unused 99.6% f3x0 const  mean(x) +0.4980 min|x| 5.1e-04  bias [-2.51733271e-09 -3.77832091e-09] spread 2.3e-10 max|err| 4.7e-09  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  53s
+layer 35 unused 99.6% f3x0 random mean(x) +0.0210 min|x| 5.1e-04  bias [2.05738340e-12 1.94285126e-13] spread 2.4e-10 max|err| 8.8e-10  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  53s
+layer 35 unused 99.6% f3x1 const  mean(x) +0.8554 min|x| 1.1e-03  bias [-4.39738234e-07 -4.40755774e-07] spread 2.3e-10 max|err| 4.4e-07  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  54s
+layer 35 unused 99.6% f3x1 random mean(x) +0.0360 min|x| 1.1e-03  bias [ 5.50663287e-12 -4.18697131e-12] spread 2.4e-10 max|err| 8.6e-10  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  54s
+layer 35 unused 99.6% f3x5 const  mean(x) +0.9944 min|x| 2.6e-02  bias [-1.62902367e-06 -1.61687648e-06] spread 2.4e-10 max|err| 1.6e-06  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  54s
+layer 35 unused 99.6% f3x5 random mean(x) +0.0403 min|x| 2.6e-02  bias [-4.78230831e-12 -8.40032000e-14] spread 2.4e-10 max|err| 9.3e-10  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  52s
+RSS 29.48 GB
+	Command being timed: "/home/wei/ckks/bin/python boot_fill.py --secure --prec 17"
+	User time (seconds): 9791.85
+	System time (seconds): 127.99
+	Percent of CPU this job got: 1508%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 10:57.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 29481264
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 28594712
+	Voluntary context switches: 75764
+	Involuntary context switches: 48169
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

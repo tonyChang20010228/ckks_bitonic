@@ -1,0 +1,38 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 9.7s RSS 30.98 GB
+q0 K8 layer 1/35 sort h=1 182.7s boots 6 errD 3.5e-12 errY 3.8e-12
+q0 K8 layer 2/35 sort h=2 218.9s boots 14 errD 3.4e-12 errY 3.8e-12
+q0 K8 layer 3/35 sort h=1 215.9s boots 22 errD 3.5e-12 errY 3.5e-12
+q0 K8 layer 4/35 sort h=4 189.5s boots 29 errD 3.8e-12 errY 3.3e-12
+q0 K8 layer 5/35 sort h=2 215.7s boots 37 errD 3.8e-12 errY 3.5e-12
+q0 K8 layer 6/35 sort h=1 215.6s boots 45 errD 3.8e-12 errY 3.4e-12
+q0 K8 layer 7/35 elim h=8 189.6s boots 52 errD 3.3e-12 errY 3.3e-12
+q0 K8 layer 8/35 merge h=4 214.9s boots 60 errD 3.6e-12 errY 3.8e-12
+q0 K8 layer 9/35 merge h=2 225.4s boots 68 errD 3.5e-12 errY 3.7e-12
+q0 K8 layer 10/35 merge h=1 241.3s boots 77 errD 1.1e-09 errY 8.6e-10
+q0 K8 layer 11/35 elim h=16 215.8s boots 85 errD 1.1e-09 errY 8.4e-10
+q0 K8 layer 12/35 merge h=4 216.0s boots 93 errD 1.0e-09 errY 8.4e-10
+q0 K8 stopped after 12/35 layers (--layers): no correctness check, nothing written to csv
+	Command being timed: "/home/wei/ckks/bin/python simd_topk.py run --secure --prec 17 --clean --queries 0 --kout 8 --layers 12"
+	User time (seconds): 38224.54
+	System time (seconds): 306.67
+	Percent of CPU this job got: 1507%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 42:35.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32145152
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 833
+	Minor (reclaiming a frame) page faults: 68232007
+	Voluntary context switches: 389547
+	Involuntary context switches: 203892
+	Swaps: 0
+	File system inputs: 2957512
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

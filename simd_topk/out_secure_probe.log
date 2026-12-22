@@ -1,0 +1,28 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 9.6s RSS 30.98 GB
+bootstrap 28.8s levels left 15 err 2.7e-09 (must be well below min gap 2.7e-08) RSS 32.16 GB
+steady-state layer 210.1s boots 8 (200.2s) errD 2.6e-09 errY 8.8e-10
+estimate for a full query: 35 layers x 210s = 123 min
+	Command being timed: "/home/wei/ckks/bin/python simd_topk.py probe --secure"
+	User time (seconds): 3620.91
+	System time (seconds): 75.17
+	Percent of CPU this job got: 1465%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:12.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32162980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1540
+	Minor (reclaiming a frame) page faults: 15592103
+	Voluntary context switches: 57086
+	Involuntary context switches: 23298
+	Swaps: 0
+	File system inputs: 872488
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

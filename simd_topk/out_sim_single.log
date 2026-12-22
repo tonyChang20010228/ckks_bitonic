@@ -1,0 +1,13 @@
+min gap 1/S = 2.682e-08, samples 1000000 per cell, IT=28, boot every 4 f3 (real) / every f3 (worst)
+real  sigma 4.0e-10 (sigma/gap 0.015)  gap1: wrong 0 partial(|s|<0.9) 0  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+real  sigma 1.4e-09 (sigma/gap 0.052)  gap1: wrong 0 partial(|s|<0.9) 0  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+real  sigma 3.0e-09 (sigma/gap 0.112)  gap1: wrong 0 partial(|s|<0.9) 0  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+real  sigma 6.0e-09 (sigma/gap 0.224)  gap1: wrong 196 partial(|s|<0.9) 67  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+real  sigma 1.0e-08 (sigma/gap 0.373)  gap1: wrong 11112 partial(|s|<0.9) 1701  gap2: wrong 24 partial(|s|<0.9) 8  gap4: wrong 0 partial(|s|<0.9) 0
+real  sigma 2.0e-08 (sigma/gap 0.746)  gap1: wrong 117758 partial(|s|<0.9) 6912  gap2: wrong 11081 partial(|s|<0.9) 924  gap4: wrong 19 partial(|s|<0.9) 1
+worst sigma 4.0e-10 (sigma/gap 0.015)  gap1: wrong 0 partial(|s|<0.9) 0  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+worst sigma 1.4e-09 (sigma/gap 0.052)  gap1: wrong 0 partial(|s|<0.9) 0  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+worst sigma 3.0e-09 (sigma/gap 0.112)  gap1: wrong 0 partial(|s|<0.9) 0  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+worst sigma 6.0e-09 (sigma/gap 0.224)  gap1: wrong 1504 partial(|s|<0.9) 467  gap2: wrong 0 partial(|s|<0.9) 0  gap4: wrong 0 partial(|s|<0.9) 0
+worst sigma 1.0e-08 (sigma/gap 0.373)  gap1: wrong 37286 partial(|s|<0.9) 4385  gap2: wrong 169 partial(|s|<0.9) 40  gap4: wrong 0 partial(|s|<0.9) 0
+worst sigma 2.0e-08 (sigma/gap 0.746)  gap1: wrong 186523 partial(|s|<0.9) 7215  gap2: wrong 36965 partial(|s|<0.9) 2146  gap4: wrong 202 partial(|s|<0.9) 19

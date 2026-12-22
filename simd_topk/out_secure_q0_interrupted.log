@@ -1,0 +1,4 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 9.0s RSS 30.98 GB
+q0 K8 layer 1/35 sort h=1 151.8s boots 5 errD 2.7e-12 errY 2.4e-12
+q0 K8 layer 2/35 sort h=2 309.9s boots 12 errD 2.4e-12 errY 2.8e-12

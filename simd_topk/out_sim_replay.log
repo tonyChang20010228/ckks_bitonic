@@ -1,0 +1,15 @@
+noise real sigma 4.0e-10: 100 runs (queries [0, 1, 2, 3, 4] x 20 seeds), wrong final top-8 set 0
+wrong swaps per layer: {}
+total wrong swaps 0 of 1123200 comparisons
+noise worst sigma 4.0e-10: 100 runs (queries [0, 1, 2, 3, 4] x 20 seeds), wrong final top-8 set 0
+wrong swaps per layer: {}
+total wrong swaps 0 of 1123200 comparisons
+noise real sigma 1.4e-09: 100 runs (queries [0, 1, 2, 3, 4] x 20 seeds), wrong final top-8 set 0
+wrong swaps per layer: {}
+total wrong swaps 0 of 1123200 comparisons
+noise worst sigma 1.4e-09: 100 runs (queries [0, 1, 2, 3, 4] x 20 seeds), wrong final top-8 set 0
+wrong swaps per layer: {}
+total wrong swaps 0 of 1123200 comparisons
+noise real sigma 6.0e-09: 100 runs (queries [0, 1, 2, 3, 4] x 20 seeds), wrong final top-8 set 79
+wrong swaps per layer: {10: 31, 14: 18, 18: 7, 22: 7, 26: 6, 30: 9}
+total wrong swaps 78 of 1123200 comparisons

@@ -1,0 +1,20 @@
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.5s RSS 1.75 GB
+min gap 2.68e-08, reps 2
+iters 1 prec  -  err max 2.6e-06 (-log2 18.5 bits)  err/gap 9.7e+01  levels left 16  0.8s  RSS 1.85 GB
+iters 2 prec 16  err max 3.7e-11 (-log2 34.7 bits)  err/gap 1.4e-03  levels left 15  1.4s  RSS 1.86 GB
+iters 2 prec 17  err max 1.9e-11 (-log2 35.6 bits)  err/gap 7.1e-04  levels left 15  1.4s  RSS 1.86 GB
+iters 2 prec 18  err max 9.5e-12 (-log2 36.6 bits)  err/gap 3.6e-04  levels left 15  1.5s  RSS 1.86 GB
+iters 2 prec 19  err max 4.8e-12 (-log2 37.6 bits)  err/gap 1.8e-04  levels left 15  1.3s  RSS 1.86 GB
+iters 2 prec 20  err max 3.4e-12 (-log2 38.1 bits)  err/gap 1.3e-04  levels left 15  1.4s  RSS 1.86 GB
+Traceback (most recent call last):
+  File "/mnt/c/Users/cwacwacat/Desktop/ckks/ckks_bitonic/simd_topk/boot_prec.py", line 38, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "/mnt/c/Users/cwacwacat/Desktop/ckks/ckks_bitonic/simd_topk/boot_prec.py", line 36, in main
+    for q in a.precs:run(3,q)
+                     ^^^^^^^^
+  File "/mnt/c/Users/cwacwacat/Desktop/ckks/ckks_bitonic/simd_topk/boot_prec.py", line 25, in run
+    t=time.time();b=cc.EvalBootstrap(c) if iters==1 else cc.EvalBootstrap(c,iters,prec)
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: /root/openfhe-python-packager/build/openfhe-development/src/pke/lib/scheme/ckksrns/ckksrns-fhe.cpp:l.746:EvalBootstrap(): CKKS Bootstrapping only supported for 1 or 2 iterations.

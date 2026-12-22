@@ -1,0 +1,12 @@
+margin (top1-top2) -> number of queries: {1: 11, 2: 1, 3: 14, 5: 474}
+margin 1 q41 votes [0, 0, 0, 2, 0, 3, 0, 0, 0, 0] pred 5 truth 3
+margin 1 q80 votes [0, 2, 0, 0, 0, 0, 0, 0, 3, 0] pred 8 truth 8
+margin 1 q124 votes [0, 3, 0, 0, 0, 0, 0, 0, 2, 0] pred 1 truth 8
+margin 1 q162 votes [0, 0, 0, 0, 0, 0, 0, 2, 0, 3] pred 9 truth 7
+margin 1 q186 votes [0, 0, 0, 0, 2, 0, 0, 1, 1, 1] pred 4 truth 9
+margin 1 q240 votes [0, 0, 0, 0, 0, 0, 0, 0, 3, 2] pred 8 truth 9
+margin 1 q243 votes [0, 0, 0, 3, 0, 0, 0, 0, 0, 2] pred 3 truth 3
+margin 1 q249 votes [0, 2, 0, 0, 0, 0, 0, 0, 3, 0] pred 8 truth 8
+margin 1 q338 votes [0, 0, 0, 0, 0, 0, 0, 0, 2, 3] pred 9 truth 9
+margin 1 q389 votes [0, 0, 0, 3, 0, 0, 0, 2, 0, 0] pred 3 truth 3
+margin 1 q478 votes [0, 2, 0, 0, 3, 0, 0, 0, 0, 0] pred 4 truth 4

@@ -1,0 +1,16 @@
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.5s RSS 1.75 GB
+q2 prec 18 min gap 2.68e-08 reps 2
+layer 14 unused 87.5% f3x0 const  mean(x) +0.4376 min|x| 2.7e-08  bias [6.19905865e-14 1.92414497e-14] spread 2.4e-12 max|err| 9.8e-12  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  4s
+layer 14 unused 87.5% f3x0 random mean(x) +0.0197 min|x| 2.7e-08  bias [-2.20677529e-14 -7.90777031e-14] spread 2.5e-12 max|err| 9.0e-12  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  5s
+layer 14 unused 87.5% f3x1 const  mean(x) +0.7518 min|x| 5.9e-08  bias [-8.22280643e-12 -8.01830504e-12] spread 2.6e-12 max|err| 1.6e-11  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  7s
+layer 14 unused 87.5% f3x1 random mean(x) +0.0338 min|x| 5.9e-08  bias [1.62590784e-14 7.37999318e-14] spread 2.7e-12 max|err| 9.7e-12  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  5s
+layer 14 unused 87.5% f3x5 const  mean(x) +0.8795 min|x| 1.3e-06  bias [-3.35241474e-11 -3.34182344e-11] spread 2.3e-12 max|err| 4.2e-11  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  5s
+layer 14 unused 87.5% f3x5 random mean(x) +0.0436 min|x| 1.3e-06  bias [8.65903722e-15 1.97035826e-13] spread 2.3e-12 max|err| 8.4e-12  flips [0, 0]/256 (smallest used |x|: 91 pos 165 neg)  6s
+layer 35 unused 99.6% f3x0 const  mean(x) +0.4980 min|x| 5.1e-04  bias [-1.27765799e-13 -2.14921193e-13] spread 2.6e-12 max|err| 1.2e-11  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  4s
+layer 35 unused 99.6% f3x0 random mean(x) +0.0210 min|x| 5.1e-04  bias [ 5.81492726e-14 -5.01662107e-14] spread 2.5e-12 max|err| 8.8e-12  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  4s
+layer 35 unused 99.6% f3x1 const  mean(x) +0.8554 min|x| 1.1e-03  bias [-2.55546294e-11 -2.56121387e-11] spread 2.4e-12 max|err| 3.4e-11  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  3s
+layer 35 unused 99.6% f3x1 random mean(x) +0.0360 min|x| 1.1e-03  bias [8.48215450e-14 4.78760549e-14] spread 2.6e-12 max|err| 1.0e-11  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  3s
+layer 35 unused 99.6% f3x5 const  mean(x) +0.9944 min|x| 2.6e-02  bias [-1.01331836e-10 -1.00986779e-10] spread 2.6e-12 max|err| 1.1e-10  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  3s
+layer 35 unused 99.6% f3x5 random mean(x) +0.0403 min|x| 2.6e-02  bias [ 2.31480942e-14 -4.31204026e-14] spread 2.5e-12 max|err| 8.5e-12  flips [0, 0]/8 (smallest used |x|: 0 pos 8 neg)  3s
+RSS 1.87 GB

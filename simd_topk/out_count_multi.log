@@ -1,0 +1,19 @@
+ring 2^13 slots 1024 depth 36 scale 59 secure=False PRE=INDCPA
+cloud0: keygen 0.4s RSS 1.92 GB
+cloud1: keygen 0.4s RSS 3.22 GB
+coordinator: keygen 0.4s RSS 4.52 GB
+querist: keygen 0.3s RSS 5.62 GB
+ReKeyGen x3 0.1s RSS 5.70 GB
+q0 cloud0: n=649/1024 dist err 7.2e-14 encrypt 1.2s dist 0.5s filter 400.1s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q0 cloud1: n=648/1024 dist err 7.9e-14 encrypt 1.3s dist 0.6s filter 385.8s (31 layers, 269 boots) mask 0.01s PRE 0.03s top-8 ok=True first_wrong_layer=0
+q0 coordinator: sort 128.6s (10 layers) vote+argmax 14.4s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [5.0, 0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, 0.0] (exact [5, 0, 0, 0, 0, 0, 0, 0, 0, 0]) onehot err 2.7e-15
+RESULT {'query': 0, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 0, 'exact_knn': 0, 'truth': 0, 'vote_ok': True, 'onehot_err': '2.66e-15', 'cloud_filter_s': '400.1;385.8', 'cloud_boots': '269;269', 'cloud_pre_s': '0.02;0.03', 'coord_sort_s': 128.6, 'coord_vote_s': 14.4, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 143.0, 'rss_gb': 5.93}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'cloud0:distance', 'seconds': 1.9, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'cloud0:filter', 'seconds': 400.0, 'layers': 31, 'f3': 892, 'boot': 269, 'rot': 682, 'mult_ct': 4801, 'mult_pt': 62, 'mult_scalar': 3568, 'add': 3761, 'pre': 0}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'cloud0:mask+PRE', 'seconds': 0.1, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 0, 'mult_pt': 11, 'mult_scalar': 0, 'add': 0, 'pre': 11}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'cloud1:distance', 'seconds': 2.0, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'cloud1:filter', 'seconds': 385.8, 'layers': 31, 'f3': 892, 'boot': 269, 'rot': 682, 'mult_ct': 4801, 'mult_pt': 62, 'mult_scalar': 3568, 'add': 3761, 'pre': 0}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'cloud1:mask+PRE', 'seconds': 0.1, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 0, 'mult_pt': 11, 'mult_scalar': 0, 'add': 0, 'pre': 11}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'coordinator:merge', 'seconds': 0.1, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 11, 'mult_ct': 0, 'mult_pt': 0, 'mult_scalar': 0, 'add': 11, 'pre': 0}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'coordinator:sort', 'seconds': 128.6, 'layers': 10, 'f3': 288, 'boot': 88, 'rot': 220, 'mult_ct': 1550, 'mult_pt': 20, 'mult_scalar': 1152, 'add': 1214, 'pre': 0}
+ROW {'setting': 'multi clouds=2 k=5 K_out=8', 'phase': 'coordinator:vote+argmax', 'seconds': 14.4, 'layers': 0, 'f3': 54, 'boot': 10, 'rot': 59, 'mult_ct': 278, 'mult_pt': 29, 'mult_scalar': 225, 'add': 248, 'pre': 1}

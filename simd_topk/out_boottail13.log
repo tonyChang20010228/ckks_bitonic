@@ -1,0 +1,10 @@
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.6s RSS 1.75 GB
+min gap 2.682e-08; input: 93 slots with |x|<1e-6, range [-0.076,0.500]
+rep 1/5 max 1.77e-11 (all 1.77e-11)  >3e-09:0 >6e-09:0 >1e-08:0 >1e-08:0  2s RSS 1.86 GB
+rep 2/5 max 1.80e-11 (all 1.80e-11)  >3e-09:0 >6e-09:0 >1e-08:0 >1e-08:0  4s RSS 1.86 GB
+rep 3/5 max 1.63e-11 (all 1.80e-11)  >3e-09:0 >6e-09:0 >1e-08:0 >1e-08:0  7s RSS 1.86 GB
+rep 4/5 max 1.78e-11 (all 1.80e-11)  >3e-09:0 >6e-09:0 >1e-08:0 >1e-08:0  9s RSS 1.86 GB
+rep 5/5 max 1.73e-11 (all 1.80e-11)  >3e-09:0 >6e-09:0 >1e-08:0 >1e-08:0  12s RSS 1.86 GB
+SUMMARY ring 8192 prec 17: 10240 slot-samples, mean 3.80e-12, std 2.89e-12, p99.9 1.61e-11, p99.99 1.78e-11, max 1.80e-11 (0.001 gap); >3e-09:0 >6e-09:0 >1e-08:0 >1e-08:0
+SUMMARY small-input slots (|x|<1e-6): 465 samples, max 1.59e-11

@@ -1,3 +1,7 @@
+# CP-kNN（CKKS / OpenFHE）
+
+目前的實驗狀況：[docs/experiment_status.md](docs/experiment_status.md)
+
 // --- 實作步驟流程 ---
 // 您需要將以下步驟對應到您的實作中：
 // 1. 初始化 CP_kNN 實例。

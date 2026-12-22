@@ -1,0 +1,7 @@
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.5s RSS 1.95 GB
+K8 sort  x 6 boot 6-8 (sum 45)  rot 22-22 (sum 132)  mult_ct 151-156 (sum 931)  f3 28-29 (sum 173)
+K8 elim  x 8 boot 7-18 (sum 72)  rot 22-22 (sum 176)  mult_ct 151-156 (sum 1238)  f3 28-29 (sum 230)
+K8 merge x21 boot 7-18 (sum 183)  rot 22-22 (sum 462)  mult_ct 151-156 (sum 3251)  f3 28-29 (sum 604)
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.5s RSS 3.27 GB

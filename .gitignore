@@ -9,3 +9,9 @@ build/
 .vscode/
 .idea/
 .DS_Store
+
+__pycache__/
+*.pyc
+
+# local snapshots of simd_topk/RESULTS.md
+simd_topk/reference/RESULTS_bak_*.md

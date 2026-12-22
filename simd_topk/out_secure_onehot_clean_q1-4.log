@@ -1,0 +1,169 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 10.7s RSS 30.98 GB
+q1 K8 layer 1/35 sort h=1 195.4s boots 6 errD 6.0e-13 errY 7.1e-13
+q1 K8 layer 2/35 sort h=2 237.2s boots 14 errD 5.2e-13 errY 6.6e-13
+q1 K8 layer 3/35 sort h=1 217.2s boots 22 errD 6.0e-13 errY 7.5e-13
+q1 K8 layer 4/35 sort h=4 191.4s boots 29 errD 5.8e-13 errY 7.1e-13
+q1 K8 layer 5/35 sort h=2 217.4s boots 37 errD 6.0e-13 errY 6.8e-13
+q1 K8 layer 6/35 sort h=1 218.7s boots 45 errD 6.2e-13 errY 8.2e-13
+q1 K8 layer 7/35 elim h=8 191.2s boots 52 errD 5.3e-13 errY 8.6e-13
+q1 K8 layer 8/35 merge h=4 217.2s boots 60 errD 6.5e-13 errY 6.3e-13
+q1 K8 layer 9/35 merge h=2 218.1s boots 68 errD 6.1e-13 errY 7.4e-13
+q1 K8 layer 10/35 merge h=1 477.6s boots 86 errD 1.4e-09 errY 1.0e-09
+q1 K8 layer 11/35 elim h=16 217.5s boots 94 errD 1.4e-09 errY 1.1e-09
+q1 K8 layer 12/35 merge h=4 216.6s boots 102 errD 1.3e-09 errY 1.0e-09
+q1 K8 layer 13/35 merge h=2 191.8s boots 109 errD 1.5e-09 errY 1.2e-09
+q1 K8 layer 14/35 merge h=1 217.8s boots 117 errD 1.3e-09 errY 1.1e-09
+q1 K8 layer 15/35 elim h=32 217.7s boots 125 errD 1.4e-09 errY 9.6e-10
+q1 K8 layer 16/35 merge h=4 191.3s boots 132 errD 1.4e-09 errY 9.5e-10
+q1 K8 layer 17/35 merge h=2 217.0s boots 140 errD 1.3e-09 errY 8.8e-10
+q1 K8 layer 18/35 merge h=1 217.1s boots 148 errD 1.3e-09 errY 1.0e-09
+q1 K8 layer 19/35 elim h=64 478.1s boots 166 errD 2.4e-09 errY 1.3e-09
+q1 K8 layer 20/35 merge h=4 218.4s boots 174 errD 2.1e-09 errY 1.3e-09
+q1 K8 layer 21/35 merge h=2 217.4s boots 182 errD 2.3e-09 errY 1.4e-09
+q1 K8 layer 22/35 merge h=1 190.7s boots 189 errD 2.5e-09 errY 1.3e-09
+q1 K8 layer 23/35 elim h=128 216.8s boots 197 errD 2.1e-09 errY 1.3e-09
+q1 K8 layer 24/35 merge h=4 215.9s boots 205 errD 2.1e-09 errY 1.6e-09
+q1 K8 layer 25/35 merge h=2 192.9s boots 212 errD 2.1e-09 errY 1.5e-09
+q1 K8 layer 26/35 merge h=1 216.1s boots 220 errD 2.2e-09 errY 1.4e-09
+q1 K8 layer 27/35 elim h=256 214.9s boots 228 errD 2.1e-09 errY 1.4e-09
+q1 K8 layer 28/35 merge h=4 476.0s boots 246 errD 3.1e-09 errY 1.7e-09
+q1 K8 layer 29/35 merge h=2 219.8s boots 254 errD 3.1e-09 errY 1.8e-09
+q1 K8 layer 30/35 merge h=1 217.9s boots 262 errD 3.0e-09 errY 1.5e-09
+q1 K8 layer 31/35 elim h=512 190.3s boots 269 errD 2.9e-09 errY 1.6e-09
+q1 K8 layer 32/35 merge h=4 215.5s boots 277 errD 3.1e-09 errY 1.7e-09
+q1 K8 layer 33/35 merge h=2 214.6s boots 285 errD 2.9e-09 errY 2.0e-09
+q1 K8 layer 34/35 merge h=1 188.3s boots 292 errD 2.9e-09 errY 1.7e-09
+q1 K8 layer 35/35 elim h=1024 214.7s boots 300 errD 3.2e-09 errY 1.7e-09
+RESULT {'query': 1, 'N': 2048, 'Kout': 8, 'layers': 35, 'ring': 131072, 'depth': 36, 'scale': 59, 'secure': True, 'onehot': True, 'correct': True, 'err_dist': '2.98e-09', 'err_label': '1.61e-09', 'min_gap': '2.68e-08', 'seconds': 8166.7, 'boots': 300, 'boot_seconds': 7765.2, 'rss_gb': 32.16, 'threads': 'default', 'prec': 17, 'clean': True}
+q2 K8 layer 1/35 sort h=1 172.1s boots 6 errD 6.3e-12 errY 6.3e-12
+q2 K8 layer 2/35 sort h=2 216.5s boots 14 errD 6.1e-12 errY 6.3e-12
+q2 K8 layer 3/35 sort h=1 214.9s boots 22 errD 6.3e-12 errY 6.2e-12
+q2 K8 layer 4/35 sort h=4 188.5s boots 29 errD 6.1e-12 errY 6.3e-12
+q2 K8 layer 5/35 sort h=2 214.4s boots 37 errD 6.2e-12 errY 6.3e-12
+q2 K8 layer 6/35 sort h=1 215.7s boots 45 errD 6.1e-12 errY 6.3e-12
+q2 K8 layer 7/35 elim h=8 190.0s boots 52 errD 5.9e-12 errY 6.3e-12
+q2 K8 layer 8/35 merge h=4 214.6s boots 60 errD 6.2e-12 errY 6.3e-12
+q2 K8 layer 9/35 merge h=2 215.2s boots 68 errD 6.2e-12 errY 6.2e-12
+q2 K8 layer 10/35 merge h=1 471.4s boots 86 errD 1.4e-09 errY 1.0e-09
+q2 K8 layer 11/35 elim h=16 215.2s boots 94 errD 1.4e-09 errY 9.6e-10
+q2 K8 layer 12/35 merge h=4 215.8s boots 102 errD 1.4e-09 errY 9.9e-10
+q2 K8 layer 13/35 merge h=2 189.3s boots 109 errD 1.5e-09 errY 9.6e-10
+q2 K8 layer 14/35 merge h=1 215.3s boots 117 errD 2.7e-08 errY 1.0e+00
+q2 K8 layer 15/35 elim h=32 214.8s boots 125 errD 2.7e-08 errY 1.0e+00
+q2 K8 layer 16/35 merge h=4 189.6s boots 132 errD 2.7e-08 errY 1.0e+00
+q2 K8 layer 17/35 merge h=2 215.7s boots 140 errD 2.7e-08 errY 1.0e+00
+q2 K8 layer 18/35 merge h=1 214.1s boots 148 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 19/35 elim h=64 471.9s boots 166 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 20/35 merge h=4 215.4s boots 174 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 21/35 merge h=2 215.0s boots 182 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 22/35 merge h=1 189.2s boots 189 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 23/35 elim h=128 215.2s boots 197 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 24/35 merge h=4 214.9s boots 205 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 25/35 merge h=2 190.8s boots 212 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 26/35 merge h=1 214.3s boots 220 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 27/35 elim h=256 214.2s boots 228 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 28/35 merge h=4 471.0s boots 246 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 29/35 merge h=2 215.6s boots 254 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 30/35 merge h=1 215.0s boots 262 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 31/35 elim h=512 188.8s boots 269 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 32/35 merge h=4 215.0s boots 277 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 33/35 merge h=2 214.8s boots 285 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 34/35 merge h=1 188.5s boots 292 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 35/35 elim h=1024 215.5s boots 300 errD 2.8e-08 errY 1.0e+00
+RESULT {'query': 2, 'N': 2048, 'Kout': 8, 'layers': 35, 'ring': 131072, 'depth': 36, 'scale': 59, 'secure': True, 'onehot': True, 'correct': True, 'err_dist': '2.84e-08', 'err_label': '1.00e+00', 'min_gap': '2.68e-08', 'seconds': 8048.1, 'boots': 300, 'boot_seconds': 7653.4, 'rss_gb': 32.16, 'threads': 'default', 'prec': 17, 'clean': True}
+q3 K8 layer 1/35 sort h=1 171.3s boots 6 errD 6.4e-13 errY 6.5e-13
+q3 K8 layer 2/35 sort h=2 215.1s boots 14 errD 6.4e-13 errY 6.6e-13
+q3 K8 layer 3/35 sort h=1 213.9s boots 22 errD 5.5e-13 errY 6.7e-13
+q3 K8 layer 4/35 sort h=4 188.6s boots 29 errD 5.4e-13 errY 6.1e-13
+q3 K8 layer 5/35 sort h=2 214.6s boots 37 errD 5.9e-13 errY 7.1e-13
+q3 K8 layer 6/35 sort h=1 215.4s boots 45 errD 6.0e-13 errY 6.7e-13
+q3 K8 layer 7/35 elim h=8 189.3s boots 52 errD 5.4e-13 errY 7.5e-13
+q3 K8 layer 8/35 merge h=4 214.6s boots 60 errD 5.3e-13 errY 6.5e-13
+q3 K8 layer 9/35 merge h=2 214.5s boots 68 errD 5.1e-13 errY 6.1e-13
+q3 K8 layer 10/35 merge h=1 471.5s boots 86 errD 1.6e-09 errY 9.6e-10
+q3 K8 layer 11/35 elim h=16 215.1s boots 94 errD 1.7e-09 errY 1.1e-09
+q3 K8 layer 12/35 merge h=4 215.1s boots 102 errD 1.4e-09 errY 1.0e-09
+q3 K8 layer 13/35 merge h=2 188.9s boots 109 errD 1.5e-09 errY 1.1e-09
+q3 K8 layer 14/35 merge h=1 214.6s boots 117 errD 1.5e-09 errY 1.1e-09
+q3 K8 layer 15/35 elim h=32 215.0s boots 125 errD 1.4e-09 errY 1.1e-09
+q3 K8 layer 16/35 merge h=4 189.5s boots 132 errD 1.5e-09 errY 9.2e-10
+q3 K8 layer 17/35 merge h=2 215.4s boots 140 errD 1.5e-09 errY 9.4e-10
+q3 K8 layer 18/35 merge h=1 214.9s boots 148 errD 1.4e-09 errY 9.7e-10
+q3 K8 layer 19/35 elim h=64 475.5s boots 166 errD 2.4e-09 errY 1.6e-09
+q3 K8 layer 20/35 merge h=4 218.6s boots 174 errD 2.2e-09 errY 1.5e-09
+q3 K8 layer 21/35 merge h=2 222.2s boots 182 errD 2.2e-09 errY 1.6e-09
+q3 K8 layer 22/35 merge h=1 190.2s boots 189 errD 2.2e-09 errY 1.4e-09
+q3 K8 layer 23/35 elim h=128 216.4s boots 197 errD 2.6e-09 errY 1.5e-09
+q3 K8 layer 24/35 merge h=4 216.7s boots 205 errD 2.3e-09 errY 1.5e-09
+q3 K8 layer 25/35 merge h=2 190.5s boots 212 errD 2.2e-09 errY 1.3e-09
+q3 K8 layer 26/35 merge h=1 217.8s boots 220 errD 2.3e-09 errY 1.3e-09
+q3 K8 layer 27/35 elim h=256 216.8s boots 228 errD 2.2e-09 errY 1.4e-09
+q3 K8 layer 28/35 merge h=4 475.6s boots 246 errD 2.9e-09 errY 1.7e-09
+q3 K8 layer 29/35 merge h=2 217.9s boots 254 errD 2.7e-09 errY 1.5e-09
+q3 K8 layer 30/35 merge h=1 217.5s boots 262 errD 3.0e-09 errY 1.6e-09
+q3 K8 layer 31/35 elim h=512 190.7s boots 269 errD 2.7e-09 errY 1.9e-09
+q3 K8 layer 32/35 merge h=4 217.4s boots 277 errD 3.0e-09 errY 1.8e-09
+q3 K8 layer 33/35 merge h=2 217.5s boots 285 errD 2.9e-09 errY 1.7e-09
+q3 K8 layer 34/35 merge h=1 191.2s boots 292 errD 2.8e-09 errY 1.6e-09
+q3 K8 layer 35/35 elim h=1024 216.8s boots 300 errD 2.8e-09 errY 1.7e-09
+RESULT {'query': 3, 'N': 2048, 'Kout': 8, 'layers': 35, 'ring': 131072, 'depth': 36, 'scale': 59, 'secure': True, 'onehot': True, 'correct': True, 'err_dist': '3.13e-09', 'err_label': '1.67e-09', 'min_gap': '2.68e-08', 'seconds': 8086.6, 'boots': 300, 'boot_seconds': 7689.9, 'rss_gb': 32.16, 'threads': 'default', 'prec': 17, 'clean': True}
+q4 K8 layer 1/35 sort h=1 170.6s boots 6 errD 5.9e-13 errY 6.1e-13
+q4 K8 layer 2/35 sort h=2 217.8s boots 14 errD 5.5e-13 errY 6.5e-13
+q4 K8 layer 3/35 sort h=1 215.8s boots 22 errD 5.9e-13 errY 7.1e-13
+q4 K8 layer 4/35 sort h=4 188.9s boots 29 errD 5.8e-13 errY 6.5e-13
+q4 K8 layer 5/35 sort h=2 215.6s boots 37 errD 5.6e-13 errY 6.1e-13
+q4 K8 layer 6/35 sort h=1 217.3s boots 45 errD 6.7e-13 errY 6.4e-13
+q4 K8 layer 7/35 elim h=8 189.1s boots 52 errD 5.9e-13 errY 6.6e-13
+q4 K8 layer 8/35 merge h=4 214.5s boots 60 errD 5.7e-13 errY 6.9e-13
+q4 K8 layer 9/35 merge h=2 215.0s boots 68 errD 5.0e-13 errY 6.4e-13
+q4 K8 layer 10/35 merge h=1 472.4s boots 86 errD 1.4e-09 errY 1.1e-09
+q4 K8 layer 11/35 elim h=16 215.6s boots 94 errD 1.4e-09 errY 1.0e-09
+q4 K8 layer 12/35 merge h=4 216.3s boots 102 errD 1.4e-09 errY 9.3e-10
+q4 K8 layer 13/35 merge h=2 188.5s boots 109 errD 1.6e-09 errY 9.8e-10
+q4 K8 layer 14/35 merge h=1 215.5s boots 117 errD 1.6e-09 errY 1.1e-09
+q4 K8 layer 15/35 elim h=32 215.9s boots 125 errD 1.4e-09 errY 8.9e-10
+q4 K8 layer 16/35 merge h=4 189.1s boots 132 errD 1.3e-09 errY 9.4e-10
+q4 K8 layer 17/35 merge h=2 215.3s boots 140 errD 1.4e-09 errY 1.0e-09
+q4 K8 layer 18/35 merge h=1 215.6s boots 148 errD 1.3e-09 errY 9.3e-10
+q4 K8 layer 19/35 elim h=64 470.6s boots 166 errD 2.3e-09 errY 1.4e-09
+q4 K8 layer 20/35 merge h=4 215.2s boots 174 errD 2.2e-09 errY 1.3e-09
+q4 K8 layer 21/35 merge h=2 216.1s boots 182 errD 2.6e-09 errY 1.4e-09
+q4 K8 layer 22/35 merge h=1 189.4s boots 189 errD 2.2e-09 errY 1.4e-09
+q4 K8 layer 23/35 elim h=128 215.4s boots 197 errD 2.2e-09 errY 1.5e-09
+q4 K8 layer 24/35 merge h=4 216.6s boots 205 errD 2.2e-09 errY 1.4e-09
+q4 K8 layer 25/35 merge h=2 189.8s boots 212 errD 2.1e-09 errY 1.3e-09
+q4 K8 layer 26/35 merge h=1 215.0s boots 220 errD 2.1e-09 errY 1.4e-09
+q4 K8 layer 27/35 elim h=256 214.7s boots 228 errD 2.3e-09 errY 1.4e-09
+q4 K8 layer 28/35 merge h=4 471.8s boots 246 errD 2.9e-09 errY 1.6e-09
+q4 K8 layer 29/35 merge h=2 215.9s boots 254 errD 2.9e-09 errY 1.9e-09
+q4 K8 layer 30/35 merge h=1 215.8s boots 262 errD 2.9e-09 errY 1.8e-09
+q4 K8 layer 31/35 elim h=512 188.8s boots 269 errD 2.9e-09 errY 1.6e-09
+q4 K8 layer 32/35 merge h=4 216.9s boots 277 errD 3.3e-09 errY 1.7e-09
+q4 K8 layer 33/35 merge h=2 215.6s boots 285 errD 3.2e-09 errY 1.8e-09
+q4 K8 layer 34/35 merge h=1 188.7s boots 292 errD 2.9e-09 errY 1.7e-09
+q4 K8 layer 35/35 elim h=1024 214.9s boots 300 errD 3.1e-09 errY 1.6e-09
+RESULT {'query': 4, 'N': 2048, 'Kout': 8, 'layers': 35, 'ring': 131072, 'depth': 36, 'scale': 59, 'secure': True, 'onehot': True, 'correct': True, 'err_dist': '2.88e-09', 'err_label': '1.69e-09', 'min_gap': '2.68e-08', 'seconds': 8059.6, 'boots': 300, 'boot_seconds': 7664.3, 'rss_gb': 32.16, 'threads': 'default', 'prec': 17, 'clean': True}
+	Command being timed: "/home/wei/ckks/bin/python simd_topk.py run --secure --prec 17 --clean --onehot --queries 1 2 3 4 --kout 8"
+	User time (seconds): 486693.78
+	System time (seconds): 3461.29
+	Percent of CPU this job got: 1511%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:00:23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32164980
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1623
+	Minor (reclaiming a frame) page faults: 803532940
+	Voluntary context switches: 4397534
+	Involuntary context switches: 3134877
+	Swaps: 0
+	File system inputs: 6664568
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

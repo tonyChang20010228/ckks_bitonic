@@ -1,0 +1,28 @@
+ring 2^17 slots 8192 secure=True | K_out=128, j=3, queries 0..1, scatter batches 0
+query 0: CKKS hit 0/5 (exact ok True) | dist err 1.1e-10 pivot err 2.2e-10 keep err 1.0e+00 W max dev None | keep frac 8.7e-14 idx frac 1.2e-12 flips 1 kept 66 top5 kept True | dist 42s pivot 4094s filter 4919s scatter 8s
+query 1: CKKS hit 0/5 (exact ok True) | dist err 1.2e-10 pivot err 4.8e-10 keep err 1.0e+00 W max dev None | keep frac 8.1e-14 idx frac 1.4e-12 flips 1 kept 67 top5 kept True | dist 75s pivot 20712s filter 15255s scatter 13s
+
+SUMMARY K_out=128: full-encrypted success 0/2, exact reference 2/2
+	Command being timed: "python3 -u ckks_fullenc.py --secure --logring 17 --logslots 13 --kout 128 --queries 2 --maxb 0"
+	User time (seconds): 50740.13
+	System time (seconds): 13296.07
+	Percent of CPU this job got: 141%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:33:24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32146744
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 373349
+	Minor (reclaiming a frame) page faults: 1413261814
+	Voluntary context switches: 348753181
+	Involuntary context switches: 855868
+	Swaps: 0
+	File system inputs: 5829098920
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

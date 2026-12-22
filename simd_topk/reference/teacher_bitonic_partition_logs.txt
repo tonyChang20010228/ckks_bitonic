@@ -1,0 +1,38 @@
+=== t_N16_K3
+keygen 4.4s  L_cas=63 depth=90
+queries with ties: 0 min nonzero gap: 5
+ cas 10 517s boots 12
+ cas 20 1009s boots 24
+ cas 30 1671s boots 44
+ cas 40 2326s boots 64
+N=16 Kout=3 spec holds per query: [True, True, True, True, True, True, True, True] max err vs exact (integer spacing 1) 8.3e-09 (distance units)
+2788s {'cas': 47, 'boot': 78, 'tb': 2029.6856598854065} RSS GB 1.91
+query0 in  [1243, 1123, 957, 2081, 2419, 3153, 2288, 1727, 1457, 1195, 1394, 2046, 1739, 1008, 2498, 1734]
+query0 out [957, 1008, 1123, 1195, 1457, 1394, 1243, 1727, 2498, 1739, 1734, 2046, 3153, 2419, 2288, 2081]
+=== t_N8_K6
+keygen 4.6s  L_cas=63 depth=90
+queries with ties: 0 min nonzero gap: 6
+ cas 10 514s boots 12
+N=8 Kout=6 spec holds per query: [True, True, True, True, True, True, True, True] max err vs exact (integer spacing 1) 7.1e-09 (distance units)
+1121s {'cas': 19, 'boot': 30, 'tb': 803.9245593547821} RSS GB 1.78
+query0 in  [1243, 1123, 957, 2081, 2419, 3153, 2288, 1727]
+query0 out [957, 1123, 1243, 1727, 2081, 2288, 3153, 2419]
+=== t_N8_K3_tb
+keygen 4.1s  L_cas=63 depth=90
+queries with ties: 0 min nonzero gap: 1
+ cas 10 481s boots 12
+N=8 Kout=3 spec holds per query: [True, True, True, True, True, True, True, True] max err vs exact (integer spacing 1) 6.9e-08 (distance units)
+1065s {'cas': 19, 'boot': 30, 'tb': 761.2755148410797} RSS GB 1.78
+query0 in  [9944, 8985, 9946, 16651, 19356, 9949, 18310, 13823]
+query0 out [8985, 9944, 9946, 9949, 19356, 18310, 13823, 16651]
+=== t_N8_K3_rawtie
+keygen 4.2s  L_cas=63 depth=90
+queries with ties: 8 min nonzero gap: 6
+ cas 10 484s boots 12
+Traceback (most recent call last):
+  File "/home/claude/simd/teacher_rawtie.py", line 113, in <module>
+    G=np.array([dec(c) for c in Y])*M;P=np.array(Partition([r for r in D.astype(float)],Ko,PCAS))
+                ~~~^^^
+  File "/home/claude/simd/teacher_rawtie.py", line 17, in dec
+    r=cc.Decrypt(c,kp.secretKey);r.SetLength(SL);return np.array(r.GetRealPackedValue())
+RuntimeError: /home/dima/openfhe-python/openfhe-python-packager/build/openfhe-development/src/pke/lib/encoding/ckkspackedencoding.cpp:l.432:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 

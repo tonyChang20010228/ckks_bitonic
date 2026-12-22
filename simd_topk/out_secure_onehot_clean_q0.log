@@ -1,0 +1,61 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 10.6s RSS 30.98 GB
+q0 K8 layer 1/35 sort h=1 196.3s boots 6 errD 5.8e-13 errY 7.4e-13
+q0 K8 layer 2/35 sort h=2 220.0s boots 14 errD 6.2e-13 errY 7.7e-13
+q0 K8 layer 3/35 sort h=1 217.5s boots 22 errD 5.7e-13 errY 8.7e-13
+q0 K8 layer 4/35 sort h=4 189.8s boots 29 errD 7.4e-13 errY 7.6e-13
+q0 K8 layer 5/35 sort h=2 217.7s boots 37 errD 5.4e-13 errY 7.3e-13
+q0 K8 layer 6/35 sort h=1 216.8s boots 45 errD 6.1e-13 errY 6.7e-13
+q0 K8 layer 7/35 elim h=8 190.5s boots 52 errD 6.7e-13 errY 6.9e-13
+q0 K8 layer 8/35 merge h=4 217.2s boots 60 errD 8.2e-13 errY 7.9e-13
+q0 K8 layer 9/35 merge h=2 216.8s boots 68 errD 6.0e-13 errY 7.2e-13
+q0 K8 layer 10/35 merge h=1 485.1s boots 86 errD 1.4e-09 errY 9.5e-10
+q0 K8 layer 11/35 elim h=16 220.3s boots 94 errD 1.3e-09 errY 1.1e-09
+q0 K8 layer 12/35 merge h=4 218.7s boots 102 errD 1.6e-09 errY 9.7e-10
+q0 K8 layer 13/35 merge h=2 192.6s boots 109 errD 1.4e-09 errY 9.3e-10
+q0 K8 layer 14/35 merge h=1 219.2s boots 117 errD 1.5e-09 errY 9.9e-10
+q0 K8 layer 15/35 elim h=32 217.4s boots 125 errD 1.4e-09 errY 9.2e-10
+q0 K8 layer 16/35 merge h=4 190.5s boots 132 errD 1.5e-09 errY 9.2e-10
+q0 K8 layer 17/35 merge h=2 217.4s boots 140 errD 1.3e-09 errY 9.7e-10
+q0 K8 layer 18/35 merge h=1 219.4s boots 148 errD 1.6e-09 errY 9.8e-10
+q0 K8 layer 19/35 elim h=64 477.6s boots 166 errD 2.4e-09 errY 1.5e-09
+q0 K8 layer 20/35 merge h=4 218.2s boots 174 errD 2.4e-09 errY 1.3e-09
+q0 K8 layer 21/35 merge h=2 218.1s boots 182 errD 2.4e-09 errY 1.5e-09
+q0 K8 layer 22/35 merge h=1 195.1s boots 189 errD 2.4e-09 errY 1.5e-09
+q0 K8 layer 23/35 elim h=128 217.5s boots 197 errD 2.2e-09 errY 1.4e-09
+q0 K8 layer 24/35 merge h=4 217.0s boots 205 errD 2.3e-09 errY 1.4e-09
+q0 K8 layer 25/35 merge h=2 190.7s boots 212 errD 2.5e-09 errY 1.5e-09
+q0 K8 layer 26/35 merge h=1 216.2s boots 220 errD 2.3e-09 errY 1.3e-09
+q0 K8 layer 27/35 elim h=256 215.5s boots 228 errD 2.4e-09 errY 1.3e-09
+q0 K8 layer 28/35 merge h=4 473.9s boots 246 errD 3.0e-09 errY 2.0e-09
+q0 K8 layer 29/35 merge h=2 216.3s boots 254 errD 3.1e-09 errY 1.8e-09
+q0 K8 layer 30/35 merge h=1 215.5s boots 262 errD 3.5e-09 errY 1.6e-09
+q0 K8 layer 31/35 elim h=512 189.1s boots 269 errD 3.0e-09 errY 1.7e-09
+q0 K8 layer 32/35 merge h=4 216.2s boots 277 errD 3.3e-09 errY 1.6e-09
+q0 K8 layer 33/35 merge h=2 216.6s boots 285 errD 3.1e-09 errY 1.7e-09
+q0 K8 layer 34/35 merge h=1 189.3s boots 292 errD 3.1e-09 errY 1.6e-09
+q0 K8 layer 35/35 elim h=1024 215.9s boots 300 errD 3.3e-09 errY 1.7e-09
+RESULT {'query': 0, 'N': 2048, 'Kout': 8, 'layers': 35, 'ring': 131072, 'depth': 36, 'scale': 59, 'secure': True, 'onehot': True, 'correct': True, 'err_dist': '3.25e-09', 'err_label': '1.64e-09', 'min_gap': '2.68e-08', 'seconds': 8161.6, 'boots': 300, 'boot_seconds': 7757.9, 'rss_gb': 32.16, 'threads': 'default', 'prec': 17, 'clean': True}
+	Command being timed: "/home/wei/ckks/bin/python simd_topk.py run --secure --prec 17 --clean --onehot --queries 0 --kout 8"
+	User time (seconds): 122520.33
+	System time (seconds): 940.48
+	Percent of CPU this job got: 1507%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:16:28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32162932
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1527
+	Minor (reclaiming a frame) page faults: 212249891
+	Voluntary context switches: 1214669
+	Involuntary context switches: 743286
+	Swaps: 0
+	File system inputs: 6449576
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

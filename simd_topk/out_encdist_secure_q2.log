@@ -1,0 +1,100 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 10.4s RSS 30.98 GB
+q2 distance err 6.2e-13 levels left 34 encrypt 24.1s homomorphic 11.3s
+q2 K8 layer 1/35 sort h=1 198.1s boots 6 errD 5.0e-13 errY 1.7e-11
+q2 K8 layer 2/35 sort h=2 220.2s boots 14 errD 6.0e-13 errY 1.7e-11
+q2 K8 layer 3/35 sort h=1 220.1s boots 22 errD 4.2e-13 errY 1.7e-11
+q2 K8 layer 4/35 sort h=4 191.9s boots 29 errD 4.8e-13 errY 1.6e-11
+q2 K8 layer 5/35 sort h=2 218.6s boots 37 errD 5.2e-13 errY 1.7e-11
+q2 K8 layer 6/35 sort h=1 224.2s boots 45 errD 4.8e-13 errY 1.7e-11
+q2 K8 layer 7/35 elim h=8 192.2s boots 52 errD 4.4e-13 errY 1.7e-11
+q2 K8 layer 8/35 merge h=4 220.8s boots 60 errD 5.2e-13 errY 1.7e-11
+q2 K8 layer 9/35 merge h=2 218.8s boots 68 errD 5.6e-13 errY 1.6e-11
+q2 K8 layer 10/35 merge h=1 483.3s boots 86 errD 1.7e-09 errY 1.0e-09
+q2 K8 layer 11/35 elim h=16 221.6s boots 94 errD 1.6e-09 errY 9.7e-10
+q2 K8 layer 12/35 merge h=4 219.1s boots 102 errD 1.6e-09 errY 1.1e-09
+q2 K8 layer 13/35 merge h=2 194.2s boots 109 errD 1.6e-09 errY 9.8e-10
+    trace f3   slot 1220: +2.678797e-08 -> +5.861851e-08  err slot 2.0e-11 max 8.1e-10 (slot 70, in -1.483e-03)  max|in| 0.500000000
+    trace boot slot 1220: +5.853603e-08 -> -7.000877e-08  err slot 1.3e-07 max 1.3e-07 (slot 1256, in +8.589e-01)  max|in| 0.858886719
+    trace f3   slot 1220: -6.977422e-08 -> -1.535314e-07  err slot 9.0e-10 max 2.4e-09 (slot 1796, in -1.878e-07)  max|in| 0.858886591
+    trace f3   slot 1220: -1.527000e-07 -> -3.337338e-07  err slot 3.0e-10 max 3.7e-09 (slot 512, in +7.978e-02)  max|in| 0.998542035
+    trace f3   slot 1220: -3.338296e-07 -> -7.320528e-07  err slot 1.8e-09 max 8.6e-09 (slot 189, in +1.000e+00)  max|in| 1.000000003
+    trace f3   slot 1220: -7.339374e-07 -> -1.599878e-06  err slot 5.6e-09 max 1.7e-08 (slot 934, in -4.526e-02)  max|in| 1.000000006
+    trace boot slot 1220: -1.605567e-06 -> -2.157766e-06  err slot 5.5e-07 max 5.8e-07 (slot 930, in +2.747e-02)  max|in| 1.000000015
+    trace f3   slot 1220: -2.156941e-06 -> -4.733773e-06  err slot 1.5e-08 max 3.3e-08 (slot 404, in +1.000e+00)  max|in| 0.999999456
+    trace f3   slot 1220: -4.723508e-06 -> -1.032609e-05  err slot 6.6e-09 max 7.9e-08 (slot 1312, in -1.060e-05)  max|in| 1.000000025
+    trace f3   slot 1220: -1.033562e-05 -> -2.264018e-05  err slot 3.1e-08 max 1.5e-07 (slot 1700, in -2.306e-05)  max|in| 1.000000055
+    trace f3   slot 1220: -2.258466e-05 -> -4.940714e-05  err slot 3.2e-09 max 2.5e-07 (slot 1442, in -5.071e-05)  max|in| 1.000000101
+    trace boot slot 1220: -4.938837e-05 -> -5.016754e-05  err slot 7.8e-07 max 8.7e-07 (slot 1538, in -1.108e-04)  max|in| 1.000000192
+    trace f3   slot 1220: -4.995994e-05 -> -1.093061e-04  err slot 1.9e-08 max 5.0e-07 (slot 205, in +1.000e+00)  max|in| 1.000000669
+    trace f3   slot 1220: -1.095283e-04 -> -2.389526e-04  err slot 6.4e-07 max 1.3e-06 (slot 1858, in -2.423e-04)  max|in| 1.000000424
+    trace f3   slot 1220: -2.393358e-04 -> -5.241285e-04  err slot 5.8e-07 max 2.6e-06 (slot 634, in +1.000e+00)  max|in| 1.000000822
+    trace f3   slot 1220: -5.242151e-04 -> -1.146152e-03  err slot 5.7e-07 max 4.7e-06 (slot 1922, in -1.162e-03)  max|in| 1.000002455
+    trace boot slot 1220: -1.144745e-03 -> -1.145267e-03  err slot 5.2e-07 max 6.5e-06 (slot 776, in +1.000e+00)  max|in| 1.000004517
+    trace f3   slot 1220: -1.145811e-03 -> -2.511897e-03  err slot 5.4e-06 max 1.0e-05 (slot 718, in +1.000e+00)  max|in| 1.000003559
+    trace f3   slot 1220: -2.503154e-03 -> -5.475996e-03  err slot 3.8e-07 max 2.4e-05 (slot 1408, in -5.591e-03)  max|in| 1.000009350
+    trace f3   slot 1220: -5.491602e-03 -> -1.201527e-02  err slot 2.8e-06 max 7.4e-05 (slot 1382, in -1.216e-02)  max|in| 1.000018493
+    trace f3   slot 1220: -1.201376e-02 -> -2.620311e-02  err slot 7.3e-05 max 1.0e-04 (slot 1664, in -2.673e-02)  max|in| 1.000037506
+    trace boot slot 1220: -2.627347e-02 -> -2.625460e-02  err slot 1.9e-05 max 1.5e-04 (slot 216, in +1.000e+00)  max|in| 1.000112861
+    trace f3   slot 1220: -2.625131e-02 -> -5.735067e-02  err slot 3.5e-05 max 2.1e-04 (slot 1796, in -5.837e-02)  max|in| 1.000086745
+    trace f3   slot 1220: -5.734661e-02 -> -1.249860e-01  err slot 4.8e-05 max 6.7e-04 (slot 1572, in -1.269e-01)  max|in| 1.000217545
+    trace f3   slot 1220: -1.249453e-01 -> -2.696015e-01  err slot 5.1e-04 max 7.9e-04 (slot 1231, in +1.000e+00)  max|in| 1.000421208
+    trace f3   slot 1220: -2.693381e-01 -> -5.481777e-01  err slot 8.7e-05 max 8.1e-04 (slot 787, in +1.000e+00)  max|in| 1.000779712
+    trace boot slot 1220: -5.480679e-01 -> -5.479957e-01  err slot 7.2e-05 max 8.8e-04 (slot 392, in +1.000e+00)  max|in| 1.000556348
+    trace f3   slot 1220: -5.481012e-01 -> -8.990871e-01  err slot 2.5e-05 max 1.7e-04 (slot 328, in +9.999e-01)  max|in| 1.000741384
+    trace f3   slot 1220: -8.990270e-01 -> -9.995992e-01  err slot 1.2e-06 max 2.5e-06 (slot 560, in +1.000e+00)  max|in| 1.000155189
+    trace f3   slot 1220: -9.995985e-01 -> -1.000000e+00  err slot 1.4e-14 max 7.1e-14 (slot 160, in -1.000e+00)  max|in| 1.000002240
+    trace f3   slot 1220: -1.000000e+00 -> -1.000000e+00  err slot 1.1e-16 max 7.3e-14 (slot 808, in +1.000e+00)  max|in| 1.000000000
+    trace boot slot 1220: -1.000000e+00 -> -1.000000e+00  err slot 3.5e-07 max 3.5e-07 (slot 1060, in +1.000e+00)  max|in| 1.000000000
+    trace f3   slot 1220: -1.000000e+00 -> -1.000000e+00  err slot 1.7e-14 max 7.6e-14 (slot 604, in +1.000e+00)  max|in| 1.000000353
+    trace f3   slot 1220: -1.000000e+00 -> -1.000000e+00  err slot 3.1e-14 max 7.4e-14 (slot 1050, in +1.000e+00)  max|in| 1.000000000
+    trace f3   slot 1220: -1.000000e+00 -> -1.000000e+00  err slot 3.4e-14 max 6.9e-14 (slot 15, in +1.000e+00)  max|in| 1.000000000
+    trace boot slot 1220: -1.000000e+00 -> -1.000000e+00  err slot 3.6e-07 max 3.6e-07 (slot 414, in +1.000e+00)  max|in| 1.000000000
+    trace f3   slot 1220: -1.000000e+00 -> -1.000000e+00  err slot 2.9e-14 max 7.4e-14 (slot 1235, in +1.000e+00)  max|in| 1.000000364
+q2 K8 layer 14/35 merge h=1 220.4s boots 117 errD 2.8e-08 errY 1.0e+00
+  WRONG SWAP at slots [1220 1221] expected dist [1658 1658] idx [1229 1230]
+q2 K8 layer 15/35 elim h=32 218.5s boots 125 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 16/35 merge h=4 191.6s boots 132 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 17/35 merge h=2 217.7s boots 140 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 18/35 merge h=1 218.3s boots 148 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 19/35 elim h=64 478.9s boots 166 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 20/35 merge h=4 220.5s boots 174 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 21/35 merge h=2 231.5s boots 182 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 22/35 merge h=1 209.3s boots 189 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 23/35 elim h=128 233.0s boots 197 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 24/35 merge h=4 312.4s boots 205 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 25/35 merge h=2 318.5s boots 212 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 26/35 merge h=1 10169.3s boots 220 errD 2.8e-08 errY 1.0e+00
+q2 K8 layer 27/35 elim h=256 235.4s boots 228 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 28/35 merge h=4 528.3s boots 246 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 29/35 merge h=2 235.0s boots 254 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 30/35 merge h=1 232.3s boots 262 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 31/35 elim h=512 203.0s boots 269 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 32/35 merge h=4 232.5s boots 277 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 33/35 merge h=2 223.4s boots 285 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 34/35 merge h=1 193.1s boots 292 errD 2.9e-08 errY 1.0e+00
+q2 K8 layer 35/35 elim h=1024 221.9s boots 300 errD 2.9e-08 errY 1.0e+00
+RESULT {'query': 2, 'N': 2048, 'Kout': 8, 'layers': 35, 'ring': 131072, 'secure': True, 'onehot': True, 'prec': 17, 'clean': True, 'correct': True, 'labels_ok': True, 'first_wrong_layer': 14, 'err_input': '6.19e-13', 'err_dist': '2.92e-08', 'err_label': '1.00e+00', 'min_gap': '2.68e-08', 'enc_seconds': 24.1, 'dist_seconds': 11.3, 'filter_seconds': 18567.9, 'boots': 300, 'rss_gb': 32.17}
+	Command being timed: "/home/wei/ckks/bin/python enc_dist.py run --secure --prec 17 --queries 2 --kout 8 --clean --onehot --trace 14 1220"
+	User time (seconds): 130582.69
+	System time (seconds): 927.08
+	Percent of CPU this job got: 705%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:10:29
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32169052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 769
+	Minor (reclaiming a frame) page faults: 206302577
+	Voluntary context switches: 1145870
+	Involuntary context switches: 653540
+	Swaps: 0
+	File system inputs: 6349752
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

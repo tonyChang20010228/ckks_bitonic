@@ -1,0 +1,68 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 9.7s RSS 30.98 GB
+q0 distance err 4.4e-13 levels left 34 encrypt 24.9s homomorphic 11.4s
+q0 K16 layer 1/41 sort h=1 193.5s boots 6 errD 4.9e-13 errY 9.8e-13
+q0 K16 layer 2/41 sort h=2 216.6s boots 14 errD 4.9e-13 errY 8.8e-13
+q0 K16 layer 3/41 sort h=1 211.6s boots 22 errD 4.4e-13 errY 1.0e-12
+q0 K16 layer 4/41 sort h=4 186.0s boots 29 errD 5.2e-13 errY 9.3e-13
+q0 K16 layer 5/41 sort h=2 214.2s boots 37 errD 4.4e-13 errY 8.5e-13
+q0 K16 layer 6/41 sort h=1 213.4s boots 45 errD 4.4e-13 errY 8.5e-13
+q0 K16 layer 7/41 sort h=8 186.1s boots 52 errD 5.2e-13 errY 8.4e-13
+q0 K16 layer 8/41 sort h=4 213.1s boots 60 errD 4.4e-13 errY 9.0e-13
+q0 K16 layer 9/41 sort h=2 212.7s boots 68 errD 4.1e-13 errY 9.7e-13
+q0 K16 layer 10/41 sort h=1 468.3s boots 86 errD 1.4e-09 errY 9.3e-10
+q0 K16 layer 11/41 elim h=16 216.1s boots 94 errD 1.3e-09 errY 1.0e-09
+q0 K16 layer 12/41 merge h=8 214.6s boots 102 errD 1.3e-09 errY 9.0e-10
+q0 K16 layer 13/41 merge h=4 186.8s boots 109 errD 1.6e-09 errY 1.0e-09
+q0 K16 layer 14/41 merge h=2 213.9s boots 117 errD 1.2e-09 errY 9.9e-10
+q0 K16 layer 15/41 merge h=1 212.7s boots 125 errD 1.3e-09 errY 9.7e-10
+q0 K16 layer 16/41 elim h=32 186.5s boots 132 errD 1.3e-09 errY 9.8e-10
+q0 K16 layer 17/41 merge h=8 213.4s boots 140 errD 1.2e-09 errY 9.4e-10
+q0 K16 layer 18/41 merge h=4 213.4s boots 148 errD 1.3e-09 errY 9.6e-10
+q0 K16 layer 19/41 merge h=2 467.8s boots 166 errD 2.2e-09 errY 1.4e-09
+q0 K16 layer 20/41 merge h=1 213.0s boots 174 errD 2.0e-09 errY 1.3e-09
+q0 K16 layer 21/41 elim h=64 211.9s boots 182 errD 2.2e-09 errY 1.3e-09
+q0 K16 layer 22/41 merge h=8 186.2s boots 189 errD 2.0e-09 errY 1.4e-09
+q0 K16 layer 23/41 merge h=4 213.2s boots 197 errD 2.3e-09 errY 1.4e-09
+q0 K16 layer 24/41 merge h=2 213.3s boots 205 errD 2.2e-09 errY 1.4e-09
+q0 K16 layer 25/41 merge h=1 186.4s boots 212 errD 2.2e-09 errY 1.4e-09
+q0 K16 layer 26/41 elim h=128 212.2s boots 220 errD 2.1e-09 errY 1.4e-09
+q0 K16 layer 27/41 merge h=8 213.2s boots 228 errD 2.2e-09 errY 1.4e-09
+q0 K16 layer 28/41 merge h=4 468.5s boots 246 errD 3.0e-09 errY 1.6e-09
+q0 K16 layer 29/41 merge h=2 213.2s boots 254 errD 3.0e-09 errY 1.6e-09
+q0 K16 layer 30/41 merge h=1 212.3s boots 262 errD 3.1e-09 errY 1.7e-09
+q0 K16 layer 31/41 elim h=256 187.0s boots 269 errD 2.9e-09 errY 1.6e-09
+q0 K16 layer 32/41 merge h=8 213.3s boots 277 errD 2.9e-09 errY 1.6e-09
+q0 K16 layer 33/41 merge h=4 213.4s boots 285 errD 3.4e-09 errY 1.6e-09
+q0 K16 layer 34/41 merge h=2 187.8s boots 292 errD 3.1e-09 errY 1.7e-09
+q0 K16 layer 35/41 merge h=1 213.0s boots 300 errD 3.3e-09 errY 1.5e-09
+q0 K16 layer 36/41 elim h=512 212.2s boots 308 errD 3.4e-09 errY 1.7e-09
+q0 K16 layer 37/41 merge h=8 465.9s boots 326 errD 4.4e-09 errY 2.0e-09
+q0 K16 layer 38/41 merge h=4 212.4s boots 334 errD 4.0e-09 errY 1.9e-09
+q0 K16 layer 39/41 merge h=2 212.0s boots 342 errD 4.0e-09 errY 2.1e-09
+q0 K16 layer 40/41 merge h=1 186.7s boots 349 errD 3.9e-09 errY 1.8e-09
+q0 K16 layer 41/41 elim h=1024 211.8s boots 357 errD 4.0e-09 errY 1.9e-09
+RESULT {'query': 0, 'N': 2048, 'Kout': 16, 'layers': 41, 'ring': 131072, 'secure': True, 'onehot': True, 'prec': 17, 'clean': True, 'correct': True, 'labels_ok': True, 'first_wrong_layer': 0, 'err_input': '4.41e-13', 'err_dist': '3.67e-09', 'err_label': '1.87e-09', 'min_gap': '2.68e-08', 'enc_seconds': 24.9, 'dist_seconds': 11.4, 'filter_seconds': 9499.5, 'boots': 357, 'rss_gb': 32.17, 'fill': 'random'}
+	Command being timed: "/home/wei/ckks/bin/python enc_dist.py run --secure --prec 17 --queries 0 --kout 16 --clean --onehot --fill random"
+	User time (seconds): 143007.58
+	System time (seconds): 1067.44
+	Percent of CPU this job got: 1506%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:39:22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32166412
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1524
+	Minor (reclaiming a frame) page faults: 262957739
+	Voluntary context switches: 1313005
+	Involuntary context switches: 759240
+	Swaps: 0
+	File system inputs: 6507936
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

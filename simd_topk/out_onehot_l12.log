@@ -1,0 +1,15 @@
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.7s RSS 1.95 GB
+q0 K8 layer 1/35 sort h=1 8.7s boots 5 errD 1.5e-12 errY 1.5e-12
+q0 K8 layer 2/35 sort h=2 8.9s boots 12 errD 1.5e-12 errY 1.6e-12
+q0 K8 layer 3/35 sort h=1 10.1s boots 19 errD 1.5e-12 errY 1.6e-12
+q0 K8 layer 4/35 sort h=4 9.9s boots 26 errD 1.6e-12 errY 1.6e-12
+q0 K8 layer 5/35 sort h=2 23.8s boots 43 errD 8.4e-12 errY 1.2e-11
+q0 K8 layer 6/35 sort h=1 23.0s boots 60 errD 1.2e-11 errY 1.6e-11
+q0 K8 layer 7/35 elim h=8 23.5s boots 77 errD 1.3e-11 errY 1.7e-11
+q0 K8 layer 8/35 merge h=4 23.8s boots 94 errD 1.7e-11 errY 2.2e-11
+q0 K8 layer 9/35 merge h=2 24.6s boots 111 errD 1.9e-11 errY 2.3e-11
+q0 K8 layer 10/35 merge h=1 23.7s boots 128 errD 2.1e-11 errY 2.8e-11
+q0 K8 layer 11/35 elim h=16 23.4s boots 145 errD 2.1e-11 errY 2.9e-11
+q0 K8 layer 12/35 merge h=4 22.9s boots 162 errD 2.3e-11 errY 2.6e-11
+q0 K8 stopped after 12/35 layers (--layers): no correctness check, nothing written to csv

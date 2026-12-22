@@ -1,0 +1,18 @@
+ring 2^13 slots 2^12 secure=False: keygen 1s, RSS 1.6 GB
+before bootstrap            0s | |v|=1e-08: max 1.1e-12 med 1.8e-13 | |v|=1e-06: max 7.3e-13 med 2.2e-13 | |v|=1e-04: max 1.0e-12 med 1.6e-13 | |v|<=0.5: max 2.4e-12 med 2.7e-13
+single                      2s | |v|=1e-08: max 2.0e-05 med 4.8e-06 | |v|=1e-06: max 1.9e-05 med 5.8e-06 | |v|=1e-04: max 1.8e-05 med 3.9e-06 | |v|<=0.5: max 2.7e-05 med 4.8e-06
+2-iteration prec=14         4s | |v|=1e-08: max 9.2e-10 med 3.4e-10 | |v|=1e-06: max 1.2e-09 med 3.5e-10 | |v|=1e-04: max 1.2e-09 med 3.5e-10 | |v|<=0.5: max 2.5e-09 med 3.0e-10
+2-iteration prec=20         3s | |v|=1e-08: max 2.5e-11 med 5.4e-12 | |v|=1e-06: max 4.3e-11 med 8.1e-12 | |v|=1e-04: max 1.7e-11 med 6.2e-12 | |v|<=0.5: max 4.6e-11 med 6.0e-12
+peak RSS 1.7 GB (single precision 15 bits)
+ring 2^15 slots 2^13 secure=False: keygen 4s, RSS 9.9 GB
+before bootstrap            0s | |v|=1e-08: max 2.0e-12 med 6.6e-13 | |v|=1e-06: max 3.7e-12 med 6.9e-13 | |v|=1e-04: max 2.4e-12 med 6.9e-13 | |v|<=0.5: max 7.4e-12 med 7.8e-13
+single                      5s | |v|=1e-08: max 1.0e-04 med 2.6e-05 | |v|=1e-06: max 1.3e-04 med 2.5e-05 | |v|=1e-04: max 1.2e-04 med 2.5e-05 | |v|<=0.5: max 1.7e-04 med 2.5e-05
+2-iteration prec=11        10s | |v|=1e-08: max 5.0e-08 med 1.2e-08 | |v|=1e-06: max 6.2e-08 med 1.3e-08 | |v|=1e-04: max 4.5e-08 med 1.4e-08 | |v|<=0.5: max 8.8e-08 med 1.2e-08
+2-iteration prec=20        10s | |v|=1e-08: max 4.5e-09 med 8.8e-10 | |v|=1e-06: max 4.1e-09 med 8.7e-10 | |v|=1e-04: max 4.6e-09 med 1.1e-09 | |v|<=0.5: max 5.4e-09 med 9.9e-10
+peak RSS 10.1 GB (single precision 12 bits)
+ring 2^17 slots 2^13 secure=True: keygen 40s, RSS 30.6 GB
+before bootstrap            0s | |v|=1e-08: max 4.4e-12 med 1.4e-12 | |v|=1e-06: max 5.4e-12 med 1.1e-12 | |v|=1e-04: max 4.8e-12 med 1.1e-12 | |v|<=0.5: max 1.2e-11 med 1.6e-12
+single                    183s | |v|=1e-08: max 2.1e-04 med 3.6e-05 | |v|=1e-06: max 2.3e-04 med 4.7e-05 | |v|=1e-04: max 1.6e-04 med 3.5e-05 | |v|<=0.5: max 2.7e-04 med 4.5e-05
+2-iteration prec=11       166s | |v|=1e-08: max 1.1e-07 med 2.5e-08 | |v|=1e-06: max 7.0e-08 med 2.2e-08 | |v|=1e-04: max 7.9e-08 med 2.3e-08 | |v|<=0.5: max 1.5e-07 med 2.2e-08
+2-iteration prec=20       110s | |v|=1e-08: max 1.0e-07 med 1.6e-08 | |v|=1e-06: max 7.3e-08 med 2.3e-08 | |v|=1e-04: max 1.1e-07 med 1.7e-08 | |v|<=0.5: max 1.2e-07 med 2.0e-08
+peak RSS 30.6 GB (single precision 12 bits)

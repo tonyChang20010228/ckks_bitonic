@@ -1,0 +1,40 @@
+N=2048 K=8 layers=35 plaintext schedule OK
+ring 2^13 depth 36 keygen 4.7s
+boot 5.9s remaining 36 err 1.4e-13 (min gap 2.7e-08)
+layer  1 sort  h=   1   36.4s  boots so far   5  minpair=1gap  errD 1.2e-12 errY 1.2e-12 remD 10
+layer  2 sort  h=   2   46.1s  boots so far  12  minpair=1gap  errD 1.2e-12 errY 1.3e-12 remD 7
+layer  3 sort  h=   1   46.7s  boots so far  19  minpair=1gap  errD 1.2e-12 errY 1.2e-12 remD 4
+layer  4 sort  h=   4   45.9s  boots so far  26  minpair=1gap  errD 1.3e-12 errY 1.3e-12 remD 1
+layer  5 sort  h=   2   56.5s  boots so far  34  minpair=2gap  errD 9.6e-12 errY 8.7e-12 remD 1
+layer  6 sort  h=   1   62.4s  boots so far  42  minpair=1gap  errD 1.3e-11 errY 1.5e-11 remD 1
+layer  7 elim  h=   8   58.2s  boots so far  50  minpair=1gap  errD 1.3e-11 errY 1.5e-11 remD 1
+layer  8 merge h=   4   49.9s  boots so far  58  minpair=4gap  errD 1.7e-11 errY 1.9e-11 remD 1
+layer  9 merge h=   2   47.5s  boots so far  66  minpair=2gap  errD 1.9e-11 errY 2.1e-11 remD 1
+layer 10 merge h=   1   48.1s  boots so far  74  minpair=1gap  errD 2.1e-11 errY 2.1e-11 remD 1
+layer 11 elim  h=  16   48.2s  boots so far  82  minpair=9gap  errD 2.2e-11 errY 2.3e-11 remD 1
+layer 12 merge h=   4   48.1s  boots so far  90  minpair=4gap  errD 2.5e-11 errY 2.5e-11 remD 1
+layer 13 merge h=   2   47.9s  boots so far  98  minpair=2gap  errD 2.5e-11 errY 2.6e-11 remD 1
+layer 14 merge h=   1   48.0s  boots so far 106  minpair=1gap  errD 3.3e-11 errY 3.1e-11 remD 1
+layer 15 elim  h=  32   49.2s  boots so far 114  minpair=25gap  errD 3.3e-11 errY 2.8e-11 remD 1
+layer 16 merge h=   4   48.2s  boots so far 122  minpair=4gap  errD 3.0e-11 errY 3.1e-11 remD 1
+layer 17 merge h=   2   48.3s  boots so far 130  minpair=2gap  errD 3.4e-11 errY 3.4e-11 remD 1
+layer 18 merge h=   1   47.4s  boots so far 138  minpair=1gap  errD 3.7e-11 errY 3.8e-11 remD 1
+layer 19 elim  h=  64   46.2s  boots so far 146  minpair=57gap  errD 3.5e-11 errY 3.2e-11 remD 1
+layer 20 merge h=   4   46.8s  boots so far 154  minpair=4gap  errD 4.3e-11 errY 3.6e-11 remD 1
+layer 21 merge h=   2   47.5s  boots so far 162  minpair=2gap  errD 3.7e-11 errY 3.8e-11 remD 1
+layer 22 merge h=   1   46.7s  boots so far 170  minpair=1gap  errD 3.6e-11 errY 4.4e-11 remD 1
+layer 23 elim  h= 128   47.0s  boots so far 178  minpair=121gap  errD 4.4e-11 errY 4.0e-11 remD 1
+layer 24 merge h=   4   46.9s  boots so far 186  minpair=4gap  errD 4.4e-11 errY 4.0e-11 remD 1
+layer 25 merge h=   2   47.8s  boots so far 194  minpair=2gap  errD 4.2e-11 errY 3.6e-11 remD 1
+layer 26 merge h=   1   47.5s  boots so far 202  minpair=1gap  errD 4.5e-11 errY 4.5e-11 remD 1
+layer 27 elim  h= 256   47.7s  boots so far 210  minpair=249gap  errD 4.0e-11 errY 4.2e-11 remD 1
+layer 28 merge h=   4   47.7s  boots so far 218  minpair=4gap  errD 4.4e-11 errY 4.7e-11 remD 1
+layer 29 merge h=   2   48.2s  boots so far 226  minpair=2gap  errD 4.4e-11 errY 4.2e-11 remD 1
+layer 30 merge h=   1   47.7s  boots so far 234  minpair=1gap  errD 5.0e-11 errY 5.0e-11 remD 1
+layer 31 elim  h= 512   47.9s  boots so far 242  minpair=50750gap  errD 5.2e-11 errY 4.8e-11 remD 1
+layer 32 merge h=   4   47.5s  boots so far 250  minpair=42568gap  errD 4.3e-11 errY 5.4e-11 remD 1
+layer 33 merge h=   2   47.0s  boots so far 258  minpair=49659gap  errD 5.1e-11 errY 4.3e-11 remD 1
+layer 34 merge h=   1   47.0s  boots so far 266  minpair=4087gap  errD 5.3e-11 errY 5.3e-11 remD 1
+layer 35 elim  h=1024   47.2s  boots so far 274  minpair=63656gap  errD 5.4e-11 errY 4.4e-11 remD 1
+total 1687s avg 48.2s/layer {'rot': (140, 1.6), 'mult': (4970, 64.4), 'boot': (274, 1607.7)} RSS GB 2.05
+true ids [165, 482, 704, 773, 813, 922, 989, 1047] got [165, 482, 704, 773, 813, 922, 989, 1047] labels [-0.0, 0.0, -0.0, -0.0, 0.0, -0.0, -0.0, 0.0] true [0, 0, 0, 0, 0, 0, 0, 0] id residual 0.0010376479476690292

@@ -1,0 +1,73 @@
+ring 2^13 slots 1024 depth 36 scale 59 secure=False PRE=INDCPA
+cloud0: keygen 0.4s RSS 1.93 GB
+cloud1: keygen 0.4s RSS 3.22 GB
+coordinator: keygen 0.4s RSS 4.52 GB
+querist: keygen 0.4s RSS 5.62 GB
+ReKeyGen x3 0.0s RSS 5.70 GB
+q41 cloud0: n=649/1024 dist err 8.4e-14 encrypt 1.2s dist 0.5s filter 373.2s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q41 cloud1: n=648/1024 dist err 8.9e-14 encrypt 1.2s dist 0.5s filter 367.6s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q41 coordinator: sort 116.3s (10 layers) vote+argmax 14.4s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [-0.0, -0.0, 0.0, 2.0, -0.0, 3.0, 0.0, -0.0, -0.0, -0.0] (exact [0, 0, 0, 2, 0, 3, 0, 0, 0, 0]) onehot err 4.9e-15
+RESULT {'query': 41, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 5, 'exact_knn': 5, 'truth': 3, 'vote_ok': True, 'onehot_err': '4.88e-15', 'cloud_filter_s': '373.2;367.6', 'cloud_boots': '269;269', 'cloud_pre_s': '0.02;0.02', 'coord_sort_s': 116.3, 'coord_vote_s': 14.4, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 130.7, 'rss_gb': 5.94}
+q80 cloud0: n=649/1024 dist err 1.0e-13 encrypt 1.3s dist 0.6s filter 366.3s (31 layers, 269 boots) mask 0.01s PRE 0.03s top-8 ok=True first_wrong_layer=0
+q80 cloud1: n=648/1024 dist err 8.9e-14 encrypt 1.3s dist 0.6s filter 364.1s (31 layers, 269 boots) mask 0.01s PRE 0.04s top-8 ok=True first_wrong_layer=0
+q80 coordinator: sort 116.5s (10 layers) vote+argmax 14.2s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [-0.0, 2.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 3.0, -0.0] (exact [0, 2, 0, 0, 0, 0, 0, 0, 3, 0]) onehot err 2.0e-15
+RESULT {'query': 80, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 8, 'exact_knn': 8, 'truth': 8, 'vote_ok': True, 'onehot_err': '2.05e-15', 'cloud_filter_s': '366.3;364.1', 'cloud_boots': '269;269', 'cloud_pre_s': '0.03;0.04', 'coord_sort_s': 116.5, 'coord_vote_s': 14.2, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 130.7, 'rss_gb': 5.97}
+q124 cloud0: n=649/1024 dist err 8.0e-14 encrypt 1.4s dist 0.7s filter 363.4s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q124 cloud1: n=648/1024 dist err 6.9e-14 encrypt 1.3s dist 0.6s filter 365.4s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q124 coordinator: sort 121.1s (10 layers) vote+argmax 15.1s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [-0.0, 3.0, 0.0, 0.0, 0.0, -0.0, 0.0, -0.0, 2.0, -0.0] (exact [0, 3, 0, 0, 0, 0, 0, 0, 2, 0]) onehot err 2.3e-15
+RESULT {'query': 124, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 8, 'vote_ok': True, 'onehot_err': '2.33e-15', 'cloud_filter_s': '363.4;365.4', 'cloud_boots': '269;269', 'cloud_pre_s': '0.02;0.02', 'coord_sort_s': 121.1, 'coord_vote_s': 15.1, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 136.2, 'rss_gb': 5.98}
+q162 cloud0: n=649/1024 dist err 8.7e-14 encrypt 1.3s dist 0.6s filter 383.1s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q162 cloud1: n=648/1024 dist err 8.7e-14 encrypt 1.3s dist 0.5s filter 364.7s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q162 coordinator: sort 120.1s (10 layers) vote+argmax 15.5s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [0.0, 0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 2.0, 0.0, 3.0] (exact [0, 0, 0, 0, 0, 0, 0, 2, 0, 3]) onehot err 5.6e-15
+RESULT {'query': 162, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 9, 'exact_knn': 9, 'truth': 7, 'vote_ok': True, 'onehot_err': '5.61e-15', 'cloud_filter_s': '383.1;364.7', 'cloud_boots': '269;269', 'cloud_pre_s': '0.02;0.02', 'coord_sort_s': 120.1, 'coord_vote_s': 15.5, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 135.6, 'rss_gb': 5.98}
+q186 cloud0: n=649/1024 dist err 9.3e-14 encrypt 1.3s dist 0.5s filter 369.6s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q186 cloud1: n=648/1024 dist err 8.4e-14 encrypt 1.2s dist 0.5s filter 357.9s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q186 coordinator: sort 115.2s (10 layers) vote+argmax 14.0s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [0.0, 0.0, 0.0, 0.0, 2.0, -0.0, 0.0, 1.0, 1.0, 1.0] (exact [0, 0, 0, 0, 2, 0, 0, 1, 1, 1]) onehot err 9.5e-15
+RESULT {'query': 186, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 9, 'vote_ok': True, 'onehot_err': '9.55e-15', 'cloud_filter_s': '369.6;357.9', 'cloud_boots': '269;269', 'cloud_pre_s': '0.02;0.02', 'coord_sort_s': 115.2, 'coord_vote_s': 14.0, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 129.3, 'rss_gb': 5.99}
+q240 cloud0: n=649/1024 dist err 8.4e-14 encrypt 0.7s dist 0.6s filter 356.9s (31 layers, 269 boots) mask 0.01s PRE 0.04s top-8 ok=True first_wrong_layer=0
+q240 cloud1: n=648/1024 dist err 8.8e-14 encrypt 1.3s dist 0.5s filter 352.8s (31 layers, 269 boots) mask 0.02s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q240 coordinator: sort 117.1s (10 layers) vote+argmax 14.4s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [0.0, 0.0, 0.0, -0.0, 0.0, -0.0, -0.0, 0.0, 3.0, 2.0] (exact [0, 0, 0, 0, 0, 0, 0, 0, 3, 2]) onehot err 7.5e-15
+RESULT {'query': 240, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 8, 'exact_knn': 8, 'truth': 9, 'vote_ok': True, 'onehot_err': '7.55e-15', 'cloud_filter_s': '356.9;352.8', 'cloud_boots': '269;269', 'cloud_pre_s': '0.04;0.02', 'coord_sort_s': 117.1, 'coord_vote_s': 14.4, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 131.6, 'rss_gb': 5.99}
+q243 cloud0: n=649/1024 dist err 8.1e-14 encrypt 1.4s dist 0.5s filter 353.9s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q243 cloud1: n=648/1024 dist err 9.2e-14 encrypt 0.6s dist 0.5s filter 358.2s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q243 coordinator: sort 115.6s (10 layers) vote+argmax 14.8s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [0.0, 0.0, 0.0, 3.0, -0.0, -0.0, -0.0, 0.0, -0.0, 2.0] (exact [0, 0, 0, 3, 0, 0, 0, 0, 0, 2]) onehot err 3.1e-15
+RESULT {'query': 243, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'onehot_err': '3.11e-15', 'cloud_filter_s': '353.9;358.2', 'cloud_boots': '269;269', 'cloud_pre_s': '0.02;0.02', 'coord_sort_s': 115.6, 'coord_vote_s': 14.8, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 130.4, 'rss_gb': 5.99}
+q249 cloud0: n=649/1024 dist err 7.7e-14 encrypt 1.3s dist 0.5s filter 354.0s (31 layers, 269 boots) mask 0.01s PRE 0.03s top-8 ok=True first_wrong_layer=0
+q249 cloud1: n=648/1024 dist err 9.0e-14 encrypt 1.3s dist 0.6s filter 356.6s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q249 coordinator: sort 141.4s (10 layers) vote+argmax 15.0s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [-0.0, 2.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 3.0, -0.0] (exact [0, 2, 0, 0, 0, 0, 0, 0, 3, 0]) onehot err 4.2e-15
+RESULT {'query': 249, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 8, 'exact_knn': 8, 'truth': 8, 'vote_ok': True, 'onehot_err': '4.16e-15', 'cloud_filter_s': '354.0;356.6', 'cloud_boots': '269;269', 'cloud_pre_s': '0.03;0.02', 'coord_sort_s': 141.4, 'coord_vote_s': 15.0, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 156.4, 'rss_gb': 5.99}
+q338 cloud0: n=649/1024 dist err 8.4e-14 encrypt 1.3s dist 0.6s filter 356.4s (31 layers, 269 boots) mask 0.01s PRE 0.03s top-8 ok=True first_wrong_layer=0
+q338 cloud1: n=648/1024 dist err 8.2e-14 encrypt 1.3s dist 0.6s filter 351.8s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q338 coordinator: sort 116.3s (10 layers) vote+argmax 14.0s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 2.0, 3.0] (exact [0, 0, 0, 0, 0, 0, 0, 0, 2, 3]) onehot err 1.4e-15
+RESULT {'query': 338, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 9, 'exact_knn': 9, 'truth': 9, 'vote_ok': True, 'onehot_err': '1.42e-15', 'cloud_filter_s': '356.4;351.8', 'cloud_boots': '269;269', 'cloud_pre_s': '0.03;0.02', 'coord_sort_s': 116.3, 'coord_vote_s': 14.0, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 130.4, 'rss_gb': 5.99}
+q389 cloud0: n=649/1024 dist err 7.3e-14 encrypt 1.3s dist 0.5s filter 352.1s (31 layers, 269 boots) mask 0.03s PRE 0.03s top-8 ok=True first_wrong_layer=0
+q389 cloud1: n=648/1024 dist err 7.3e-14 encrypt 1.3s dist 0.6s filter 356.1s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q389 coordinator: sort 116.1s (10 layers) vote+argmax 13.3s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [0.0, -0.0, 0.0, 3.0, 0.0, -0.0, -0.0, 2.0, 0.0, 0.0] (exact [0, 0, 0, 3, 0, 0, 0, 2, 0, 0]) onehot err 2.1e-15
+RESULT {'query': 389, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'onehot_err': '2.13e-15', 'cloud_filter_s': '352.1;356.1', 'cloud_boots': '269;269', 'cloud_pre_s': '0.03;0.02', 'coord_sort_s': 116.1, 'coord_vote_s': 13.3, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 129.5, 'rss_gb': 5.99}
+q478 cloud0: n=649/1024 dist err 9.7e-14 encrypt 1.3s dist 0.6s filter 354.0s (31 layers, 269 boots) mask 0.01s PRE 0.02s top-8 ok=True first_wrong_layer=0
+q478 cloud1: n=648/1024 dist err 8.1e-14 encrypt 1.2s dist 0.5s filter 353.8s (31 layers, 269 boots) mask 0.01s PRE 0.04s top-8 ok=True first_wrong_layer=0
+q478 coordinator: sort 117.2s (10 layers) vote+argmax 13.0s (6 f3/compare) PRE 0.00s boots 98 global top-5 ok=True votes [-0.0, 2.0, 0.0, -0.0, 3.0, -0.0, 0.0, -0.0, 0.0, -0.0] (exact [0, 2, 0, 0, 3, 0, 0, 0, 0, 0]) onehot err 3.0e-15
+RESULT {'query': 478, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 4, 'vote_ok': True, 'onehot_err': '3.02e-15', 'cloud_filter_s': '354.0;353.8', 'cloud_boots': '269;269', 'cloud_pre_s': '0.02;0.04', 'coord_sort_s': 117.2, 'coord_vote_s': 13.0, 'coord_pre_s': 0.0, 'coord_boots': 98, 'coord_total_s': 130.2, 'rss_gb': 5.99}
+	Command being timed: "/home/wei/ckks/bin/python multicloud.py run --clouds 2 --k 5 --queries 41 80 124 162 186 240 243 249 338 389 478 --clean --fill random --check"
+	User time (seconds): 134428.65
+	System time (seconds): 785.34
+	Percent of CPU this job got: 1431%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:37:28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5992936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 245
+	Minor (reclaiming a frame) page faults: 13230964
+	Voluntary context switches: 2602649
+	Involuntary context switches: 3428572
+	Swaps: 0
+	File system inputs: 30224
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

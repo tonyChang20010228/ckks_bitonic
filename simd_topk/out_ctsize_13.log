@@ -1,0 +1,41 @@
+ring 2^13 slots 1024 secure=False RSS 0.13 GB
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 0, 'noise_deg': 1, 'count': 1, 'bytes_each': 4857595}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 1, 'noise_deg': 1, 'count': 1, 'bytes_each': 4726385}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 2, 'noise_deg': 1, 'count': 1, 'bytes_each': 4595175}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 3, 'noise_deg': 1, 'count': 1, 'bytes_each': 4463965}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 4, 'noise_deg': 1, 'count': 1, 'bytes_each': 4332755}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 5, 'noise_deg': 1, 'count': 1, 'bytes_each': 4201545}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 6, 'noise_deg': 1, 'count': 1, 'bytes_each': 4070335}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 7, 'noise_deg': 1, 'count': 1, 'bytes_each': 3939125}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 8, 'noise_deg': 1, 'count': 1, 'bytes_each': 3807915}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 9, 'noise_deg': 1, 'count': 1, 'bytes_each': 3676705}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 10, 'noise_deg': 1, 'count': 1, 'bytes_each': 3545495}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 11, 'noise_deg': 1, 'count': 1, 'bytes_each': 3414285}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 12, 'noise_deg': 1, 'count': 1, 'bytes_each': 3283091}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 13, 'noise_deg': 1, 'count': 1, 'bytes_each': 3151881}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 14, 'noise_deg': 1, 'count': 1, 'bytes_each': 3020671}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 15, 'noise_deg': 1, 'count': 1, 'bytes_each': 2889461}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 16, 'noise_deg': 1, 'count': 1, 'bytes_each': 2758251}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 17, 'noise_deg': 1, 'count': 1, 'bytes_each': 2627041}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 18, 'noise_deg': 1, 'count': 1, 'bytes_each': 2495831}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 19, 'noise_deg': 1, 'count': 1, 'bytes_each': 2364621}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 20, 'noise_deg': 1, 'count': 1, 'bytes_each': 2233411}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 21, 'noise_deg': 1, 'count': 1, 'bytes_each': 2102201}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 22, 'noise_deg': 1, 'count': 1, 'bytes_each': 1970991}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 23, 'noise_deg': 1, 'count': 1, 'bytes_each': 1839781}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 24, 'noise_deg': 1, 'count': 1, 'bytes_each': 1708587}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 25, 'noise_deg': 1, 'count': 1, 'bytes_each': 1577377}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 26, 'noise_deg': 1, 'count': 1, 'bytes_each': 1446167}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 27, 'noise_deg': 1, 'count': 1, 'bytes_each': 1314957}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 28, 'noise_deg': 1, 'count': 1, 'bytes_each': 1183747}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 29, 'noise_deg': 1, 'count': 1, 'bytes_each': 1052537}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 30, 'noise_deg': 1, 'count': 1, 'bytes_each': 921327}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 31, 'noise_deg': 1, 'count': 1, 'bytes_each': 790117}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 32, 'noise_deg': 1, 'count': 1, 'bytes_each': 658907}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 33, 'noise_deg': 1, 'count': 1, 'bytes_each': 527697}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 34, 'noise_deg': 1, 'count': 1, 'bytes_each': 396487}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 35, 'noise_deg': 1, 'count': 1, 'bytes_each': 265277}
+ROW {'source': 'fresh at level', 'ring': 8192, 'secure': False, 'item': 'ciphertext', 'level': 36, 'noise_deg': 1, 'count': 1, 'bytes_each': 134067}
+ROW {'source': 'keygen 0.0s', 'ring': 8192, 'secure': False, 'item': 're-encryption key', 'level': '-', 'noise_deg': '-', 'count': 1, 'bytes_each': 19676347}
+ROW {'source': 'keygen', 'ring': 8192, 'secure': False, 'item': 'public key', 'level': '-', 'noise_deg': '-', 'count': 1, 'bytes_each': 6562401}
+RSS 0.25 GB

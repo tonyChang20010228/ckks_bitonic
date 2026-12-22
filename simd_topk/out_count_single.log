@@ -1,0 +1,33 @@
+ring 2^13 depth 36 scale 59 secure=False
+keygen 1.3s RSS 1.95 GB
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'distance', 'seconds': 7.1, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'filter', 'seconds': 439.9, 'layers': 35, 'f3': 1007, 'boot': 300, 'rot': 770, 'mult_ct': 5420, 'mult_pt': 70, 'mult_scalar': 4028, 'add': 4246, 'pre': 0}
+K8 sort  x 6 boot 6-8 (sum 45)  rot 22-22 (sum 132)  mult_ct 151-156 (sum 931)  f3 28-29 (sum 173)
+K8 elim  x 8 boot 7-18 (sum 72)  rot 22-22 (sum 176)  mult_ct 151-156 (sum 1238)  f3 28-29 (sum 230)
+K8 merge x21 boot 7-18 (sum 183)  rot 22-22 (sum 462)  mult_ct 151-156 (sum 3251)  f3 28-29 (sum 604)
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.5s RSS 3.27 GB
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'distance', 'seconds': 7.1, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'filter', 'seconds': 439.9, 'layers': 35, 'f3': 1007, 'boot': 300, 'rot': 770, 'mult_ct': 5420, 'mult_pt': 70, 'mult_scalar': 4028, 'add': 4246, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=16 onehot', 'phase': 'distance', 'seconds': 1.8, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=16 onehot', 'phase': 'filter', 'seconds': 511.2, 'layers': 41, 'f3': 1180, 'boot': 357, 'rot': 902, 'mult_ct': 6351, 'mult_pt': 82, 'mult_scalar': 4720, 'add': 4975, 'pre': 0}
+K16 sort  x10 boot 6-18 (sum 86)  rot 22-22 (sum 220)  mult_ct 151-156 (sum 1550)  f3 28-29 (sum 288)
+K16 elim  x 7 boot 7-8 (sum 54)  rot 22-22 (sum 154)  mult_ct 151-156 (sum 1082)  f3 28-29 (sum 201)
+K16 merge x24 boot 7-18 (sum 217)  rot 22-22 (sum 528)  mult_ct 151-156 (sum 3719)  f3 28-29 (sum 691)
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.5s RSS 4.54 GB
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'distance', 'seconds': 7.1, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'filter', 'seconds': 439.9, 'layers': 35, 'f3': 1007, 'boot': 300, 'rot': 770, 'mult_ct': 5420, 'mult_pt': 70, 'mult_scalar': 4028, 'add': 4246, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=16 onehot', 'phase': 'distance', 'seconds': 1.8, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=16 onehot', 'phase': 'filter', 'seconds': 511.2, 'layers': 41, 'f3': 1180, 'boot': 357, 'rot': 902, 'mult_ct': 6351, 'mult_pt': 82, 'mult_scalar': 4720, 'add': 4975, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=32 onehot', 'phase': 'distance', 'seconds': 1.7, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=32 onehot', 'phase': 'filter', 'seconds': 586.0, 'layers': 46, 'f3': 1324, 'boot': 406, 'rot': 1012, 'mult_ct': 7126, 'mult_pt': 92, 'mult_scalar': 5296, 'add': 5582, 'pre': 0}
+K32 sort  x15 boot 6-18 (sum 125)  rot 22-22 (sum 330)  mult_ct 151-156 (sum 2325)  f3 28-29 (sum 432)
+K32 elim  x 6 boot 7-18 (sum 64)  rot 22-22 (sum 132)  mult_ct 151-156 (sum 916)  f3 28-29 (sum 170)
+K32 merge x25 boot 7-18 (sum 217)  rot 22-22 (sum 550)  mult_ct 151-156 (sum 3885)  f3 28-29 (sum 722)
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'distance', 'seconds': 7.1, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=8 onehot', 'phase': 'filter', 'seconds': 439.9, 'layers': 35, 'f3': 1007, 'boot': 300, 'rot': 770, 'mult_ct': 5420, 'mult_pt': 70, 'mult_scalar': 4028, 'add': 4246, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=16 onehot', 'phase': 'distance', 'seconds': 1.8, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=16 onehot', 'phase': 'filter', 'seconds': 511.2, 'layers': 41, 'f3': 1180, 'boot': 357, 'rot': 902, 'mult_ct': 6351, 'mult_pt': 82, 'mult_scalar': 4720, 'add': 4975, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=32 onehot', 'phase': 'distance', 'seconds': 1.7, 'layers': 0, 'f3': 0, 'boot': 0, 'rot': 0, 'mult_ct': 64, 'mult_pt': 1, 'mult_scalar': 0, 'add': 128, 'pre': 0}
+ROW {'setting': 'single N=2048 K_out=32 onehot', 'phase': 'filter', 'seconds': 586.0, 'layers': 46, 'f3': 1324, 'boot': 406, 'rot': 1012, 'mult_ct': 7126, 'mult_pt': 92, 'mult_scalar': 5296, 'add': 5582, 'pre': 0}

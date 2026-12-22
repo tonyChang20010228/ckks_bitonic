@@ -1,0 +1,38 @@
+ring 2^17 depth 36 scale 59 secure=True
+keygen 10.8s RSS 30.98 GB
+bootstrap 33.9s levels left 15 err 7.9e-07 (must be well below min gap 2.7e-08) RSS 32.16 GB
+Traceback (most recent call last):
+  File "/mnt/c/Users/cwacwacat/Desktop/ckks/ckks_bitonic/simd_topk/simd_topk.py", line 171, in <module>
+    a=p.parse_args();{"plain":cmd_plain,"probe":cmd_probe,"run":cmd_run}[a.mode](a)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/c/Users/cwacwacat/Desktop/ckks/ckks_bitonic/simd_topk/simd_topk.py", line 143, in cmd_probe
+    print(f"steady-state layer {dt:.1f}s boots {he.boots} ({he.tboot:.1f}s) errD {abs(he.dec(eD)-D).max():.1e} errY {max(abs(he.dec(e)-v).max() for e,v in zip(eY,Ys)):.1e}")
+                                                                                      ^^^^^^^^^^
+  File "/mnt/c/Users/cwacwacat/Desktop/ckks/ckks_bitonic/simd_topk/simd_topk.py", line 94, in dec
+    r=s.cc.Decrypt(c,s.kp.secretKey);r.SetLength(s.N);return np.array(r.GetRealPackedValue())
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: /root/openfhe-python-packager/build/openfhe-development/src/pke/lib/encoding/ckkspackedencoding.cpp:l.430:Decode(): The decryption failed because the approximation error is too high. Check the parameters. 
+Command exited with non-zero status 1
+	Command being timed: "/home/wei/ckks/bin/python simd_topk.py probe --secure --prec 22"
+	User time (seconds): 3818.71
+	System time (seconds): 80.35
+	Percent of CPU this job got: 1467%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:25.64
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32166616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1627
+	Minor (reclaiming a frame) page faults: 15564174
+	Voluntary context switches: 53679
+	Involuntary context switches: 23094
+	Swaps: 0
+	File system inputs: 457664
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

@@ -1,0 +1,6 @@
+exact          clouds=2 cloud N=1024 layers=31 coord n=16 layers=10 k=5: global top-k keys exact 500/500, vote = exact kNN 500/500, accuracy 98.60% (exact kNN 98.60%), max |onehot - e| 0.0e+00
+f3^28 / f3^6   clouds=2 cloud N=1024 layers=31 coord n=16 layers=10 k=5: global top-k keys exact 500/500, vote = exact kNN 500/500, accuracy 98.60% (exact kNN 98.60%), max |onehot - e| 5.6e-17
+125.98 s 756900 KB
+exact          clouds=5 cloud N=512 layers=27 coord n=64 layers=21 k=5: global top-k keys exact 500/500, vote = exact kNN 500/500, accuracy 98.60% (exact kNN 98.60%), max |onehot - e| 0.0e+00
+f3^28 / f3^6   clouds=5 cloud N=512 layers=27 coord n=64 layers=21 k=5: global top-k keys exact 500/500, vote = exact kNN 500/500, accuracy 98.60% (exact kNN 98.60%), max |onehot - e| 5.6e-17
+176.05 s 757988 KB
