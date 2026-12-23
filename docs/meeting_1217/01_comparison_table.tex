@@ -1,0 +1,204 @@
+% Draft for R1 #26/#27 (2026-12-20; R1's six papers added 2026-12-21). Needs: booktabs, amssymb, graphicx.
+% Replaces the qualitative part of Table IV. Tables (a) cover works already cited; tables (b) cover the six
+% works named by Reviewer 1. Bib keys wang2023mkhe, li2026ev, zheng2024ame, kim2022sknng, kim2022pknnc,
+% osmanoglu2022stpknn are defined in 01_comparison_refs.bib; merge that file into the manuscript's .bib.
+% The "CPkNN" column describes the simd_topk variant (pending formal approval). Updated 2026-12-23: the full flow
+% (distance, filter, mask, PRE, coordinator, vote) is implemented. Measured at 128-bit for ONE query with two clouds;
+% all other full-flow runs used ring 2^13, which is not 128-bit secure. Numbers: simd_topk/RESULTS.md.
+
+% ---- Main-text summary table. The detailed tables below go to the appendix. ----
+\begin{table*}[t]
+\centering
+\caption{Summary comparison with prior PP-kNN schemes. Detailed entries and their sources are given in
+Tables~\ref{tab:functional-comparison}--\ref{tab:cost-comparison-r1} in the appendix.}
+\label{tab:summary-comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+\textbf{Scheme} & \textbf{Multiple owners, distinct keys} & \textbf{Servers per owner} & \textbf{Online key holder} & \textbf{Server interaction} & \textbf{Intermediate information seen} & \textbf{Result} \\
+\midrule
+\textbf{CPkNN (ours)} & $\checkmark$ (PRE) & \textbf{1} & \textbf{None} & \textbf{None} & Public parameters and sizes & Approximate \\
+OCkNN~[5] & $\checkmark$ (PRE) & 2 & Yes & $k$ secure minimums & Permuted class frequencies & Exact \\
+SVkNN~[20] & $\times$ & 2 & Yes & $k$ secure reads & Blinded, permuted values & Exact \\
+FSkNN~[6] & $\checkmark$ (interactive key switching) & 2 & Yes & $O(\log N)$ rounds (avg.) & Permuted comparison outcomes & Exact \\
+MKHE-kNN~\cite{wang2023mkhe} & $\checkmark$ (multi-key HE) & 1$^{a}$ & Yes & Thousands of querist exchanges & Masked, permuted values & Exact$^{b}$ \\
+EV-kNN (FHE)~\cite{li2026ev} & $\times$ & 1 & Data owner decrypts online & None & All plaintext distances (data owner) & Exact$^{b}$ \\
+EV-kNN (MPC)~\cite{li2026ev} & $\times$ & 2 & None (secret sharing) & Per comparator & Sizes only & Exact \\
+AME-kNN~\cite{zheng2024ame} & $\times$ & 1 & Key shared with querists & None & All comparison outcomes, result set & Exact \\
+SkNN$_G$~\cite{kim2022sknng} & $\times$ & 2 & Yes & Per secure protocol & Number of kd-tree leaves touched & Exact \\
+PkNNC-IF~\cite{kim2022pknnc} & $\times$ & 2 & Yes & Per secure protocol & Number of kd-tree leaves touched$^{c}$ & Exact \\
+STPkNN~\cite{osmanoglu2022stpknn} & Two owners only & 2 & Yes & $k$ rounds across both pairs & None (access pattern hidden) & Exact \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\footnotesize
+$^{a}$The querist assists every comparison online.
+$^{b}$The method is exact, but the reported accuracy is 15--23 percentage points below plaintext kNN.
+$^{c}$Derived by us from the published algorithm.
+Two servers per owner implies a non-collusion assumption between them.
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Functional and security comparison with prior PP-kNN schemes}
+\label{tab:functional-comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+ & \textbf{CPkNN (ours)} & OCkNN~[5] & SVkNN~[20] & FSkNN~[6] \\
+\midrule
+Multiple clouds with distinct keys & Yes (PRE) & Yes (PRE) & No & Yes (interactive key switching) \\
+Cross-cloud key conversion & PRE on ciphertexts, no decryption & PRE on ciphertexts, no decryption & -- & Mask, decrypt, re-encrypt, unmask \\
+Servers per cloud & 1 & 2 & 2 & 2 \\
+Decryption key held by an online server & No & Yes & Yes & Yes \\
+Tolerates collusion among servers & Yes & No & No & No \\
+Online server-to-server interaction & One-way upload & $k$ sequential secure minimums & $k$ secure reads & $O(\log N)$ rounds (average) \\
+Intermediate information seen by servers & Public parameters and sizes & Permuted class frequencies & Blinded, permuted values & Comparison outcomes on permuted indices \\
+Querist learns & Predicted class & Predicted class & $k$ points and proof & Class vote counts \\
+Result verification & No & No & Yes & No \\
+Result & Approximate & Exact & Exact & Exact \\
+Additional trust assumption & Trusted KM/HSM; querist does not collude with servers & No collusion & Two non-colluding servers & KS and DS do not collude \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Functional and security comparison with the schemes named by Reviewer~1.
+For EV-kNN, entries separated by ``/'' refer to its FHE and MPC variants.}
+\label{tab:functional-comparison-r1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+ & \textbf{CPkNN (ours)} & MKHE-kNN~\cite{wang2023mkhe} & EV-kNN~\cite{li2026ev} & AME-kNN~\cite{zheng2024ame} & SkNN$_G$~\cite{kim2022sknng} & PkNNC-IF~\cite{kim2022pknnc} & STPkNN~\cite{osmanoglu2022stpknn} \\
+\midrule
+Multiple owners with distinct keys & Yes (PRE) & Yes (multi-key BGV) & No / No & No & No & No & Two databases only \\
+Key conversion & PRE, no decryption & None; joint partial decryption by all owners & -- & -- & -- & -- & Mask, decrypt, re-encrypt \\
+Servers per database & 1 & 1 (querist assists online) & 1 / 2 & 1 & 2 & 2 & 2 \\
+Decryption key held online & No & Yes (evaluator) & Data owner decrypts all distances / No key & Shared with all querists & Yes & Yes & Yes \\
+Tolerates collusion among servers & Yes & Single server & Single server / No & Single server & No & No & No \\
+Online interaction & One-way upload & Querist--evaluator, $3{,}071$--$7{,}357$ exchanges & Data owner sorts / per comparator & None & Per secure protocol & Per secure protocol & $k$ rounds across both pairs \\
+Intermediate information seen & Public parameters and sizes & Masked, permuted values & All plaintext distances (data owner) / $(n,m,d,C,k)$ & Every comparison outcome and the result set & Number of kd-tree leaves touched & Same as SkNN$_G$$^{\ddagger}$ & Access pattern hidden \\
+Querist learns & Predicted class & Labels of $k$ neighbors & Predicted class & $k$ records & $k$ records & Predicted class & Interpolation of $k$ records \\
+Result & Approximate & Exact$^{\ast}$ & Exact$^{\ast}$ / Exact & Exact & Exact & Exact & Exact \\
+Security notion / parameters & IND-CPA, 128-bit & 1024-bit keys, $\lambda=100$ & IND-CPA / 32-bit field & KPA only & 512-bit Paillier & 512-bit Paillier & Paillier (size not stated) \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\footnotesize
+$^{\ast}$The method is exact, but the reported accuracy is 21--23 (MKHE-kNN) and 15--17 (EV-kNN, FHE) percentage
+points below plaintext kNN, attributed to quantization and noise.
+$^{\ddagger}$Derived by us from the published algorithm.
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Per-query asymptotic cost. $M$: clouds; $N$: records per cloud; $d$: dimension; $C$: classes;
+$K=K_{\mathrm{out}}$. Primitive operations belong to different cryptosystems, so entries show
+scaling behavior and are not directly comparable in running time.}
+\label{tab:cost-comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+ & \textbf{CPkNN (ours)} & OCkNN~[5] & SVkNN~[20] & FSkNN~[6] \\
+\midrule
+Cryptosystem & CKKS & ElGamal-type & Paillier & BGV \\
+Querist encryptions & $O(Md)$ & $O(d)$ & Not stated & $O(M)$ \\
+Each cloud: distance & $O(d)$ ciphertext squarings$^{\dagger}$ & $O(dN)$ Exp & Included below & $O(\lceil N/s_1\rceil)$ ciphertext Mult \\
+Each cloud: neighbor selection & $O(\log N\log K)$ packed comparisons$^{\dagger}$ & $O(kN)$ Exp & $O(N)$ Enc, $O(\sqrt{N})$ Dec & $O(\lceil N/s_2\rceil\log N)$ Enc/Dec/Mult (average) \\
+Coordinator & $O(\log^2(MK)+C)$ comparisons$^{\dagger}$ & $O(Mk^2)$ Exp$^{\ddagger}$ & -- & $O(\lceil Mk/s_2\rceil\log(Mk))$ Enc/Dec/Mult (average)$^{\ddagger}$ \\
+Intra-cloud interaction & 0 & $O(k)$ sequential secure minimums & $O(k)$ secure reads & $O(\log N)$ rounds (average) \\
+Intra-cloud traffic & 0 & $O((d+k)N)$ group elements & Not stated & $O(\lceil N/s_1\rceil+\lceil N/s_2\rceil\log N)$ ciphertexts (average) \\
+Inter-cloud traffic & $O(MC)$ ciphertexts & $O(Mk)$ encrypted candidates & -- & $O(Mk)$ candidates and $O(MN)$ random masks$^{\ddagger}$ \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\footnotesize
+$^{\dagger}$Assumes $N\le s$ and $MK\le s$ for $s$ slots per ciphertext. Each packed comparison evaluates a deep
+polynomial and requires bootstrapping, so its constant factor is large.
+$^{\ddagger}$Derived by us from the published algorithm.
+Exact counts: CPkNN uses $S=\frac{r(r+1)}{2}+(m-r)+(m-r-1)r$ filtering stages with $m=\lceil\log_2 N\rceil$ and
+$r=\log_2 K$, $p(p+1)/2$ coordinator stages plus $C-1$ comparisons with $p=\lceil\log_2(MK)\rceil$, and $M(1+C)$
+uploaded ciphertexts. With $M=2$, $N=1024$, $K=8$, $k=5$, $d=64$ and $C=10$, this gives $S=31$ stages and 269
+bootstrappings per cloud, and 10 stages, 9 comparisons and 98 bootstrappings at the coordinator (measured). OCkNN requires $(48dN+51kN+97k\log N)$ Exp and $(52dN+104k\log N+52kN)$ group elements per cloud.
+FSkNN packs $s_1$ and $s_2$ records per ciphertext for its two encodings.
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Per-query asymptotic cost of the schemes named by Reviewer~1. $\ell$: bit length used in bitwise
+comparison; $\alpha\le N$: heap insertions in AME-kNN; $c$, $F$: kd-tree leaves touched and records per leaf.}
+\label{tab:cost-comparison-r1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+ & \textbf{CPkNN (ours)} & MKHE-kNN~\cite{wang2023mkhe} & EV-kNN~\cite{li2026ev} & AME-kNN~\cite{zheng2024ame} & SkNN$_G$~\cite{kim2022sknng} & PkNNC-IF~\cite{kim2022pknnc} & STPkNN~\cite{osmanoglu2022stpknn} \\
+\midrule
+Cryptosystem & CKKS & Multi-key BGV + AES & BFV / additive sharing & Matrix encryption & Paillier + GC & Paillier + GC & Paillier \\
+Querist encryption & $O(Md)$ & $O(d\ell)$ AES & $O(d)$ / $O(d)$ shares & $O(d^3)$ Mult & $O(d)$ & $O(d)$ & $O(2d)$ \\
+Distance & $O(d)$ squarings$^{\dagger}$ & $O(Nd)$ Mult & $O(Nd)$ Mult / $O(Nd)$ Beaver & Merged below & $O(cFd)^{\ddagger}$ & $O(cFd)^{\ddagger}$ & $O(N(d+\ell))$ Mult+Exp \\
+Neighbor selection & $O(\log N\log K)$ packed comparisons$^{\dagger}$ & $O(kN\ell)^{\ddagger}$ & Plaintext at data owner / fixed network & $O(Nd^2+\alpha d^2\log k)$ Mult & $k\times$SMIN$_n$ & $k\times$SMIN$_n$ & $O(kN(d+\ell))$ Mult+Exp \\
+Server interaction rounds & 0 & $O(k\ell\log N)^{\ddagger}$ & 0 / grows with network depth$^{\ddagger}$ & 0 & Not stated & Not stated & $O(kN)^{\ddagger}$ \\
+Reported traffic per query & $O(MC)$ ciphertexts & 13--43\,MB & One ciphertext / 50--216\,MB & $k$ ciphertexts & Not stated & Not stated & Not stated \\
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\footnotesize
+$^{\dagger}$As in Table~\ref{tab:cost-comparison}. $^{\ddagger}$Derived by us from the published algorithm.
+Exact counts given by the authors: AME-kNN query processing $32(2d+6)^2N+32\alpha(2d+6)^2\log_2k$;
+STPkNN $O(kN(d+\ell))$ multiplications and exponentiations.
+\end{table*}
+
+\paragraph{Distinguishing properties.}
+As Table~\ref{tab:summary-comparison} shows, CPkNN is the only one of the ten compared schemes that
+provides all four of the following properties at once. Each property on its own is shared by some
+prior work; each prior work lacks at least one.
+\begin{description}
+\item[(P1) Multiple owners with independent keys.] Each data cloud keeps its own key pair, and
+ciphertexts move to the querist's key by proxy re-encryption without being decrypted. Only OCkNN,
+FSkNN, MKHE-kNN~\cite{wang2023mkhe} and STPkNN~\cite{osmanoglu2022stpknn} (two owners at most) support
+independent keys. FSkNN and STPkNN switch keys by masking, decrypting and re-encrypting on a key
+server, and MKHE-kNN needs every owner online for joint partial decryption.
+\item[(P2) One server per owner and no non-collusion assumption.] No online server holds a decryption
+key. Even if all data clouds and the coordinator collude, they see only ciphertexts and the public
+parameters in $\mathcal{L}$. Seven of the compared schemes place a decryption key on an online server,
+and six of them also assume that this server does not collude with a partner server. The MPC variant of EV-kNN~\cite{li2026ev} has no
+key but needs two non-colluding servers, and AME-kNN~\cite{zheng2024ame} gives the secret key to every
+querist.
+\item[(P3) No server-to-server interaction.] Each cloud evaluates its part alone and uploads $1+C$
+ciphertexts once, so the number of network round trips per query is constant, independent of $N$ and
+$k$. Every other multi-owner scheme interacts online, from $O(\log N)$ rounds (FSkNN) to thousands of
+exchanges per query (MKHE-kNN). The two schemes that are non-interactive, AME-kNN and the FHE variant
+of EV-kNN, serve a single data owner only.
+\item[(P4) Comparison outcomes stay hidden under IND-CPA.] All comparisons are evaluated on CKKS
+ciphertexts, so no server learns which record is closer, and the querist obtains only the predicted
+class. In contrast, the AME-kNN server learns every comparison outcome and the result set (the scheme
+is KPA-secure only), the FSkNN key server learns each pivot comparison, and in the FHE variant of
+EV-kNN the data owner sees the plaintext distances between the query and every record.
+\end{description}
+In deployment terms, an institution joins CPkNN by running a single server and uploading once per
+query. It does not need a second, independently operated server that it must trust not to collude
+with the first, and it does not need to stay online for interactive sub-protocols with the other
+institutions. The MPC variant of EV-kNN also selects the top-$k$ with a fixed comparison network,
+but it runs that network interactively on secret shares, whereas CPkNN runs it non-interactively
+on packed CKKS ciphertexts.
+
+These properties come at a cost. Non-interactive comparison under CKKS requires bootstrapping, so the
+server-side computation is substantially heavier, and the result is an approximation of exact kNN.
+In a single-query run with 128-bit parameters on UCI digits (two clouds, 1{,}297 records in total, $K=8$, $k=5$), the
+filter took about 2.0 hours per cloud and the coordinator about 0.7 hours on a 16-thread desktop CPU, and the
+predicted label matched plaintext kNN.
+The querist encrypts each query feature once per cloud, i.e., $Md$ encryptions, which is more than in
+OCkNN or FSkNN, but it takes no part in the computation and decrypts a single result.
+In the same run the encrypted query accounted for 9.93\,GB of the 10.3\,GB transferred, whereas each cloud uploaded
+185\,MB.
+CPkNN also assumes a trusted KM/HSM and that the querist does not collude with the coordinator or the
+data clouds; a querist holding $sk_Q$ together with the coordinator's re-encryption key could decrypt
+the candidate set. The proxy re-encryption is IND-CPA secure only; security against honest re-encryption attacks
+is not provided, and no noise flooding is applied to the decrypted result. Like OCkNN, CPkNN uses proxy re-encryption to unify key domains and keeps
+inter-cloud traffic independent of $N$; the difference lies in removing the two-server assumption and
+the online interaction.
