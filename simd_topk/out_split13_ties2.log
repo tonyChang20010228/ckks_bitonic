@@ -1,0 +1,422 @@
+keys: reused
+== stage --stage keys: exit 0, 0.5s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+q249 querist: 128 ciphertexts 621.8 MB, encrypt + write 2.0s
+== stage --queries 249 --stage query: exit 0, 2.7s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud0: evaluation keys 1.0s RSS 1.83 GB
+q249 cloud0: n=649/1024 dist err 8.2e-14 encrypt columns 0.8s read query 1.2s dist 0.9s
+q249 cloud0 layer 1/31 sort h=1 13.0s boots 6 errD 7.6e-14 errY 3.4e-13
+q249 cloud0 layer 2/31 sort h=2 17.9s boots 14 errD 7.2e-14 errY 3.7e-13
+q249 cloud0 layer 3/31 sort h=1 16.7s boots 22 errD 8.7e-14 errY 3.1e-13
+q249 cloud0 layer 4/31 sort h=4 15.7s boots 29 errD 7.4e-14 errY 3.5e-13
+q249 cloud0 layer 5/31 sort h=2 16.9s boots 37 errD 7.8e-14 errY 3.4e-13
+q249 cloud0 layer 6/31 sort h=1 18.3s boots 45 errD 7.2e-14 errY 3.4e-13
+q249 cloud0 layer 7/31 elim h=8 14.5s boots 52 errD 7.7e-14 errY 3.4e-13
+q249 cloud0 layer 8/31 merge h=4 17.6s boots 60 errD 7.4e-14 errY 3.2e-13
+q249 cloud0 layer 9/31 merge h=2 16.2s boots 68 errD 9.4e-14 errY 3.7e-13
+q249 cloud0 layer 10/31 merge h=1 37.0s boots 86 errD 4.3e-12 errY 5.1e-12
+q249 cloud0 layer 11/31 elim h=16 16.5s boots 94 errD 4.3e-12 errY 4.9e-12
+q249 cloud0 layer 12/31 merge h=4 17.3s boots 102 errD 3.8e-12 errY 4.9e-12
+q249 cloud0 layer 13/31 merge h=2 14.7s boots 109 errD 4.3e-12 errY 4.9e-12
+q249 cloud0 layer 14/31 merge h=1 17.6s boots 117 errD 4.3e-12 errY 5.4e-12
+q249 cloud0 layer 15/31 elim h=32 16.5s boots 125 errD 3.9e-12 errY 4.9e-12
+q249 cloud0 layer 16/31 merge h=4 15.5s boots 132 errD 4.5e-12 errY 5.0e-12
+q249 cloud0 layer 17/31 merge h=2 16.3s boots 140 errD 4.1e-12 errY 5.3e-12
+q249 cloud0 layer 18/31 merge h=1 17.3s boots 148 errD 4.7e-12 errY 5.3e-12
+q249 cloud0 layer 19/31 elim h=64 37.1s boots 166 errD 6.0e-12 errY 7.8e-12
+q249 cloud0 layer 20/31 merge h=4 16.5s boots 174 errD 5.0e-12 errY 6.7e-12
+q249 cloud0 layer 21/31 merge h=2 17.6s boots 182 errD 6.2e-12 errY 7.4e-12
+q249 cloud0 layer 22/31 merge h=1 14.6s boots 189 errD 5.4e-12 errY 6.4e-12
+q249 cloud0 layer 23/31 elim h=128 16.5s boots 197 errD 5.4e-12 errY 6.1e-12
+q249 cloud0 layer 24/31 merge h=4 17.8s boots 205 errD 5.6e-12 errY 7.0e-12
+q249 cloud0 layer 25/31 merge h=2 14.2s boots 212 errD 6.8e-12 errY 7.2e-12
+q249 cloud0 layer 26/31 merge h=1 17.3s boots 220 errD 5.6e-12 errY 7.9e-12
+q249 cloud0 layer 27/31 elim h=256 16.5s boots 228 errD 5.3e-12 errY 6.7e-12
+q249 cloud0 layer 28/31 merge h=4 36.9s boots 246 errD 6.1e-12 errY 8.2e-12
+q249 cloud0 layer 29/31 merge h=2 17.8s boots 254 errD 7.1e-12 errY 8.7e-12
+q249 cloud0 layer 30/31 merge h=1 16.6s boots 262 errD 6.3e-12 errY 8.7e-12
+q249 cloud0 layer 31/31 elim h=512 15.1s boots 269 errD 6.9e-12 errY 8.5e-12
+q249 cloud0: filter 569.8s boots 269 mask+PRE 0.04s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.10 GB
+== stage --queries 249 --stage cloud --party 0: exit 0, 576.0s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud1: evaluation keys 0.8s RSS 1.83 GB
+q249 cloud1: n=648/1024 dist err 8.6e-14 encrypt columns 0.8s read query 1.3s dist 0.2s
+q249 cloud1 layer 1/31 sort h=1 13.5s boots 6 errD 8.1e-14 errY 1.9e-13
+q249 cloud1 layer 2/31 sort h=2 17.7s boots 14 errD 8.1e-14 errY 1.9e-13
+q249 cloud1 layer 3/31 sort h=1 16.8s boots 22 errD 7.2e-14 errY 2.2e-13
+q249 cloud1 layer 4/31 sort h=4 14.7s boots 29 errD 8.8e-14 errY 2.1e-13
+q249 cloud1 layer 5/31 sort h=2 17.9s boots 37 errD 7.8e-14 errY 2.1e-13
+q249 cloud1 layer 6/31 sort h=1 16.8s boots 45 errD 7.4e-14 errY 2.1e-13
+q249 cloud1 layer 7/31 elim h=8 16.0s boots 52 errD 8.3e-14 errY 1.9e-13
+q249 cloud1 layer 8/31 merge h=4 16.9s boots 60 errD 8.9e-14 errY 1.9e-13
+q249 cloud1 layer 9/31 merge h=2 18.1s boots 68 errD 6.5e-14 errY 2.1e-13
+q249 cloud1 layer 10/31 merge h=1 37.3s boots 86 errD 3.7e-12 errY 5.2e-12
+q249 cloud1 layer 11/31 elim h=16 17.0s boots 94 errD 4.7e-12 errY 4.8e-12
+q249 cloud1 layer 12/31 merge h=4 16.7s boots 102 errD 4.0e-12 errY 4.7e-12
+q249 cloud1 layer 13/31 merge h=2 15.5s boots 109 errD 4.4e-12 errY 4.8e-12
+q249 cloud1 layer 14/31 merge h=1 16.6s boots 117 errD 4.1e-12 errY 5.1e-12
+q249 cloud1 layer 15/31 elim h=32 17.6s boots 125 errD 4.6e-12 errY 5.1e-12
+q249 cloud1 layer 16/31 merge h=4 14.7s boots 132 errD 3.8e-12 errY 5.7e-12
+q249 cloud1 layer 17/31 merge h=2 17.8s boots 140 errD 4.6e-12 errY 4.6e-12
+q249 cloud1 layer 18/31 merge h=1 17.1s boots 148 errD 3.6e-12 errY 4.8e-12
+q249 cloud1 layer 19/31 elim h=64 37.2s boots 166 errD 7.9e-12 errY 8.8e-12
+q249 cloud1 layer 20/31 merge h=4 17.9s boots 174 errD 5.2e-12 errY 6.7e-12
+q249 cloud1 layer 21/31 merge h=2 16.8s boots 182 errD 6.4e-12 errY 7.0e-12
+q249 cloud1 layer 22/31 merge h=1 15.6s boots 189 errD 6.5e-12 errY 7.4e-12
+q249 cloud1 layer 23/31 elim h=128 16.9s boots 197 errD 5.6e-12 errY 7.2e-12
+q249 cloud1 layer 24/31 merge h=4 16.4s boots 205 errD 6.1e-12 errY 8.5e-12
+q249 cloud1 layer 25/31 merge h=2 15.3s boots 212 errD 7.1e-12 errY 6.9e-12
+q249 cloud1 layer 26/31 merge h=1 17.6s boots 220 errD 5.1e-12 errY 6.6e-12
+q249 cloud1 layer 27/31 elim h=256 16.2s boots 228 errD 5.6e-12 errY 7.9e-12
+q249 cloud1 layer 28/31 merge h=4 37.4s boots 246 errD 9.2e-12 errY 9.0e-12
+q249 cloud1 layer 29/31 merge h=2 17.5s boots 254 errD 7.3e-12 errY 8.9e-12
+q249 cloud1 layer 30/31 merge h=1 16.5s boots 262 errD 8.4e-12 errY 9.3e-12
+q249 cloud1 layer 31/31 elim h=512 14.9s boots 269 errD 7.8e-12 errY 9.4e-12
+q249 cloud1: filter 574.9s boots 269 mask+PRE 0.05s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.12 GB
+== stage --queries 249 --stage cloud --party 1: exit 0, 580.5s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+coordinator: evaluation keys 0.8s RSS 1.83 GB
+q249 coordinator layer 1/10 47.2s boots 8
+q249 coordinator layer 2/10 42.2s boots 15
+q249 coordinator layer 3/10 47.2s boots 23
+q249 coordinator layer 4/10 47.7s boots 31
+q249 coordinator layer 5/10 104.7s boots 49
+q249 coordinator layer 6/10 47.3s boots 57
+q249 coordinator layer 7/10 47.8s boots 65
+q249 coordinator layer 8/10 41.3s boots 72
+q249 coordinator layer 9/10 48.1s boots 80
+q249 coordinator layer 10/10 47.1s boots 88
+q249 coordinator: sort 520.6s boots 88 all 16 candidates in order=True errD 2.9e-12 RSS 2.04 GB
+q249 coordinator k=2: {'vote_s': 60.7, 'vote_boots': 10, 'f3': 5, 'votes': [0.0, 2.0, 0.0, -0.0, 0.0, 0.0, 0.0, -0.0, 0.0, -0.0], 'sent_mb': 1.2}
+q249 coordinator k=3: {'vote_s': 60.5, 'vote_boots': 10, 'f3': 5, 'votes': [0.0, 2.0, -0.0, -0.0, -0.0, 0.0, -0.0, -0.0, 1.0, 0.0], 'sent_mb': 1.2}
+q249 coordinator k=4: {'vote_s': 61.7, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 2.0, 0.0, -0.0, -0.0, -0.0, 0.0, -0.0, 2.0, -0.0], 'sent_mb': 0.8}
+q249 coordinator k=5: {'vote_s': 63.0, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 2.0, 0.0, -0.0, 0.0, -0.0, 0.0, -0.0, 3.0, 0.0], 'sent_mb': 0.8}
+q249 coordinator k=6: {'vote_s': 62.4, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 3.0, 0.0, 0.0, -0.0, 0.0, 0.0, -0.0, 3.0, -0.0], 'sent_mb': 0.8}
+q249 coordinator k=7: {'vote_s': 63.8, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 4.0, -0.0, 0.0, -0.0, 0.0, -0.0, -0.0, 3.0, -0.0], 'sent_mb': 0.8}
+q249 coordinator k=8: {'vote_s': 63.5, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 5.0, 0.0, 0.0, -0.0, -0.0, 0.0, -0.0, 3.0, -0.0], 'sent_mb': 0.8}
+== stage --queries 249 --stage coord: exit 0, 956.0s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+RESULT {'query': 249, 'clouds': 2, 'k': 2, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 8, 'vote_ok': True, 'tie': 0, 'exact_votes': '0200000000', 'votes_err': '0.0e+00', 'onehot_err': '1.15e-14', 'cloud_errD': '7.85e-12', 'cloud_errY': '9.36e-12', 'coord_errD': '2.92e-12', 'cloud_filter_s': '569.8;574.9', 'cloud_boots': '269;269', 'coord_sort_s': 520.6, 'coord_sort_boots': 88, 'coord_vote_s': 60.7, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 249, 'clouds': 2, 'k': 3, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 8, 'vote_ok': True, 'tie': 0, 'exact_votes': '0200000010', 'votes_err': '0.0e+00', 'onehot_err': '6.65e-15', 'cloud_errD': '7.85e-12', 'cloud_errY': '9.36e-12', 'coord_errD': '2.92e-12', 'cloud_filter_s': '569.8;574.9', 'cloud_boots': '269;269', 'coord_sort_s': 520.6, 'coord_sort_boots': 88, 'coord_vote_s': 60.5, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 249, 'clouds': 2, 'k': 4, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 8, 'vote_ok': True, 'tie': 1, 'exact_votes': '0200000020', 'votes_err': '0.0e+00', 'onehot_err': '9.10e-15', 'cloud_errD': '7.85e-12', 'cloud_errY': '9.36e-12', 'coord_errD': '2.92e-12', 'cloud_filter_s': '569.8;574.9', 'cloud_boots': '269;269', 'coord_sort_s': 520.6, 'coord_sort_boots': 88, 'coord_vote_s': 61.7, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 249, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 8, 'exact_knn': 8, 'truth': 8, 'vote_ok': True, 'tie': 0, 'exact_votes': '0200000030', 'votes_err': '0.0e+00', 'onehot_err': '9.33e-15', 'cloud_errD': '7.85e-12', 'cloud_errY': '9.36e-12', 'coord_errD': '2.92e-12', 'cloud_filter_s': '569.8;574.9', 'cloud_boots': '269;269', 'coord_sort_s': 520.6, 'coord_sort_boots': 88, 'coord_vote_s': 63.0, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 249, 'clouds': 2, 'k': 6, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 8, 'vote_ok': True, 'tie': 1, 'exact_votes': '0300000030', 'votes_err': '0.0e+00', 'onehot_err': '3.59e-15', 'cloud_errD': '7.85e-12', 'cloud_errY': '9.36e-12', 'coord_errD': '2.92e-12', 'cloud_filter_s': '569.8;574.9', 'cloud_boots': '269;269', 'coord_sort_s': 520.6, 'coord_sort_boots': 88, 'coord_vote_s': 62.4, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 249, 'clouds': 2, 'k': 7, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 8, 'vote_ok': True, 'tie': 0, 'exact_votes': '0400000030', 'votes_err': '0.0e+00', 'onehot_err': '1.18e-14', 'cloud_errD': '7.85e-12', 'cloud_errY': '9.36e-12', 'coord_errD': '2.92e-12', 'cloud_filter_s': '569.8;574.9', 'cloud_boots': '269;269', 'coord_sort_s': 520.6, 'coord_sort_boots': 88, 'coord_vote_s': 63.8, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 249, 'clouds': 2, 'k': 8, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 8, 'vote_ok': True, 'tie': 0, 'exact_votes': '0500000030', 'votes_err': '0.0e+00', 'onehot_err': '3.77e-15', 'cloud_errD': '7.85e-12', 'cloud_errY': '9.36e-12', 'coord_errD': '2.92e-12', 'cloud_filter_s': '569.8;574.9', 'cloud_boots': '269;269', 'coord_sort_s': 520.6, 'coord_sort_boots': 88, 'coord_vote_s': 63.5, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+== stage --queries 249 --stage final: exit 0, 1.0s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+q41 querist: 128 ciphertexts 621.8 MB, encrypt + write 1.9s
+== stage --queries 41 --stage query: exit 0, 2.7s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud0: evaluation keys 0.9s RSS 1.83 GB
+q41 cloud0: n=649/1024 dist err 6.8e-14 encrypt columns 0.7s read query 1.1s dist 0.9s
+q41 cloud0 layer 1/31 sort h=1 13.3s boots 6 errD 7.6e-14 errY 3.4e-13
+q41 cloud0 layer 2/31 sort h=2 16.5s boots 14 errD 8.1e-14 errY 3.5e-13
+q41 cloud0 layer 3/31 sort h=1 17.9s boots 22 errD 6.6e-14 errY 3.4e-13
+q41 cloud0 layer 4/31 sort h=4 15.5s boots 29 errD 7.3e-14 errY 3.4e-13
+q41 cloud0 layer 5/31 sort h=2 17.8s boots 37 errD 8.6e-14 errY 3.4e-13
+q41 cloud0 layer 6/31 sort h=1 16.7s boots 45 errD 8.6e-14 errY 3.6e-13
+q41 cloud0 layer 7/31 elim h=8 16.8s boots 52 errD 8.7e-14 errY 3.4e-13
+q41 cloud0 layer 8/31 merge h=4 16.4s boots 60 errD 8.0e-14 errY 3.4e-13
+q41 cloud0 layer 9/31 merge h=2 17.2s boots 68 errD 9.1e-14 errY 3.3e-13
+q41 cloud0 layer 10/31 merge h=1 36.0s boots 86 errD 4.0e-12 errY 5.0e-12
+q41 cloud0 layer 11/31 elim h=16 17.3s boots 94 errD 3.8e-12 errY 4.8e-12
+q41 cloud0 layer 12/31 merge h=4 16.4s boots 102 errD 4.2e-12 errY 4.6e-12
+q41 cloud0 layer 13/31 merge h=2 15.2s boots 109 errD 3.9e-12 errY 5.4e-12
+q41 cloud0 layer 14/31 merge h=1 16.3s boots 117 errD 4.0e-12 errY 5.2e-12
+q41 cloud0 layer 15/31 elim h=32 17.4s boots 125 errD 3.8e-12 errY 4.7e-12
+q41 cloud0 layer 16/31 merge h=4 14.3s boots 132 errD 3.6e-12 errY 5.2e-12
+q41 cloud0 layer 17/31 merge h=2 17.3s boots 140 errD 3.9e-12 errY 5.0e-12
+q41 cloud0 layer 18/31 merge h=1 16.3s boots 148 errD 4.1e-12 errY 4.7e-12
+q41 cloud0 layer 19/31 elim h=64 36.5s boots 166 errD 6.6e-12 errY 6.5e-12
+q41 cloud0 layer 20/31 merge h=4 16.6s boots 174 errD 5.5e-12 errY 7.4e-12
+q41 cloud0 layer 21/31 merge h=2 17.8s boots 182 errD 6.5e-12 errY 6.9e-12
+q41 cloud0 layer 22/31 merge h=1 14.5s boots 189 errD 7.1e-12 errY 8.1e-12
+q41 cloud0 layer 23/31 elim h=128 17.8s boots 197 errD 7.1e-12 errY 7.0e-12
+q41 cloud0 layer 24/31 merge h=4 16.5s boots 205 errD 6.9e-12 errY 7.2e-12
+q41 cloud0 layer 25/31 merge h=2 15.2s boots 212 errD 7.1e-12 errY 7.3e-12
+q41 cloud0 layer 26/31 merge h=1 16.4s boots 220 errD 5.5e-12 errY 6.4e-12
+q41 cloud0 layer 27/31 elim h=256 17.5s boots 228 errD 6.1e-12 errY 6.3e-12
+q41 cloud0 layer 28/31 merge h=4 37.2s boots 246 errD 8.2e-12 errY 1.1e-11
+q41 cloud0 layer 29/31 merge h=2 16.7s boots 254 errD 7.5e-12 errY 8.2e-12
+q41 cloud0 layer 30/31 merge h=1 17.5s boots 262 errD 7.6e-12 errY 7.9e-12
+q41 cloud0 layer 31/31 elim h=512 14.6s boots 269 errD 8.5e-12 errY 8.4e-12
+q41 cloud0: filter 569.5s boots 269 mask+PRE 0.05s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.12 GB
+== stage --queries 41 --stage cloud --party 0: exit 0, 575.7s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud1: evaluation keys 0.9s RSS 1.83 GB
+q41 cloud1: n=648/1024 dist err 8.3e-14 encrypt columns 0.8s read query 1.2s dist 1.0s
+q41 cloud1 layer 1/31 sort h=1 12.3s boots 6 errD 7.1e-14 errY 2.6e-13
+q41 cloud1 layer 2/31 sort h=2 18.0s boots 14 errD 7.4e-14 errY 2.2e-13
+q41 cloud1 layer 3/31 sort h=1 17.5s boots 22 errD 7.4e-14 errY 2.2e-13
+q41 cloud1 layer 4/31 sort h=4 14.1s boots 29 errD 7.0e-14 errY 2.4e-13
+q41 cloud1 layer 5/31 sort h=2 17.6s boots 37 errD 8.2e-14 errY 2.2e-13
+q41 cloud1 layer 6/31 sort h=1 16.9s boots 45 errD 8.3e-14 errY 2.5e-13
+q41 cloud1 layer 7/31 elim h=8 15.3s boots 52 errD 8.6e-14 errY 2.3e-13
+q41 cloud1 layer 8/31 merge h=4 16.8s boots 60 errD 7.2e-14 errY 2.4e-13
+q41 cloud1 layer 9/31 merge h=2 17.2s boots 68 errD 7.7e-14 errY 2.3e-13
+q41 cloud1 layer 10/31 merge h=1 36.9s boots 86 errD 4.1e-12 errY 5.2e-12
+q41 cloud1 layer 11/31 elim h=16 17.1s boots 94 errD 4.2e-12 errY 5.4e-12
+q41 cloud1 layer 12/31 merge h=4 16.6s boots 102 errD 4.5e-12 errY 5.7e-12
+q41 cloud1 layer 13/31 merge h=2 15.3s boots 109 errD 4.1e-12 errY 5.9e-12
+q41 cloud1 layer 14/31 merge h=1 16.6s boots 117 errD 3.6e-12 errY 4.6e-12
+q41 cloud1 layer 15/31 elim h=32 17.8s boots 125 errD 3.8e-12 errY 5.6e-12
+q41 cloud1 layer 16/31 merge h=4 14.4s boots 132 errD 3.8e-12 errY 5.0e-12
+q41 cloud1 layer 17/31 merge h=2 17.5s boots 140 errD 4.3e-12 errY 5.1e-12
+q41 cloud1 layer 18/31 merge h=1 16.4s boots 148 errD 4.5e-12 errY 5.4e-12
+q41 cloud1 layer 19/31 elim h=64 37.4s boots 166 errD 5.8e-12 errY 7.1e-12
+q41 cloud1 layer 20/31 merge h=4 18.0s boots 174 errD 6.5e-12 errY 6.8e-12
+q41 cloud1 layer 21/31 merge h=2 16.7s boots 182 errD 5.5e-12 errY 6.6e-12
+q41 cloud1 layer 22/31 merge h=1 14.9s boots 189 errD 6.2e-12 errY 7.2e-12
+q41 cloud1 layer 23/31 elim h=128 17.7s boots 197 errD 5.8e-12 errY 7.2e-12
+q41 cloud1 layer 24/31 merge h=4 16.6s boots 205 errD 6.8e-12 errY 6.9e-12
+q41 cloud1 layer 25/31 merge h=2 15.5s boots 212 errD 6.1e-12 errY 7.4e-12
+q41 cloud1 layer 26/31 merge h=1 16.7s boots 220 errD 6.7e-12 errY 8.4e-12
+q41 cloud1 layer 27/31 elim h=256 17.5s boots 228 errD 6.6e-12 errY 6.6e-12
+q41 cloud1 layer 28/31 merge h=4 36.9s boots 246 errD 6.6e-12 errY 8.1e-12
+q41 cloud1 layer 29/31 merge h=2 16.6s boots 254 errD 6.6e-12 errY 9.2e-12
+q41 cloud1 layer 30/31 merge h=1 17.4s boots 262 errD 6.3e-12 errY 8.9e-12
+q41 cloud1 layer 31/31 elim h=512 14.4s boots 269 errD 7.8e-12 errY 7.9e-12
+q41 cloud1: filter 570.4s boots 269 mask+PRE 0.05s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.10 GB
+== stage --queries 41 --stage cloud --party 1: exit 0, 576.8s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+coordinator: evaluation keys 0.9s RSS 1.83 GB
+q41 coordinator layer 1/10 47.8s boots 8
+q41 coordinator layer 2/10 42.2s boots 15
+q41 coordinator layer 3/10 48.3s boots 23
+q41 coordinator layer 4/10 47.2s boots 31
+q41 coordinator layer 5/10 104.8s boots 49
+q41 coordinator layer 6/10 47.4s boots 57
+q41 coordinator layer 7/10 48.4s boots 65
+q41 coordinator layer 8/10 41.3s boots 72
+q41 coordinator layer 9/10 48.3s boots 80
+q41 coordinator layer 10/10 48.2s boots 88
+q41 coordinator: sort 523.9s boots 88 all 16 candidates in order=True errD 4.3e-12 RSS 2.04 GB
+q41 coordinator k=2: {'vote_s': 60.1, 'vote_boots': 10, 'f3': 5, 'votes': [0.0, -0.0, -0.0, 2.0, -0.0, -0.0, -0.0, 0.0, 0.0, 0.0], 'sent_mb': 1.2}
+q41 coordinator k=3: {'vote_s': 60.6, 'vote_boots': 10, 'f3': 5, 'votes': [0.0, -0.0, -0.0, 2.0, -0.0, 1.0, -0.0, 0.0, 0.0, -0.0], 'sent_mb': 1.2}
+q41 coordinator k=4: {'vote_s': 61.3, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, 0.0, -0.0, 2.0, -0.0, 2.0, -0.0, 0.0, 0.0, 0.0], 'sent_mb': 0.8}
+q41 coordinator k=5: {'vote_s': 61.3, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, 0.0, -0.0, 2.0, 0.0, 3.0, -0.0, 0.0, 0.0, -0.0], 'sent_mb': 0.8}
+q41 coordinator k=6: {'vote_s': 61.4, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, -0.0, -0.0, 2.0, 0.0, 4.0, -0.0, 0.0, 0.0, -0.0], 'sent_mb': 0.8}
+q41 coordinator k=7: {'vote_s': 61.2, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, 0.0, -0.0, 2.0, -0.0, 5.0, -0.0, 0.0, 0.0, -0.0], 'sent_mb': 0.8}
+q41 coordinator k=8: {'vote_s': 61.1, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, -0.0, -0.0, 3.0, 0.0, 5.0, -0.0, 0.0, 0.0, -0.0], 'sent_mb': 0.8}
+== stage --queries 41 --stage coord: exit 0, 953.5s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+RESULT {'query': 41, 'clouds': 2, 'k': 2, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0002000000', 'votes_err': '0.0e+00', 'onehot_err': '3.15e-15', 'cloud_errD': '8.53e-12', 'cloud_errY': '8.42e-12', 'coord_errD': '4.29e-12', 'cloud_filter_s': '569.5;570.4', 'cloud_boots': '269;269', 'coord_sort_s': 523.9, 'coord_sort_boots': 88, 'coord_vote_s': 60.1, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 41, 'clouds': 2, 'k': 3, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0002010000', 'votes_err': '0.0e+00', 'onehot_err': '4.25e-15', 'cloud_errD': '8.53e-12', 'cloud_errY': '8.42e-12', 'coord_errD': '4.29e-12', 'cloud_filter_s': '569.5;570.4', 'cloud_boots': '269;269', 'coord_sort_s': 523.9, 'coord_sort_boots': 88, 'coord_vote_s': 60.6, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 41, 'clouds': 2, 'k': 4, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 1, 'exact_votes': '0002020000', 'votes_err': '0.0e+00', 'onehot_err': '4.00e-15', 'cloud_errD': '8.53e-12', 'cloud_errY': '8.42e-12', 'coord_errD': '4.29e-12', 'cloud_filter_s': '569.5;570.4', 'cloud_boots': '269;269', 'coord_sort_s': 523.9, 'coord_sort_boots': 88, 'coord_vote_s': 61.3, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 41, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 5, 'exact_knn': 5, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0002030000', 'votes_err': '0.0e+00', 'onehot_err': '6.88e-15', 'cloud_errD': '8.53e-12', 'cloud_errY': '8.42e-12', 'coord_errD': '4.29e-12', 'cloud_filter_s': '569.5;570.4', 'cloud_boots': '269;269', 'coord_sort_s': 523.9, 'coord_sort_boots': 88, 'coord_vote_s': 61.3, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 41, 'clouds': 2, 'k': 6, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 5, 'exact_knn': 5, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0002040000', 'votes_err': '0.0e+00', 'onehot_err': '2.46e-15', 'cloud_errD': '8.53e-12', 'cloud_errY': '8.42e-12', 'coord_errD': '4.29e-12', 'cloud_filter_s': '569.5;570.4', 'cloud_boots': '269;269', 'coord_sort_s': 523.9, 'coord_sort_boots': 88, 'coord_vote_s': 61.4, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 41, 'clouds': 2, 'k': 7, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 5, 'exact_knn': 5, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0002050000', 'votes_err': '0.0e+00', 'onehot_err': '2.00e-15', 'cloud_errD': '8.53e-12', 'cloud_errY': '8.42e-12', 'coord_errD': '4.29e-12', 'cloud_filter_s': '569.5;570.4', 'cloud_boots': '269;269', 'coord_sort_s': 523.9, 'coord_sort_boots': 88, 'coord_vote_s': 61.2, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 41, 'clouds': 2, 'k': 8, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 5, 'exact_knn': 5, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0003050000', 'votes_err': '0.0e+00', 'onehot_err': '1.78e-15', 'cloud_errD': '8.53e-12', 'cloud_errY': '8.42e-12', 'coord_errD': '4.29e-12', 'cloud_filter_s': '569.5;570.4', 'cloud_boots': '269;269', 'coord_sort_s': 523.9, 'coord_sort_boots': 88, 'coord_vote_s': 61.1, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.12, 'resumed': 0, 'threads': '5'}
+== stage --queries 41 --stage final: exit 0, 0.9s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+q243 querist: 128 ciphertexts 621.8 MB, encrypt + write 1.8s
+== stage --queries 243 --stage query: exit 0, 2.5s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud0: evaluation keys 0.8s RSS 1.83 GB
+q243 cloud0: n=649/1024 dist err 8.0e-14 encrypt columns 0.7s read query 1.2s dist 0.9s
+q243 cloud0 layer 1/31 sort h=1 11.3s boots 6 errD 7.1e-14 errY 1.4e-13
+q243 cloud0 layer 2/31 sort h=2 17.3s boots 14 errD 7.3e-14 errY 1.9e-13
+q243 cloud0 layer 3/31 sort h=1 16.7s boots 22 errD 8.6e-14 errY 1.4e-13
+q243 cloud0 layer 4/31 sort h=4 15.2s boots 29 errD 7.9e-14 errY 1.5e-13
+q243 cloud0 layer 5/31 sort h=2 16.5s boots 37 errD 8.0e-14 errY 1.7e-13
+q243 cloud0 layer 6/31 sort h=1 17.3s boots 45 errD 7.4e-14 errY 1.4e-13
+q243 cloud0 layer 7/31 elim h=8 14.3s boots 52 errD 7.3e-14 errY 1.6e-13
+q243 cloud0 layer 8/31 merge h=4 17.3s boots 60 errD 7.4e-14 errY 1.6e-13
+q243 cloud0 layer 9/31 merge h=2 16.3s boots 68 errD 7.3e-14 errY 1.8e-13
+q243 cloud0 layer 10/31 merge h=1 36.8s boots 86 errD 4.7e-12 errY 5.0e-12
+q243 cloud0 layer 11/31 elim h=16 17.5s boots 94 errD 4.6e-12 errY 5.0e-12
+q243 cloud0 layer 12/31 merge h=4 16.7s boots 102 errD 4.0e-12 errY 5.2e-12
+q243 cloud0 layer 13/31 merge h=2 15.3s boots 109 errD 3.9e-12 errY 4.9e-12
+q243 cloud0 layer 14/31 merge h=1 16.4s boots 117 errD 4.7e-12 errY 5.1e-12
+q243 cloud0 layer 15/31 elim h=32 16.5s boots 125 errD 3.7e-12 errY 5.2e-12
+q243 cloud0 layer 16/31 merge h=4 15.4s boots 132 errD 4.3e-12 errY 5.1e-12
+q243 cloud0 layer 17/31 merge h=2 16.8s boots 140 errD 4.5e-12 errY 5.0e-12
+q243 cloud0 layer 18/31 merge h=1 17.3s boots 148 errD 4.5e-12 errY 5.3e-12
+q243 cloud0 layer 19/31 elim h=64 36.8s boots 166 errD 6.5e-12 errY 7.1e-12
+q243 cloud0 layer 20/31 merge h=4 16.6s boots 174 errD 6.8e-12 errY 8.9e-12
+q243 cloud0 layer 21/31 merge h=2 17.4s boots 182 errD 6.2e-12 errY 8.1e-12
+q243 cloud0 layer 22/31 merge h=1 14.3s boots 189 errD 6.3e-12 errY 6.8e-12
+q243 cloud0 layer 23/31 elim h=128 17.5s boots 197 errD 6.9e-12 errY 8.2e-12
+q243 cloud0 layer 24/31 merge h=4 16.3s boots 205 errD 5.1e-12 errY 7.4e-12
+q243 cloud0 layer 25/31 merge h=2 15.2s boots 212 errD 6.3e-12 errY 7.5e-12
+q243 cloud0 layer 26/31 merge h=1 16.5s boots 220 errD 5.6e-12 errY 6.5e-12
+q243 cloud0 layer 27/31 elim h=256 17.2s boots 228 errD 7.4e-12 errY 7.2e-12
+q243 cloud0 layer 28/31 merge h=4 35.8s boots 246 errD 7.5e-12 errY 8.8e-12
+q243 cloud0 layer 29/31 merge h=2 17.5s boots 254 errD 7.5e-12 errY 8.0e-12
+q243 cloud0 layer 30/31 merge h=1 16.4s boots 262 errD 7.4e-12 errY 1.0e-11
+q243 cloud0 layer 31/31 elim h=512 15.3s boots 269 errD 7.0e-12 errY 8.1e-12
+q243 cloud0: filter 564.1s boots 269 mask+PRE 0.05s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.10 GB
+== stage --queries 243 --stage cloud --party 0: exit 0, 570.0s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud1: evaluation keys 0.8s RSS 1.83 GB
+q243 cloud1: n=648/1024 dist err 7.3e-14 encrypt columns 0.8s read query 1.2s dist 1.1s
+q243 cloud1 layer 1/31 sort h=1 12.5s boots 6 errD 8.6e-14 errY 2.2e-13
+q243 cloud1 layer 2/31 sort h=2 16.8s boots 14 errD 8.0e-14 errY 2.1e-13
+q243 cloud1 layer 3/31 sort h=1 16.4s boots 22 errD 8.1e-14 errY 2.2e-13
+q243 cloud1 layer 4/31 sort h=4 15.7s boots 29 errD 8.0e-14 errY 2.2e-13
+q243 cloud1 layer 5/31 sort h=2 17.1s boots 37 errD 7.7e-14 errY 2.1e-13
+q243 cloud1 layer 6/31 sort h=1 17.9s boots 45 errD 9.2e-14 errY 2.2e-13
+q243 cloud1 layer 7/31 elim h=8 14.5s boots 52 errD 8.4e-14 errY 2.5e-13
+q243 cloud1 layer 8/31 merge h=4 17.4s boots 60 errD 8.3e-14 errY 2.2e-13
+q243 cloud1 layer 9/31 merge h=2 16.7s boots 68 errD 9.6e-14 errY 2.2e-13
+q243 cloud1 layer 10/31 merge h=1 37.1s boots 86 errD 3.9e-12 errY 4.7e-12
+q243 cloud1 layer 11/31 elim h=16 16.8s boots 94 errD 3.3e-12 errY 5.3e-12
+q243 cloud1 layer 12/31 merge h=4 17.8s boots 102 errD 3.8e-12 errY 5.3e-12
+q243 cloud1 layer 13/31 merge h=2 14.5s boots 109 errD 3.3e-12 errY 5.1e-12
+q243 cloud1 layer 14/31 merge h=1 17.8s boots 117 errD 3.9e-12 errY 4.7e-12
+q243 cloud1 layer 15/31 elim h=32 16.8s boots 125 errD 3.5e-12 errY 5.2e-12
+q243 cloud1 layer 16/31 merge h=4 15.5s boots 132 errD 3.7e-12 errY 4.9e-12
+q243 cloud1 layer 17/31 merge h=2 17.0s boots 140 errD 3.7e-12 errY 5.2e-12
+q243 cloud1 layer 18/31 merge h=1 17.7s boots 148 errD 3.2e-12 errY 5.0e-12
+q243 cloud1 layer 19/31 elim h=64 36.0s boots 166 errD 5.1e-12 errY 7.3e-12
+q243 cloud1 layer 20/31 merge h=4 17.7s boots 174 errD 4.9e-12 errY 6.7e-12
+q243 cloud1 layer 21/31 merge h=2 16.7s boots 182 errD 5.4e-12 errY 7.7e-12
+q243 cloud1 layer 22/31 merge h=1 15.3s boots 189 errD 5.7e-12 errY 7.6e-12
+q243 cloud1 layer 23/31 elim h=128 16.7s boots 197 errD 5.8e-12 errY 6.8e-12
+q243 cloud1 layer 24/31 merge h=4 17.5s boots 205 errD 4.6e-12 errY 7.5e-12
+q243 cloud1 layer 25/31 merge h=2 14.4s boots 212 errD 5.6e-12 errY 7.4e-12
+q243 cloud1 layer 26/31 merge h=1 17.5s boots 220 errD 4.9e-12 errY 7.9e-12
+q243 cloud1 layer 27/31 elim h=256 16.5s boots 228 errD 5.1e-12 errY 6.9e-12
+q243 cloud1 layer 28/31 merge h=4 37.9s boots 246 errD 6.3e-12 errY 8.6e-12
+q243 cloud1 layer 29/31 merge h=2 16.7s boots 254 errD 6.2e-12 errY 9.2e-12
+q243 cloud1 layer 30/31 merge h=1 17.5s boots 262 errD 6.8e-12 errY 9.0e-12
+q243 cloud1 layer 31/31 elim h=512 14.9s boots 269 errD 6.5e-12 errY 8.2e-12
+q243 cloud1: filter 571.3s boots 269 mask+PRE 0.05s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.10 GB
+== stage --queries 243 --stage cloud --party 1: exit 0, 577.9s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+coordinator: evaluation keys 0.9s RSS 1.83 GB
+q243 coordinator layer 1/10 49.3s boots 8
+q243 coordinator layer 2/10 41.2s boots 15
+q243 coordinator layer 3/10 48.5s boots 23
+q243 coordinator layer 4/10 47.4s boots 31
+q243 coordinator layer 5/10 104.5s boots 49
+q243 coordinator layer 6/10 47.5s boots 57
+q243 coordinator layer 7/10 48.3s boots 65
+q243 coordinator layer 8/10 42.6s boots 72
+q243 coordinator layer 9/10 47.3s boots 80
+q243 coordinator layer 10/10 48.1s boots 88
+q243 coordinator: sort 524.5s boots 88 all 16 candidates in order=True errD 2.2e-12 RSS 2.04 GB
+q243 coordinator k=2: {'vote_s': 60.4, 'vote_boots': 10, 'f3': 5, 'votes': [0.0, -0.0, 0.0, 0.0, -0.0, -0.0, -0.0, 0.0, -0.0, 2.0], 'sent_mb': 1.2}
+q243 coordinator k=3: {'vote_s': 60.9, 'vote_boots': 10, 'f3': 5, 'votes': [-0.0, -0.0, -0.0, 1.0, -0.0, -0.0, 0.0, 0.0, 0.0, 2.0], 'sent_mb': 1.2}
+q243 coordinator k=4: {'vote_s': 60.9, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, -0.0, 0.0, 2.0, -0.0, -0.0, -0.0, 0.0, -0.0, 2.0], 'sent_mb': 0.8}
+q243 coordinator k=5: {'vote_s': 61.2, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, -0.0, -0.0, 3.0, -0.0, -0.0, -0.0, 0.0, 0.0, 2.0], 'sent_mb': 0.8}
+q243 coordinator k=6: {'vote_s': 61.3, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, -0.0, 0.0, 3.0, -0.0, 1.0, -0.0, 0.0, 0.0, 2.0], 'sent_mb': 0.8}
+q243 coordinator k=7: {'vote_s': 61.2, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, -0.0, -0.0, 4.0, -0.0, 1.0, -0.0, 0.0, 0.0, 2.0], 'sent_mb': 0.8}
+q243 coordinator k=8: {'vote_s': 61.3, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, -0.0, 0.0, 5.0, -0.0, 1.0, -0.0, 0.0, 0.0, 2.0], 'sent_mb': 0.8}
+== stage --queries 243 --stage coord: exit 0, 954.3s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+RESULT {'query': 243, 'clouds': 2, 'k': 2, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 9, 'exact_knn': 9, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0000000002', 'votes_err': '0.0e+00', 'onehot_err': '2.52e-15', 'cloud_errD': '6.97e-12', 'cloud_errY': '8.18e-12', 'coord_errD': '2.22e-12', 'cloud_filter_s': '564.1;571.3', 'cloud_boots': '269;269', 'coord_sort_s': 524.5, 'coord_sort_boots': 88, 'coord_vote_s': 60.4, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 243, 'clouds': 2, 'k': 3, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 9, 'exact_knn': 9, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0001000002', 'votes_err': '0.0e+00', 'onehot_err': '6.31e-14', 'cloud_errD': '6.97e-12', 'cloud_errY': '8.18e-12', 'coord_errD': '2.22e-12', 'cloud_filter_s': '564.1;571.3', 'cloud_boots': '269;269', 'coord_sort_s': 524.5, 'coord_sort_boots': 88, 'coord_vote_s': 60.9, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 243, 'clouds': 2, 'k': 4, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 1, 'exact_votes': '0002000002', 'votes_err': '0.0e+00', 'onehot_err': '2.89e-15', 'cloud_errD': '6.97e-12', 'cloud_errY': '8.18e-12', 'coord_errD': '2.22e-12', 'cloud_filter_s': '564.1;571.3', 'cloud_boots': '269;269', 'coord_sort_s': 524.5, 'coord_sort_boots': 88, 'coord_vote_s': 60.9, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 243, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0003000002', 'votes_err': '0.0e+00', 'onehot_err': '3.55e-15', 'cloud_errD': '6.97e-12', 'cloud_errY': '8.18e-12', 'coord_errD': '2.22e-12', 'cloud_filter_s': '564.1;571.3', 'cloud_boots': '269;269', 'coord_sort_s': 524.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.2, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 243, 'clouds': 2, 'k': 6, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0003010002', 'votes_err': '0.0e+00', 'onehot_err': '2.35e-15', 'cloud_errD': '6.97e-12', 'cloud_errY': '8.18e-12', 'coord_errD': '2.22e-12', 'cloud_filter_s': '564.1;571.3', 'cloud_boots': '269;269', 'coord_sort_s': 524.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.3, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 243, 'clouds': 2, 'k': 7, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0004010002', 'votes_err': '0.0e+00', 'onehot_err': '2.66e-15', 'cloud_errD': '6.97e-12', 'cloud_errY': '8.18e-12', 'coord_errD': '2.22e-12', 'cloud_filter_s': '564.1;571.3', 'cloud_boots': '269;269', 'coord_sort_s': 524.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.2, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 243, 'clouds': 2, 'k': 8, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 3, 'exact_knn': 3, 'truth': 3, 'vote_ok': True, 'tie': 0, 'exact_votes': '0005010002', 'votes_err': '0.0e+00', 'onehot_err': '2.55e-15', 'cloud_errD': '6.97e-12', 'cloud_errY': '8.18e-12', 'coord_errD': '2.22e-12', 'cloud_filter_s': '564.1;571.3', 'cloud_boots': '269;269', 'coord_sort_s': 524.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.3, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+== stage --queries 243 --stage final: exit 0, 1.0s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+q478 querist: 128 ciphertexts 621.8 MB, encrypt + write 1.9s
+== stage --queries 478 --stage query: exit 0, 2.6s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud0: evaluation keys 0.8s RSS 1.83 GB
+q478 cloud0: n=649/1024 dist err 1.0e-13 encrypt columns 0.7s read query 1.2s dist 0.9s
+q478 cloud0 layer 1/31 sort h=1 10.8s boots 6 errD 8.7e-14 errY 3.3e-13
+q478 cloud0 layer 2/31 sort h=2 16.6s boots 14 errD 8.0e-14 errY 3.8e-13
+q478 cloud0 layer 3/31 sort h=1 16.6s boots 22 errD 1.1e-13 errY 3.2e-13
+q478 cloud0 layer 4/31 sort h=4 15.6s boots 29 errD 9.3e-14 errY 3.4e-13
+q478 cloud0 layer 5/31 sort h=2 16.7s boots 37 errD 8.9e-14 errY 3.3e-13
+q478 cloud0 layer 6/31 sort h=1 17.6s boots 45 errD 8.0e-14 errY 3.4e-13
+q478 cloud0 layer 7/31 elim h=8 14.4s boots 52 errD 9.8e-14 errY 3.4e-13
+q478 cloud0 layer 8/31 merge h=4 17.4s boots 60 errD 8.6e-14 errY 3.3e-13
+q478 cloud0 layer 9/31 merge h=2 16.8s boots 68 errD 9.1e-14 errY 3.5e-13
+q478 cloud0 layer 10/31 merge h=1 37.1s boots 86 errD 4.3e-12 errY 5.5e-12
+q478 cloud0 layer 11/31 elim h=16 16.7s boots 94 errD 4.2e-12 errY 5.0e-12
+q478 cloud0 layer 12/31 merge h=4 17.5s boots 102 errD 4.7e-12 errY 4.8e-12
+q478 cloud0 layer 13/31 merge h=2 14.8s boots 109 errD 4.5e-12 errY 4.8e-12
+q478 cloud0 layer 14/31 merge h=1 17.7s boots 117 errD 4.5e-12 errY 5.2e-12
+q478 cloud0 layer 15/31 elim h=32 16.5s boots 125 errD 4.4e-12 errY 5.1e-12
+q478 cloud0 layer 16/31 merge h=4 15.7s boots 132 errD 4.4e-12 errY 5.4e-12
+q478 cloud0 layer 17/31 merge h=2 16.5s boots 140 errD 5.5e-12 errY 5.1e-12
+q478 cloud0 layer 18/31 merge h=1 17.6s boots 148 errD 4.0e-12 errY 4.7e-12
+q478 cloud0 layer 19/31 elim h=64 36.4s boots 166 errD 5.4e-12 errY 7.1e-12
+q478 cloud0 layer 20/31 merge h=4 18.1s boots 174 errD 6.6e-12 errY 7.9e-12
+q478 cloud0 layer 21/31 merge h=2 16.8s boots 182 errD 6.4e-12 errY 6.7e-12
+q478 cloud0 layer 22/31 merge h=1 15.2s boots 189 errD 5.7e-12 errY 7.8e-12
+q478 cloud0 layer 23/31 elim h=128 16.5s boots 197 errD 5.1e-12 errY 7.0e-12
+q478 cloud0 layer 24/31 merge h=4 17.5s boots 205 errD 7.1e-12 errY 7.7e-12
+q478 cloud0 layer 25/31 merge h=2 14.4s boots 212 errD 4.9e-12 errY 8.0e-12
+q478 cloud0 layer 26/31 merge h=1 17.3s boots 220 errD 4.9e-12 errY 6.7e-12
+q478 cloud0 layer 27/31 elim h=256 16.4s boots 228 errD 6.1e-12 errY 7.8e-12
+q478 cloud0 layer 28/31 merge h=4 36.5s boots 246 errD 7.2e-12 errY 8.0e-12
+q478 cloud0 layer 29/31 merge h=2 16.4s boots 254 errD 7.2e-12 errY 8.4e-12
+q478 cloud0 layer 30/31 merge h=1 17.6s boots 262 errD 6.9e-12 errY 8.4e-12
+q478 cloud0 layer 31/31 elim h=512 14.2s boots 269 errD 6.5e-12 errY 9.9e-12
+q478 cloud0: filter 565.6s boots 269 mask+PRE 0.06s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.10 GB
+== stage --queries 478 --stage cloud --party 0: exit 0, 571.8s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud1: evaluation keys 0.8s RSS 1.83 GB
+q478 cloud1: n=648/1024 dist err 9.5e-14 encrypt columns 0.8s read query 1.2s dist 1.0s
+q478 cloud1 layer 1/31 sort h=1 13.6s boots 6 errD 9.7e-14 errY 5.2e-13
+q478 cloud1 layer 2/31 sort h=2 16.1s boots 14 errD 7.9e-14 errY 5.1e-13
+q478 cloud1 layer 3/31 sort h=1 17.6s boots 22 errD 9.3e-14 errY 5.3e-13
+q478 cloud1 layer 4/31 sort h=4 14.7s boots 29 errD 8.6e-14 errY 5.4e-13
+q478 cloud1 layer 5/31 sort h=2 17.5s boots 37 errD 7.2e-14 errY 5.4e-13
+q478 cloud1 layer 6/31 sort h=1 16.7s boots 45 errD 7.2e-14 errY 5.1e-13
+q478 cloud1 layer 7/31 elim h=8 15.4s boots 52 errD 9.5e-14 errY 5.2e-13
+q478 cloud1 layer 8/31 merge h=4 16.6s boots 60 errD 9.9e-14 errY 5.3e-13
+q478 cloud1 layer 9/31 merge h=2 18.1s boots 68 errD 9.0e-14 errY 5.5e-13
+q478 cloud1 layer 10/31 merge h=1 36.4s boots 86 errD 3.7e-12 errY 5.7e-12
+q478 cloud1 layer 11/31 elim h=16 17.7s boots 94 errD 4.7e-12 errY 4.8e-12
+q478 cloud1 layer 12/31 merge h=4 16.5s boots 102 errD 4.2e-12 errY 4.7e-12
+q478 cloud1 layer 13/31 merge h=2 15.3s boots 109 errD 4.2e-12 errY 5.0e-12
+q478 cloud1 layer 14/31 merge h=1 17.1s boots 117 errD 3.9e-12 errY 4.7e-12
+q478 cloud1 layer 15/31 elim h=32 17.3s boots 125 errD 3.8e-12 errY 4.8e-12
+q478 cloud1 layer 16/31 merge h=4 14.3s boots 132 errD 4.3e-12 errY 6.2e-12
+q478 cloud1 layer 17/31 merge h=2 17.7s boots 140 errD 3.9e-12 errY 5.3e-12
+q478 cloud1 layer 18/31 merge h=1 17.0s boots 148 errD 4.2e-12 errY 4.8e-12
+q478 cloud1 layer 19/31 elim h=64 37.9s boots 166 errD 5.8e-12 errY 6.4e-12
+q478 cloud1 layer 20/31 merge h=4 16.7s boots 174 errD 5.5e-12 errY 6.7e-12
+q478 cloud1 layer 21/31 merge h=2 17.9s boots 182 errD 5.3e-12 errY 6.5e-12
+q478 cloud1 layer 22/31 merge h=1 14.5s boots 189 errD 5.9e-12 errY 7.1e-12
+q478 cloud1 layer 23/31 elim h=128 17.5s boots 197 errD 4.9e-12 errY 7.8e-12
+q478 cloud1 layer 24/31 merge h=4 17.0s boots 205 errD 6.0e-12 errY 5.9e-12
+q478 cloud1 layer 25/31 merge h=2 15.6s boots 212 errD 5.2e-12 errY 6.6e-12
+q478 cloud1 layer 26/31 merge h=1 16.5s boots 220 errD 5.6e-12 errY 7.1e-12
+q478 cloud1 layer 27/31 elim h=256 17.5s boots 228 errD 4.7e-12 errY 6.5e-12
+q478 cloud1 layer 28/31 merge h=4 37.4s boots 246 errD 7.4e-12 errY 1.1e-11
+q478 cloud1 layer 29/31 merge h=2 17.9s boots 254 errD 6.1e-12 errY 7.9e-12
+q478 cloud1 layer 30/31 merge h=1 16.8s boots 262 errD 6.3e-12 errY 8.1e-12
+q478 cloud1 layer 31/31 elim h=512 15.8s boots 269 errD 6.8e-12 errY 8.9e-12
+q478 cloud1: filter 574.5s boots 269 mask+PRE 0.05s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.10 GB
+== stage --queries 478 --stage cloud --party 1: exit 0, 581.0s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+coordinator: evaluation keys 0.9s RSS 1.83 GB
+q478 coordinator layer 1/10 48.2s boots 8
+q478 coordinator layer 2/10 42.2s boots 15
+q478 coordinator layer 3/10 47.2s boots 23
+q478 coordinator layer 4/10 48.0s boots 31
+q478 coordinator layer 5/10 104.4s boots 49
+q478 coordinator layer 6/10 47.4s boots 57
+q478 coordinator layer 7/10 47.9s boots 65
+q478 coordinator layer 8/10 41.6s boots 72
+q478 coordinator layer 9/10 48.3s boots 80
+q478 coordinator layer 10/10 47.2s boots 88
+q478 coordinator: sort 522.5s boots 88 all 16 candidates in order=True errD 3.1e-12 RSS 2.04 GB
+q478 coordinator k=2: {'vote_s': 60.4, 'vote_boots': 10, 'f3': 5, 'votes': [-0.0, -0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, -0.0, -0.0], 'sent_mb': 1.2}
+q478 coordinator k=3: {'vote_s': 60.9, 'vote_boots': 10, 'f3': 5, 'votes': [-0.0, 1.0, 0.0, 0.0, 2.0, 0.0, -0.0, 0.0, -0.0, -0.0], 'sent_mb': 1.2}
+q478 coordinator k=4: {'vote_s': 61.1, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, 2.0, 0.0, 0.0, 2.0, 0.0, 0.0, -0.0, -0.0, -0.0], 'sent_mb': 0.8}
+q478 coordinator k=5: {'vote_s': 61.0, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 2.0, 0.0, 0.0, 3.0, 0.0, 0.0, -0.0, -0.0, -0.0], 'sent_mb': 0.8}
+q478 coordinator k=6: {'vote_s': 61.1, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 2.0, 0.0, 0.0, 3.0, 1.0, 0.0, -0.0, -0.0, -0.0], 'sent_mb': 0.8}
+q478 coordinator k=7: {'vote_s': 61.2, 'vote_boots': 10, 'f3': 6, 'votes': [0.0, 2.0, 0.0, -0.0, 4.0, 1.0, 0.0, -0.0, -0.0, -0.0], 'sent_mb': 0.8}
+q478 coordinator k=8: {'vote_s': 61.3, 'vote_boots': 10, 'f3': 6, 'votes': [-0.0, 3.0, 0.0, -0.0, 4.0, 1.0, 0.0, -0.0, -0.0, -0.0], 'sent_mb': 0.8}
+== stage --queries 478 --stage coord: exit 0, 952.1s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+RESULT {'query': 478, 'clouds': 2, 'k': 2, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 4, 'vote_ok': True, 'tie': 0, 'exact_votes': '0000200000', 'votes_err': '0.0e+00', 'onehot_err': '7.55e-15', 'cloud_errD': '6.78e-12', 'cloud_errY': '9.87e-12', 'coord_errD': '3.12e-12', 'cloud_filter_s': '565.6;574.5', 'cloud_boots': '269;269', 'coord_sort_s': 522.5, 'coord_sort_boots': 88, 'coord_vote_s': 60.4, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 478, 'clouds': 2, 'k': 3, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 4, 'vote_ok': True, 'tie': 0, 'exact_votes': '0100200000', 'votes_err': '0.0e+00', 'onehot_err': '5.93e-14', 'cloud_errD': '6.78e-12', 'cloud_errY': '9.87e-12', 'coord_errD': '3.12e-12', 'cloud_filter_s': '565.6;574.5', 'cloud_boots': '269;269', 'coord_sort_s': 522.5, 'coord_sort_boots': 88, 'coord_vote_s': 60.9, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 1.2, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 478, 'clouds': 2, 'k': 4, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 1, 'exact_knn': 1, 'truth': 4, 'vote_ok': True, 'tie': 1, 'exact_votes': '0200200000', 'votes_err': '0.0e+00', 'onehot_err': '1.51e-14', 'cloud_errD': '6.78e-12', 'cloud_errY': '9.87e-12', 'coord_errD': '3.12e-12', 'cloud_filter_s': '565.6;574.5', 'cloud_boots': '269;269', 'coord_sort_s': 522.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.1, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 478, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 4, 'vote_ok': True, 'tie': 0, 'exact_votes': '0200300000', 'votes_err': '0.0e+00', 'onehot_err': '1.05e-14', 'cloud_errD': '6.78e-12', 'cloud_errY': '9.87e-12', 'coord_errD': '3.12e-12', 'cloud_filter_s': '565.6;574.5', 'cloud_boots': '269;269', 'coord_sort_s': 522.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.0, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 478, 'clouds': 2, 'k': 6, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 4, 'vote_ok': True, 'tie': 0, 'exact_votes': '0200310000', 'votes_err': '0.0e+00', 'onehot_err': '1.11e-14', 'cloud_errD': '6.78e-12', 'cloud_errY': '9.87e-12', 'coord_errD': '3.12e-12', 'cloud_filter_s': '565.6;574.5', 'cloud_boots': '269;269', 'coord_sort_s': 522.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.1, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 478, 'clouds': 2, 'k': 7, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 4, 'vote_ok': True, 'tie': 0, 'exact_votes': '0200410000', 'votes_err': '0.0e+00', 'onehot_err': '2.69e-15', 'cloud_errD': '6.78e-12', 'cloud_errY': '9.87e-12', 'coord_errD': '3.12e-12', 'cloud_filter_s': '565.6;574.5', 'cloud_boots': '269;269', 'coord_sort_s': 522.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.2, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+RESULT {'query': 478, 'clouds': 2, 'k': 8, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 4, 'exact_knn': 4, 'truth': 4, 'vote_ok': True, 'tie': 0, 'exact_votes': '0300410000', 'votes_err': '0.0e+00', 'onehot_err': '2.90e-13', 'cloud_errD': '6.78e-12', 'cloud_errY': '9.87e-12', 'coord_errD': '3.12e-12', 'cloud_filter_s': '565.6;574.5', 'cloud_boots': '269;269', 'coord_sort_s': 522.5, 'coord_sort_boots': 88, 'coord_vote_s': 61.3, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.1, 'resumed': 0, 'threads': '5'}
+== stage --queries 478 --stage final: exit 0, 1.0s

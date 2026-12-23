@@ -1,0 +1,96 @@
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+keys: 4 parties, re-encryption key 19.7 MB
+== stage --stage keys: exit 0, 0.8s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+q0 querist: 128 ciphertexts 621.8 MB, encrypt + write 2.0s
+== stage --queries 0 --stage query: exit 0, 2.6s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud0: evaluation keys 0.4s RSS 1.93 GB
+q0 cloud0: n=649/1024 dist err 8.4e-14 encrypt columns 0.6s read query 1.0s dist 0.6s
+q0 cloud0 layer 1/31 sort h=1 7.2s boots 6 errD 8.3e-14 errY 3.5e-13
+q0 cloud0 layer 2/31 sort h=2 10.6s boots 14 errD 1.0e-13 errY 3.4e-13
+q0 cloud0 layer 3/31 sort h=1 10.2s boots 22 errD 8.6e-14 errY 3.3e-13
+q0 cloud0 layer 4/31 sort h=4 8.7s boots 29 errD 8.6e-14 errY 3.2e-13
+q0 cloud0 layer 5/31 sort h=2 10.0s boots 37 errD 7.8e-14 errY 3.7e-13
+q0 cloud0 layer 6/31 sort h=1 10.4s boots 45 errD 8.3e-14 errY 3.4e-13
+q0 cloud0 layer 7/31 elim h=8 9.1s boots 52 errD 8.3e-14 errY 3.6e-13
+q0 cloud0 layer 8/31 merge h=4 9.9s boots 60 errD 1.2e-13 errY 3.6e-13
+q0 cloud0 layer 9/31 merge h=2 11.0s boots 68 errD 8.9e-14 errY 3.3e-13
+q0 cloud0 layer 10/31 merge h=1 22.6s boots 86 errD 4.4e-12 errY 5.2e-12
+q0 cloud0 layer 11/31 elim h=16 10.8s boots 94 errD 4.9e-12 errY 5.5e-12
+q0 cloud0 layer 12/31 merge h=4 10.0s boots 102 errD 4.6e-12 errY 4.5e-12
+q0 cloud0 layer 13/31 merge h=2 9.2s boots 109 errD 4.3e-12 errY 4.8e-12
+q0 cloud0 layer 14/31 merge h=1 11.3s boots 117 errD 4.4e-12 errY 4.7e-12
+q0 cloud0 layer 15/31 elim h=32 10.3s boots 125 errD 4.6e-12 errY 5.1e-12
+q0 cloud0 layer 16/31 merge h=4 9.2s boots 132 errD 5.5e-12 errY 4.6e-12
+q0 cloud0 layer 17/31 merge h=2 10.9s boots 140 errD 4.4e-12 errY 5.2e-12
+q0 cloud0 layer 18/31 merge h=1 10.5s boots 148 errD 3.9e-12 errY 5.1e-12
+q0 cloud0 layer 19/31 elim h=64 21.3s boots 166 errD 6.0e-12 errY 7.0e-12
+q0 cloud0 layer 20/31 merge h=4 10.7s boots 174 errD 6.4e-12 errY 6.8e-12
+q0 cloud0 layer 21/31 merge h=2 10.7s boots 182 errD 7.2e-12 errY 7.2e-12
+q0 cloud0 layer 22/31 merge h=1 8.7s boots 189 errD 7.0e-12 errY 6.9e-12
+q0 cloud0 layer 23/31 elim h=128 10.3s boots 197 errD 5.6e-12 errY 7.4e-12
+q0 cloud0 layer 24/31 merge h=4 10.0s boots 205 errD 7.3e-12 errY 6.5e-12
+q0 cloud0 layer 25/31 merge h=2 7.9s boots 212 errD 8.2e-12 errY 7.2e-12
+q0 cloud0 layer 26/31 merge h=1 9.8s boots 220 errD 6.8e-12 errY 6.9e-12
+q0 cloud0 layer 27/31 elim h=256 11.4s boots 228 errD 6.3e-12 errY 7.2e-12
+q0 cloud0 layer 28/31 merge h=4 22.7s boots 246 errD 7.1e-12 errY 7.9e-12
+q0 cloud0 layer 29/31 merge h=2 10.5s boots 254 errD 7.6e-12 errY 8.1e-12
+q0 cloud0 layer 30/31 merge h=1 9.8s boots 262 errD 7.6e-12 errY 8.0e-12
+q0 cloud0 layer 31/31 elim h=512 9.9s boots 269 errD 7.3e-12 errY 7.8e-12
+q0 cloud0: filter 345.7s boots 269 mask+PRE 0.04s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.16 GB
+== stage --queries 0 --stage cloud --party 0: exit 0, 350.2s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+cloud1: evaluation keys 0.4s RSS 1.93 GB
+q0 cloud1: n=648/1024 dist err 8.5e-14 encrypt columns 0.6s read query 1.0s dist 0.5s
+q0 cloud1 layer 1/31 sort h=1 8.4s boots 6 errD 8.4e-14 errY 5.7e-13
+q0 cloud1 layer 2/31 sort h=2 9.7s boots 14 errD 8.5e-14 errY 5.6e-13
+q0 cloud1 layer 3/31 sort h=1 11.0s boots 22 errD 6.8e-14 errY 5.3e-13
+q0 cloud1 layer 4/31 sort h=4 8.9s boots 29 errD 7.8e-14 errY 5.9e-13
+q0 cloud1 layer 5/31 sort h=2 9.5s boots 37 errD 7.8e-14 errY 5.9e-13
+q0 cloud1 layer 6/31 sort h=1 11.2s boots 45 errD 6.9e-14 errY 5.4e-13
+q0 cloud1 layer 7/31 elim h=8 9.4s boots 52 errD 9.3e-14 errY 5.4e-13
+q0 cloud1 layer 8/31 merge h=4 9.9s boots 60 errD 8.6e-14 errY 5.6e-13
+q0 cloud1 layer 9/31 merge h=2 11.3s boots 68 errD 7.1e-14 errY 5.7e-13
+q0 cloud1 layer 10/31 merge h=1 21.4s boots 86 errD 3.3e-12 errY 5.6e-12
+q0 cloud1 layer 11/31 elim h=16 11.2s boots 94 errD 3.1e-12 errY 5.6e-12
+q0 cloud1 layer 12/31 merge h=4 10.8s boots 102 errD 3.5e-12 errY 5.6e-12
+q0 cloud1 layer 13/31 merge h=2 9.4s boots 109 errD 3.4e-12 errY 5.8e-12
+q0 cloud1 layer 14/31 merge h=1 11.0s boots 117 errD 3.9e-12 errY 5.4e-12
+q0 cloud1 layer 15/31 elim h=32 9.3s boots 125 errD 3.6e-12 errY 5.3e-12
+q0 cloud1 layer 16/31 merge h=4 9.5s boots 132 errD 3.4e-12 errY 5.8e-12
+q0 cloud1 layer 17/31 merge h=2 10.6s boots 140 errD 3.6e-12 errY 5.8e-12
+q0 cloud1 layer 18/31 merge h=1 10.6s boots 148 errD 3.8e-12 errY 5.4e-12
+q0 cloud1 layer 19/31 elim h=64 21.6s boots 166 errD 4.4e-12 errY 7.3e-12
+q0 cloud1 layer 20/31 merge h=4 10.6s boots 174 errD 5.3e-12 errY 9.1e-12
+q0 cloud1 layer 21/31 merge h=2 10.8s boots 182 errD 5.1e-12 errY 6.8e-12
+q0 cloud1 layer 22/31 merge h=1 9.7s boots 189 errD 5.0e-12 errY 7.6e-12
+q0 cloud1 layer 23/31 elim h=128 9.8s boots 197 errD 4.8e-12 errY 7.1e-12
+q0 cloud1 layer 24/31 merge h=4 11.0s boots 205 errD 6.2e-12 errY 6.8e-12
+q0 cloud1 layer 25/31 merge h=2 10.3s boots 212 errD 4.6e-12 errY 6.9e-12
+q0 cloud1 layer 26/31 merge h=1 9.6s boots 220 errD 5.4e-12 errY 6.8e-12
+q0 cloud1 layer 27/31 elim h=256 10.5s boots 228 errD 5.2e-12 errY 6.4e-12
+q0 cloud1 layer 28/31 merge h=4 21.2s boots 246 errD 8.0e-12 errY 8.6e-12
+q0 cloud1 layer 29/31 merge h=2 9.9s boots 254 errD 7.2e-12 errY 8.0e-12
+q0 cloud1 layer 30/31 merge h=1 10.3s boots 262 errD 6.6e-12 errY 8.1e-12
+q0 cloud1 layer 31/31 elim h=512 8.8s boots 269 errD 8.3e-12 errY 7.7e-12
+q0 cloud1: filter 347.2s boots 269 mask+PRE 0.04s sent 11.6 MB level 29 top-8 ok=True first_wrong_layer=0 RSS 2.17 GB
+== stage --queries 0 --stage cloud --party 1: exit 0, 351.6s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+coordinator: evaluation keys 0.4s RSS 1.93 GB
+q0 coordinator layer 1/10 43.9s boots 8
+q0 coordinator layer 2/10 38.4s boots 15
+q0 coordinator layer 3/10 43.3s boots 23
+q0 coordinator layer 4/10 44.3s boots 31
+q0 coordinator layer 5/10 96.0s boots 49
+q0 coordinator layer 6/10 43.4s boots 57
+q0 coordinator layer 7/10 44.2s boots 65
+q0 coordinator layer 8/10 38.7s boots 72
+q0 coordinator layer 9/10 42.9s boots 80
+q0 coordinator layer 10/10 44.0s boots 88
+q0 coordinator: sort 479.0s boots 88 all 16 candidates in order=True errD 4.2e-12 RSS 2.10 GB
+q0 coordinator k=5: {'vote_s': 55.6, 'vote_boots': 10, 'f3': 6, 'votes': [5.0, 0.0, -0.0, -0.0, 0.0, 0.0, -0.0, -0.0, -0.0, -0.0], 'sent_mb': 0.8}
+== stage --queries 0 --stage coord: exit 0, 536.1s
+ring 2^13 slots 1024 depth 36 scale 59 secure=False prec=18 PRE=INDCPA
+RESULT {'query': 0, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 1024, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 0, 'exact_knn': 0, 'truth': 0, 'vote_ok': True, 'tie': 0, 'exact_votes': '5000000000', 'votes_err': '0.0e+00', 'onehot_err': '1.11e-14', 'cloud_errD': '8.25e-12', 'cloud_errY': '7.83e-12', 'coord_errD': '4.19e-12', 'cloud_filter_s': '345.7;347.2', 'cloud_boots': '269;269', 'coord_sort_s': 479.0, 'coord_sort_boots': 88, 'coord_vote_s': 55.6, 'coord_vote_boots': 10, 'query_mb': 621.8, 'cloud_mb': '11.6;11.6', 'result_mb': 0.8, 'rss_gb': 2.17, 'resumed': 0, 'threads': 'default'}
+== stage --queries 0 --stage final: exit 0, 0.7s

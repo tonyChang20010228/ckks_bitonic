@@ -1,0 +1,7 @@
+ring 2^13 slots 4096 secure=False | K_out=128, j=3, queries 0..2, scatter batches 43
+query 0: CKKS hit 5/5 (exact ok True) | dist err 2.5e-11 pivot err 1.4e-10 keep err 3.0e-14 W max dev 3.0903834416415025e-14 | keep frac 3.0e-14 idx frac 1.1e-12 flips 0 kept 67 top5 kept True | dist 1s pivot 45s filter 28s scatter 658s
+query 1: CKKS hit 5/5 (exact ok True) | dist err 2.9e-11 pivot err 2.4e-10 keep err 1.8e-14 W max dev 2.475797344914099e-14 | keep frac 1.8e-14 idx frac 8.2e-13 flips 0 kept 68 top5 kept True | dist 1s pivot 47s filter 28s scatter 654s
+query 2: CKKS hit 5/5 (exact ok True) | dist err 3.0e-11 pivot err 8.2e-11 keep err 2.0e-14 W max dev 2.842170943040401e-14 | keep frac 2.0e-14 idx frac 8.7e-13 flips 0 kept 64 top5 kept True | dist 0s pivot 45s filter 28s scatter 658s
+
+SUMMARY K_out=128: full-encrypted success 3/3, exact reference 3/3
+COUNTS {'boot': 2199, 'rot': 2350, 'mult_ct': 17892, 'mult_pt': 405, 'mult_scalar': 13584, 'add': 14637}

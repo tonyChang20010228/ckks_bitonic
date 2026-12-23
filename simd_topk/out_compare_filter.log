@@ -1,0 +1,60 @@
+K_out=  8 simd      T=  -  500/500 = 100.00%  
+K_out=  8 paper     T=  1  5/2500 =   0.20%  
+K_out=  8 paper     T= 10  0/2500 =   0.00%  
+K_out=  8 paper     T= 32  0/2500 =   0.00%  
+K_out=  8 interval  T= 10  105/2500 =   4.20%  theory 3.04%
+K_out=  8 interval  T= 32  298/2500 =  11.92%  theory 9.41%
+K_out=  8 sampled   T=  1  449/2500 =  17.96%  theory 15.02%
+K_out=  8 rounds    T=  5  136/500 =  27.20%  
+K_out=  8 rounds    T= 10  462/500 =  92.40%  
+K_out=  8 rounds    T= 15  500/500 = 100.00%  
+K_out= 16 simd      T=  -  500/500 = 100.00%  
+K_out= 16 paper     T=  1  7/2500 =   0.28%  
+K_out= 16 paper     T= 10  0/2500 =   0.00%  
+K_out= 16 paper     T= 32  0/2500 =   0.00%  
+K_out= 16 interval  T= 10  284/2500 =  11.36%  theory 8.88%
+K_out= 16 interval  T= 32  793/2500 =  31.72%  theory 25.73%
+K_out= 16 sampled   T=  1  1083/2500 =  43.32%  theory 37.37%
+K_out= 16 rounds    T=  5  238/500 =  47.60%  
+K_out= 16 rounds    T= 10  486/500 =  97.20%  
+K_out= 16 rounds    T= 15  500/500 = 100.00%  
+K_out= 32 simd      T=  -  500/500 = 100.00%  
+K_out= 32 paper     T=  1  21/2500 =   0.84%  
+K_out= 32 paper     T= 10  0/2500 =   0.00%  
+K_out= 32 paper     T= 32  0/2500 =   0.00%  
+K_out= 32 interval  T= 10  591/2500 =  23.64%  theory 19.61%
+K_out= 32 interval  T= 32  1451/2500 =  58.04%  theory 50.26%
+K_out= 32 sampled   T=  1  1690/2500 =  67.60%  theory 62.25%
+K_out= 32 rounds    T=  5  327/500 =  65.40%  
+K_out= 32 rounds    T= 10  497/500 =  99.40%  
+K_out= 32 rounds    T= 15  500/500 = 100.00%  
+K_out= 64 simd      T=  -  500/500 = 100.00%  
+K_out= 64 paper     T=  1  36/2500 =   1.44%  
+K_out= 64 paper     T= 10  0/2500 =   0.00%  
+K_out= 64 paper     T= 32  0/2500 =   0.00%  
+K_out= 64 interval  T= 10  1109/2500 =  44.36%  theory 37.73%
+K_out= 64 interval  T= 32  2129/2500 =  85.16%  theory 78.03%
+K_out= 64 sampled   T=  1  2241/2500 =  89.64%  theory 82.41%
+K_out= 64 rounds    T=  5  401/500 =  80.20%  
+K_out= 64 rounds    T= 10  499/500 =  99.80%  
+K_out= 64 rounds    T= 15  500/500 = 100.00%  
+K_out=128 simd      T=  -  500/500 = 100.00%  
+K_out=128 paper     T=  1  56/2500 =   2.24%  
+K_out=128 paper     T= 10  0/2500 =   0.00%  
+K_out=128 paper     T= 32  0/2500 =   0.00%  
+K_out=128 interval  T= 10  1782/2500 =  71.28%  theory 63.39%
+K_out=128 interval  T= 32  2455/2500 =  98.20%  theory 95.99%
+K_out=128 sampled   T=  1  2453/2500 =  98.12%  theory 96.14%
+K_out=128 rounds    T=  5  455/500 =  91.00%  
+K_out=128 rounds    T= 10  500/500 = 100.00%  
+K_out=128 rounds    T= 15  500/500 = 100.00%  
+K_out=256 simd      T=  -  500/500 = 100.00%  
+K_out=256 paper     T=  1  127/2500 =   5.08%  
+K_out=256 paper     T= 10  0/2500 =   0.00%  
+K_out=256 paper     T= 32  0/2500 =   0.00%  
+K_out=256 interval  T= 10  2318/2500 =  92.72%  theory 88.47%
+K_out=256 interval  T= 32  2500/2500 = 100.00%  theory 99.90%
+K_out=256 sampled   T=  1  2490/2500 =  99.60%  theory 98.17%
+K_out=256 rounds    T=  5  488/500 =  97.60%  
+K_out=256 rounds    T= 10  500/500 = 100.00%  
+K_out=256 rounds    T= 15  500/500 = 100.00%  

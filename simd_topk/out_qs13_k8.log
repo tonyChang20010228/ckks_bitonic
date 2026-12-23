@@ -1,0 +1,5 @@
+ring 2^13 slots 4096 secure=False | K_out=8, j=1, queries 0..0, scatter batches 3
+query 0: CKKS hit 2/5 (exact ok False) | dist err 2.7e-11 pivot err 6.3e-11 keep err 1.9e-14 W max dev 2.3113932269141955e-14 | keep frac 1.9e-14 idx frac 9.3e-13 flips 0 kept 20 top5 kept True | dist 1s pivot 43s filter 29s scatter 47s
+
+SUMMARY K_out=8: full-encrypted success 0/1, exact reference 0/1
+COUNTS {'boot': 93, 'rot': 786, 'mult_ct': 804, 'mult_pt': 135, 'mult_scalar': 568, 'add': 879}

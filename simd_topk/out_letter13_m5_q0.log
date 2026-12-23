@@ -1,0 +1,39 @@
+ring 2^13 slots 4096 depth 36 scale 59 secure=False PRE=INDCPA
+cloud0: keygen 0.3s RSS 1.83 GB
+cloud1: keygen 0.4s RSS 2.89 GB
+cloud2: keygen 0.4s RSS 3.96 GB
+cloud3: keygen 0.4s RSS 5.03 GB
+cloud4: keygen 0.4s RSS 6.09 GB
+coordinator: keygen 0.5s RSS 7.70 GB
+querist: keygen 0.3s RSS 8.61 GB
+ReKeyGen x6 0.1s RSS 8.74 GB
+q0 cloud0: n=3200/4096 dist err 1.3e-13 encrypt 0.4s dist 0.1s filter 844.6s (39 layers, 406 boots) mask 0.03s PRE 0.07s top-8 ok=True first_wrong_layer=0
+q0 cloud1: n=3200/4096 dist err 1.6e-13 encrypt 0.3s dist 0.1s filter 827.8s (39 layers, 406 boots) mask 0.03s PRE 0.07s top-8 ok=True first_wrong_layer=0
+q0 cloud2: n=3200/4096 dist err 1.8e-13 encrypt 0.3s dist 0.1s filter 842.3s (39 layers, 406 boots) mask 0.03s PRE 0.08s top-8 ok=True first_wrong_layer=0
+q0 cloud3: n=3200/4096 dist err 1.7e-13 encrypt 0.3s dist 0.1s filter 833.9s (39 layers, 406 boots) mask 0.03s PRE 0.06s top-8 ok=True first_wrong_layer=0
+q0 cloud4: n=3200/4096 dist err 1.8e-13 encrypt 0.4s dist 0.1s filter 830.4s (39 layers, 406 boots) mask 0.03s PRE 0.07s top-8 ok=True first_wrong_layer=0
+q0 coordinator: sort 446.7s (21 layers) vote+argmax 55.7s (6 f3/compare) PRE 0.00s boots 241 global top-5 ok=True votes [0.0, -0.0, -0.0, -0.0, 0.0, -0.0, -0.0, 1.0, 0.0, -0.0, -0.0, -0.0, -0.0, 0.0, -0.0, -0.0, -0.0, -0.0, 0.0, 0.0, 4.0, -0.0, -0.0, 0.0, -0.0, -0.0] (exact [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0]) onehot err 3.0e-15
+RESULT {'data': 'letter', 'query': 0, 'clouds': 5, 'k': 5, 'Kout': 8, 'cloud_N': 4096, 'ring': 8192, 'secure': False, 'prec': 18, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 20, 'exact_knn': 20, 'truth': 20, 'vote_ok': True, 'onehot_err': '3.00e-15', 'cloud_filter_s': '844.6;827.8;842.3;833.9;830.4', 'cloud_boots': '406;406;406;406;406', 'cloud_pre_s': '0.07;0.07;0.08;0.06;0.07', 'coord_sort_s': 446.7, 'coord_vote_s': 55.7, 'coord_pre_s': 0.0, 'coord_boots': 241, 'coord_total_s': 502.9, 'rss_gb': 9.28}
+	Command being timed: "/home/wei/ckks/bin/python multicloud_data.py run --data letter --clouds 5 --k 5 --kout 8 --queries 0 --clean --onehot --fill random --check"
+	User time (seconds): 68095.01
+	System time (seconds): 384.94
+	Percent of CPU this job got: 1460%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:18:10
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 9280212
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 16112978
+	Voluntary context switches: 1019201
+	Involuntary context switches: 1671493
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

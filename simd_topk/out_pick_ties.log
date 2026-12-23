@@ -1,0 +1,21 @@
+k=1: accuracy 98.80%  first place tied: 0 queries []
+k=2: accuracy 98.20%  first place tied: 7 queries [91, 93, 124, 186, 240, 303, 389]
+k=3: accuracy 98.20%  first place tied: 1 queries [186]
+k=4: accuracy 98.20%  first place tied: 7 queries [41, 240, 243, 249, 338, 389, 478]
+k=5: accuracy 98.60%  first place tied: 0 queries []
+k=6: accuracy 98.20%  first place tied: 4 queries [186, 249, 338, 389]
+k=7: accuracy 98.20%  first place tied: 2 queries [186, 338]
+k=8: accuracy 98.40%  first place tied: 3 queries [124, 162, 186]
+q186: k=2 votes 0000100100  k=3 votes 0000100101  k=6 votes 0000200121  k=7 votes 0100200121  k=8 votes 0100200122
+q389: k=2 votes 0001000100  k=4 votes 0002000200  k=6 votes 0003000300
+q338: k=4 votes 0000000022  k=6 votes 0000000033  k=7 votes 0001000033
+q124: k=2 votes 0100000010  k=8 votes 0400000040
+q240: k=2 votes 0000000011  k=4 votes 0000000022
+q249: k=4 votes 0200000020  k=6 votes 0300000030
+q91: k=2 votes 0001000100
+q93: k=2 votes 0100000010
+q303: k=2 votes 1000001000
+q41: k=4 votes 0002020000
+q243: k=4 votes 0002000002
+q478: k=4 votes 0200200000
+q162: k=8 votes 0100000313
