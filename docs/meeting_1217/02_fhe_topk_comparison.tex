@@ -1,0 +1,29 @@
+% Draft, 2026-12-23. Complements 01_comparison_table.tex: non-interactive FHE kNN / top-k works.
+% Sources and unread items are listed in 02_fhe_topk_comparison.md. NOMOS (ePrint 2026/2262) is left out of the
+% table on purpose: only its abstract was seen; add a row after reading the full text. Needs: booktabs, graphicx, amssymb.
+\begin{table*}[t]
+\centering
+\caption{Non-interactive FHE approaches to kNN and top-$k$ selection. Costs are those reported by each paper on
+different hardware, precision and data models, and are not directly comparable.}
+\label{tab:fhe-topk}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+\textbf{Work} & \textbf{Data owners} & \textbf{Encrypted inputs} & \textbf{Top-$k$ method} & \textbf{Encrypted vote} & \textbf{Reported cost} \\
+\midrule
+\textbf{CPkNN (ours)} & Multiple, distinct keys & Query and features & Truncated bitonic, packed CKKS & $\checkmark$ & 7{,}994\,s per filter ($N=2048$ slots, $K=8$, 16 threads) \\
+Zuber and Sirdey~\cite{zuber2021knn} & One & Query or database, not both & Pairwise matrix, $O(N^2)$, TFHE & $\times$ & 70.8\,min ($N=457$, $k=3$, sequential) \\
+Cong et al.~\cite{cong2024topk} & One (the server) & Query & Truncated odd-even merge, TFHE & $\times$ & 227.5\,s ($N=1000$, $k=5$, 4 threads) \\
+Liu et al.~\cite{liu2021ckksknn} & One (the querist) & Query and database & None; querist decrypts all similarities & $\times$ & -- \\
+Engorgio~\cite{bian2025engorgio} & One (the client) & Query and database & Truncated bitonic, packed CKKS & Not a classifier & 574.3\,s (full sort, 1K rows, single thread) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Relation to FHE-based top-$k$ selection.}
+Truncated sorting networks for oblivious top-$k$ are not new: Cong et al.~\cite{cong2024topk} use one for kNN under
+TFHE, and Engorgio~\cite{bian2025engorgio} prunes a packed bitonic network under CKKS. Our filter follows the same
+principle. CPkNN differs in its setting: records belong to several institutions with independent keys, each
+institution runs one server without server-to-server rounds, and the majority vote is also evaluated on ciphertexts,
+so the querist obtains only the predicted class. This comes at a substantially higher running time than reported
+in~\cite{cong2024topk}, which reduces distances to 6-bit precision before selection.
