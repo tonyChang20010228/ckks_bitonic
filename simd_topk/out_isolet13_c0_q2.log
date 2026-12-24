@@ -1,0 +1,27 @@
+ring 2^13 slots 4096 depth 36 scale 59 secure=False PRE=INDCPA
+cloud0: keygen 0.9s RSS 1.76 GB
+ReKeyGen x3 0.0s RSS 1.76 GB
+RESULT {'data': 'isolet', 'query': 2, 'cloud': 0, 'clouds': 2, 'records': 3119, 'N': 4096, 'C': 26, 'NF': 617, 'Kout': 8, 'layers': 39, 'ring': 8192, 'secure': False, 'prec': 18, 'clean': True, 'fill': 'random', 'correct': True, 'labels_ok': True, 'first_wrong_layer': 0, 'err_input': '1.99e-13', 'err_dist': '2.68e-11', 'err_label': '3.01e-11', 'min_gap': '1.98e-08', 'enc_s': 16.1, 'dist_s': 9.4, 'filter_s': 1458.0, 'boots': 406, 'rss_gb': 2.2, 'threads': '5'}
+	Command being timed: "/home/wei/ckks/bin/python multicloud_data.py run --data isolet --clouds 2 --only-cloud 0 --kout 8 --queries 2 --clean --onehot --fill random --check"
+	User time (seconds): 7393.41
+	System time (seconds): 7.47
+	Percent of CPU this job got: 497%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:46.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2202676
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 351
+	Minor (reclaiming a frame) page faults: 1127289
+	Voluntary context switches: 11579
+	Involuntary context switches: 15839
+	Swaps: 0
+	File system inputs: 28344
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

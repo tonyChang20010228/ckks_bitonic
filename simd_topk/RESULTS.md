@@ -620,6 +620,22 @@ CLAUDE.md 提到的 `multicloud.py` 原本不存在（只有 C++ 主程式和明
 
 **單雲 filter，128-bit，查詢 0 — 通過（2026-12-23，同一個 session 執行，已對過 log `out_letter_secure_c0_q0.log`）：** 雲端 0，N = 4096，39 層，K_out = 8，prec 17，ring 2¹⁷。前 8 名和 label 正確，沒有任何一層換錯；距離誤差 2.69e-9（最小間距 1.53e-8，約 1/6）；filter 11296.1 s，406 次 bootstrapping，記憶體 32.23 GB。只有 1 筆，而且不是多雲完整流程。
 
+### 更大的資料集：ISOLET 單雲 filter，ring 2¹³ — 3/3 通過（**非 128-bit 安全**，2026-12-23）
+
+由另一個 session 執行，程式是 `multicloud_data.py`；數字已對過 log `out_isolet13_c0_q0.log`、`q1`、`q2` 和 `out/results_cloud_data.csv`。ISOLET 有 617 個特徵、26 類，分成 2 個雲端，這裡只跑雲端 0：3119 筆，N = 4096，39 層，K_out = 8。三筆同時跑，每筆 5 執行緒。
+
+| 查詢 | 前 8 名／label | 換錯的層 | 密文下算距離 | filter 時間 | bootstrapping | 距離誤差 | 記憶體 |
+|---|---|---|---|---|---|---|---|
+| 0 | 正確／正確 | 無 | 9.4 s | 1419.3 s | 406 | 2.65e-11 | 2.21 GB |
+| 1 | 正確／正確 | 無 | 9.3 s | 1445.1 s | 406 | 2.60e-11 | 2.21 GB |
+| 2 | 正確／正確 | 無 | 9.4 s | 1458.0 s | 406 | 2.68e-11 | 2.20 GB |
+
+- 最小間距 1.98e-8，距離誤差約為它的 1/750。
+- 特徵從 Letter 的 16 個增加到 617 個，算距離從 1.0–1.3 s 變成 9.3–9.4 s，仍不到 filter 時間的 1%。
+- 限制：只有單雲、3 筆，沒有跑 Coordinator 和投票。128-bit 的查詢 0 見下方。
+
+**單雲 filter，128-bit，查詢 0 — 通過（2026-12-24，同一個 session 執行，已對過 log `out_isolet_secure_c0_q0.log` 和 csv）：** 雲端 0，3119 筆，N = 4096，39 層，K_out = 8，prec 17，ring 2¹⁷。前 8 名和 label 正確，沒有任何一層換錯；距離誤差 3.06e-9（最小間距 1.98e-8，約 1/6），label 誤差 3.08e-9；加密 241.9 s，密文下算距離 104.5 s，406 次 bootstrapping，記憶體 32.19 GB。log 的 filter 時間是 18087.2 s，但**中途手動暫停過，不能當效能數據**。只有 1 筆，沒有跑排序和投票。
+
 ### 最終設定，K_out = 16、32，ring 2¹³，查詢 0–2 — 6/6 通過（**非 128-bit 安全**，2026-12-21）
 
 指令：`enc_dist.py run --queries 0 1 2 --kout 16|32 --clean --onehot --fill random`（log：`out_encdist_fill13_k16.log`、`out_encdist_fill13_k32.log`，csv：`out/results_encdist_fill.csv`）。密文下算距離 + one-hot label，N = 2048。
