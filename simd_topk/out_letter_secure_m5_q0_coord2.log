@@ -1,0 +1,60 @@
+keys: reused
+== stage --stage keys: exit 0, 0.5s
+skip finished stage query
+skip finished stage cloud 0
+skip finished stage cloud 1
+skip finished stage cloud 2
+skip finished stage cloud 3
+skip finished stage cloud 4
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+coordinator: evaluation keys 14.2s RSS 32.10 GB
+q0 coordinator layer 1/21 315.4s boots 8 errD 1.2e-09 errY 1.7e-09
+q0 coordinator layer 2/21 232.7s boots 16 errD 1.2e-09 errY 1.7e-09
+q0 coordinator layer 3/21 212.9s boots 23 errD 1.3e-09 errY 1.6e-09
+q0 coordinator layer 4/21 242.9s boots 31 errD 1.3e-09 errY 1.7e-09
+q0 coordinator layer 5/21 240.5s boots 39 errD 1.3e-09 errY 1.8e-09
+q0 coordinator layer 6/21 1009.2s boots 73 errD 1.6e-09 errY 2.6e-09
+q0 coordinator layer 7/21 240.2s boots 81 errD 1.9e-09 errY 2.5e-09
+q0 coordinator layer 8/21 235.0s boots 89 errD 1.6e-09 errY 2.3e-09
+q0 coordinator layer 9/21 205.8s boots 96 errD 1.7e-09 errY 2.2e-09
+q0 coordinator layer 10/21 233.1s boots 104 errD 1.7e-09 errY 2.1e-09
+q0 coordinator layer 11/21 238.8s boots 112 errD 1.4e-09 errY 2.4e-09
+q0 coordinator layer 12/21 212.6s boots 119 errD 1.7e-09 errY 2.1e-09
+q0 coordinator layer 13/21 237.7s boots 127 errD 1.6e-09 errY 2.2e-09
+q0 coordinator layer 14/21 245.2s boots 135 errD 1.4e-09 errY 2.3e-09
+q0 coordinator layer 15/21 1009.2s boots 169 errD 2.0e-09 errY 2.4e-09
+q0 coordinator layer 16/21 239.2s boots 177 errD 1.6e-09 errY 2.4e-09
+q0 coordinator layer 17/21 252.6s boots 185 errD 2.1e-09 errY 2.3e-09
+q0 coordinator layer 18/21 245.4s boots 192 errD 1.8e-09 errY 2.2e-09
+q0 coordinator layer 19/21 243.9s boots 200 errD 1.8e-09 errY 2.6e-09
+q0 coordinator layer 20/21 247.7s boots 208 errD 2.1e-09 errY 2.5e-09
+q0 coordinator layer 21/21 216.8s boots 215 errD 1.5e-09 errY 2.3e-09
+q0 coordinator: sort 6556.6s boots 215 all 40 candidates in order=True errD 1.6e-09 RSS 32.10 GB
+q0 coordinator k=5: {'vote_s': 855.9, 'vote_boots': 26, 'f3': 6, 'votes': [0.0, 0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0, 0.0, -0.0, -0.0, -0.0, 4.0, 0.0, -0.0, 0.0, 0.0, -0.0], 'sent_mb': 10.5}
+== stage --queries 0 --stage coord: exit 0, 7487.0s
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+RESULT {'data': 'letter', 'records': 16000, 'query': 0, 'clouds': 5, 'k': 5, 'Kout': 8, 'cloud_N': 4096, 'ring': 131072, 'secure': True, 'prec': 17, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 20, 'exact_knn': 20, 'truth': 20, 'vote_ok': True, 'tie': 0, 'exact_votes': '00000001000000000000400000', 'votes_err': '0.0e+00', 'onehot_err': '3.52e-14', 'cloud_errD': '2.63e-09', 'cloud_errY': '3.44e-09', 'coord_errD': '1.64e-09', 'cloud_filter_s': '11453.0;11544.2;11784.4;11659.9;11768.2', 'cloud_boots': '406;406;406;406;406', 'coord_sort_s': 6556.6, 'coord_sort_boots': 215, 'coord_vote_s': 855.9, 'coord_vote_boots': 26, 'query_mb': 6208.2, 'cloud_mb': '509.7;509.7;509.7;509.7;509.7', 'result_mb': 10.5, 'rss_gb': 32.21, 'resumed': 0, 'threads': 'default'}
+== stage --queries 0 --stage final: exit 0, 2.6s
+	Command being timed: "/home/<user>/ckks/bin/python multicloud_split_data.py run --data letter --secure --prec 17 --clouds 5 --k 5 --kout 8 --queries 0 --clean --fill random --keep --dir /home/<user>/cpknn/splitd_letter17"
+	User time (seconds): 111313.74
+	System time (seconds): 1232.27
+	Percent of CPU this job got: 1502%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:04:52
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32102616
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2494
+	Minor (reclaiming a frame) page faults: 258026358
+	Voluntary context switches: 1586291
+	Involuntary context switches: 606534
+	Swaps: 0
+	File system inputs: 29037664
+	File system outputs: 20496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,6 +1,6 @@
 # 第 7 章實驗還原：git HEAD 程式在論文參數下的實際結果
 
-> **2026-12-07 更新：** PRE、RotSum、Bitonic、ArgMax 的修正已寫回 `src/` 與 `include/`（本機分支 `fix/core-pipeline` 的 commit `112d66e`，未推送；本地過濾仍是占位程式）。下文提到「HEAD」指 git commit `931fed3` 的原始碼，各項實測描述的是寫回之前的狀態。替換前的未提交修改備份在 `backup_src_20261207/`。
+> **2026-12-07 更新：** PRE、RotSum、Bitonic、ArgMax 的修正已寫回 `src/` 與 `include/`（分支 `fix/core-pipeline` 的 commit `112d66e`；當時本地過濾還是占位程式）。下文提到「HEAD」指 git commit `931fed3` 的原始碼，各項實測描述的是寫回之前的狀態。替換前的未提交修改備份在 `backup_src_20261207/`（只在本機）。
 >
 > **2026-12-25 更新：** `src/` 的主流程已換成 SIMD Bitonic top-K，見「C++ 主程式換成 SIMD Bitonic top-K」一節。其他章節描述的是更早的版本。
 

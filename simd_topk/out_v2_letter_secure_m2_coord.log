@@ -1,0 +1,43 @@
+keys: reused
+== stage --stage keys: exit 0, 0.6s
+skip finished stage query
+skip finished stage cloud 0
+skip finished stage cloud 1
+ring 2^17 slots 8192 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+coordinator: evaluation keys 22.2s RSS 32.13 GB
+q0 coordinator layer 1/7 396.3s boots 8 errD 1.3e-09 errY 2.2e-09
+q0 coordinator layer 2/7 1128.2s boots 42 errD 1.9e-09 errY 2.8e-09
+q0 coordinator layer 3/7 319.7s boots 50 errD 1.9e-09 errY 2.8e-09
+q0 coordinator layer 4/7 370.6s boots 58 errD 1.9e-09 errY 2.5e-09
+q0 coordinator layer 5/7 301.2s boots 65 errD 2.2e-09 errY 2.6e-09
+q0 coordinator layer 6/7 307.0s boots 73 errD 1.8e-09 errY 2.3e-09
+q0 coordinator layer 7/7 296.5s boots 81 errD 2.2e-09 errY 2.3e-09
+q0 coordinator: sort 3119.4s boots 81 the 8 smallest of 16 candidates in order=True errD 1.6e-09 RSS 32.16 GB
+q0 coordinator k=5: {'vote_s': 921.9, 'vote_boots': 26, 'f3': 6, 'votes': [0.0, -0.0, -0.0, 0.0, -0.0, -0.0, -0.0, 1.0, 0.0, -0.0, -0.0, 0.0, -0.0, 0.0, 0.0, -0.0, -0.0, -0.0, -0.0, -0.0, 4.0, -0.0, -0.0, -0.0, 0.0, -0.0], 'sent_mb': 10.5}
+== stage --queries 0 --stage coord: exit 0, 4096.6s
+ring 2^17 slots 8192 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+RESULT {'data': 'letter', 'records': 16000, 'query': 0, 'clouds': 2, 'k': 5, 'Kout': 8, 'cloud_N': 8192, 'ring': 131072, 'secure': True, 'prec': 17, 'clean': True, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'sort_ok': True, 'pred': 20, 'exact_knn': 20, 'truth': 20, 'vote_ok': True, 'tie': 0, 'exact_votes': '00000001000000000000400000', 'votes_err': '0.0e+00', 'onehot_err': '3.53e-14', 'cloud_errD': '4.35e-09', 'cloud_errY': '4.60e-09', 'coord_errD': '1.64e-09', 'cloud_filter_s': '16676.1;16479.7', 'cloud_boots': '436;436', 'coord_sort_s': 3119.4, 'coord_sort_boots': 81, 'coord_vote_s': 921.9, 'coord_vote_boots': 26, 'query_mb': 2483.3, 'cloud_mb': '283.2;283.2', 'result_mb': 10.5, 'rss_gb': 32.21, 'resumed': 0, 'threads': 'default', 'packed_query': False, 'merge': True, 'coord_layers': 7, 'cloud_expand_s': ';', 'cloud_dist_s': ';'}
+== stage --queries 0 --stage final: exit 0, 2.2s
+	Command being timed: "/home/<user>/ckks/bin/python multicloud_split_data.py run --data letter --secure --prec 17 --clouds 2 --k 5 --kout 8 --queries 0 --clean --fill random --merge --keep --dir /home/<user>/cpknn/v2_letter17_m2"
+	User time (seconds): 51525.95
+	System time (seconds): 702.68
+	Percent of CPU this job got: 1273%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:08:22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32161672
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 14233
+	Minor (reclaiming a frame) page faults: 131883907
+	Voluntary context switches: 5483752
+	Involuntary context switches: 352271
+	Swaps: 0
+	File system inputs: 204025768
+	File system outputs: 20496
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

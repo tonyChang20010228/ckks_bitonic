@@ -1,0 +1,140 @@
+### digits, 2 clouds
+ring 2^17 slots 1024 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+keys: 4 parties, re-encryption key 314.6 MB
+ring 2^17 slots 1024 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+q0 querist: cloud0 1 ciphertexts 21.0 MB 0.1s
+q0 querist: cloud1 1 ciphertexts 21.0 MB 0.1s
+q0 querist: 2 ciphertexts 42.0 MB, encrypt + write 0.9s
+ring 2^17 slots 1024 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+cloud0: evaluation keys 1.2s RSS 3.55 GB
+q0 cloud0: n=649/1024 dist err 4.0e-13 encrypt columns 12.4s read query 0.2s expand 3.3s dist 2.9s levels left 1 RSS 4.17 GB
+	Command being timed: "/home/<user>/ckks/bin/python /mnt/c/Users/<user>/Desktop/ckks/ckks_bitonic/simd_topk/multicloud_split_data.py run --k 5 --kout 8 --queries 0 --clean --fill random --prec 17 --secure --data digits --clouds 2 --packed-query --dir /home/<user>/cpknn/v2_q128_digits_2 --stage cloud --party 0 --dist-only"
+	User time (seconds): 115.51
+	System time (seconds): 3.79
+	Percent of CPU this job got: 506%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:23.55
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4171380
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 1040643
+	Voluntary context switches: 4541
+	Involuntary context switches: 1792
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+digits 2: exit 0
+### letter, 2 clouds
+ring 2^17 slots 8192 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+keys: 4 parties, re-encryption key 314.6 MB
+ring 2^17 slots 8192 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+q0 querist: cloud0 1 ciphertexts 16.8 MB 0.1s
+q0 querist: cloud1 1 ciphertexts 16.8 MB 0.1s
+q0 querist: 2 ciphertexts 33.6 MB, encrypt + write 0.9s
+ring 2^17 slots 8192 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+cloud0: evaluation keys 1.2s RSS 2.66 GB
+q0 cloud0: n=8000/8192 dist err 1.3e-12 encrypt columns 3.3s read query 0.2s expand 0.9s dist 0.8s levels left 1 RSS 4.37 GB
+	Command being timed: "/home/<user>/ckks/bin/python /mnt/c/Users/<user>/Desktop/ckks/ckks_bitonic/simd_topk/multicloud_split_data.py run --k 5 --kout 8 --queries 0 --clean --fill random --prec 17 --secure --data letter --clouds 2 --packed-query --dir /home/<user>/cpknn/v2_q128_letter_2 --stage cloud --party 0 --dist-only"
+	User time (seconds): 51.76
+	System time (seconds): 4.03
+	Percent of CPU this job got: 423%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4370936
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 1086990
+	Voluntary context switches: 1931
+	Involuntary context switches: 758
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+letter 2: exit 0
+### letter, 5 clouds
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+keys: 7 parties, re-encryption key 314.6 MB
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+q0 querist: cloud0 1 ciphertexts 16.8 MB 0.1s
+q0 querist: cloud1 1 ciphertexts 16.8 MB 0.1s
+q0 querist: cloud2 1 ciphertexts 16.8 MB 0.1s
+q0 querist: cloud3 1 ciphertexts 16.8 MB 0.1s
+q0 querist: cloud4 1 ciphertexts 16.8 MB 0.1s
+q0 querist: 5 ciphertexts 83.9 MB, encrypt + write 2.1s
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+cloud0: evaluation keys 1.2s RSS 2.66 GB
+q0 cloud0: n=3200/4096 dist err 1.0e-12 encrypt columns 3.2s read query 0.2s expand 0.8s dist 0.7s levels left 1 RSS 4.37 GB
+	Command being timed: "/home/<user>/ckks/bin/python /mnt/c/Users/<user>/Desktop/ckks/ckks_bitonic/simd_topk/multicloud_split_data.py run --k 5 --kout 8 --queries 0 --clean --fill random --prec 17 --secure --data letter --clouds 5 --packed-query --dir /home/<user>/cpknn/v2_q128_letter_5 --stage cloud --party 0 --dist-only"
+	User time (seconds): 48.42
+	System time (seconds): 4.16
+	Percent of CPU this job got: 408%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.88
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4366348
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 1085731
+	Voluntary context switches: 1946
+	Involuntary context switches: 627
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+letter 5: exit 0
+### isolet, 2 clouds
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+keys: 4 parties, re-encryption key 314.6 MB
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+q0 querist: cloud0 1 ciphertexts 29.4 MB 0.1s
+q0 querist: cloud1 1 ciphertexts 29.4 MB 0.1s
+q0 querist: 2 ciphertexts 58.7 MB, encrypt + write 0.9s
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+cloud0: evaluation keys 1.6s RSS 5.38 GB
+q0 cloud0: n=3119/4096 dist err 8.2e-13 encrypt columns 118.7s read query 0.3s expand 33.0s dist 27.7s levels left 1 RSS 6.46 GB
+	Command being timed: "/home/<user>/ckks/bin/python /mnt/c/Users/<user>/Desktop/ckks/ckks_bitonic/simd_topk/multicloud_split_data.py run --k 5 --kout 8 --queries 0 --clean --fill random --prec 17 --secure --data isolet --clouds 2 --packed-query --dir /home/<user>/cpknn/v2_q128_isolet_2 --stage cloud --party 0 --dist-only"
+	User time (seconds): 1026.46
+	System time (seconds): 11.49
+	Percent of CPU this job got: 548%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:09.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6458904
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 1673905
+	Voluntary context switches: 40870
+	Involuntary context switches: 15791
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+isolet 2: exit 0
+ALLDONE
