@@ -80,7 +80,7 @@ for t = 1..T:
 **這個寫法是錯的：** 距離 {1,2,3,4,5}、K_out=3、pivot=2 時，cnt=1 < 3，所以 dir=0，保留 {2,3,4,5}，最近的那筆 1 被丟掉。
 另外 `ApproxLT(K_out, cnt)` 是 `cnt > K_out`，和文字寫的 `cnt ≥ K_out` 差一。
 
-### 3.2 修正版（草稿：`docs/meeting_1210/oblivious_filter.tex`，尚未併入稿件）
+### 3.2 修正版（草稿：`docs/meeting_1210/oblivious_filter.tex`，只在本機，沒有放進 repo；尚未併入稿件）
 
 參數分成兩個：剪枝目標 K（≥ k）、輸出容量 K_out（≥ K）。每輪獨立問一件事：「pivot 下面是否至少有 K 筆？」
 
@@ -158,6 +158,8 @@ while 節點數 > 1:
 - 測試：3×100 組隨機整數票數全對。**前提是票數接近整數**；Bitonic 的近似交換會混合標籤，票數偏離整數時的容忍度還沒單獨量過。
 
 ## 5. 實作現況
+
+**2026-12-25 更新：** 主程式的過濾、合併排序和投票已換成 SIMD Bitonic top-K（[`include/simd_topk.h`](../include/simd_topk.h)），測試結果見 [`repro_ch7.md`](repro_ch7.md)。2026-12-26 起，查詢每朵雲只送 1 個密文，由雲端展開；Coordinator 接著各雲的結果做，不再從頭排序。下表是舊流程（`performLocalkNN`、`aggregateAndVote`），程式還留著，但主程式不再使用。
 
 | 步驟 | `src/` 現況 |
 |---|---|

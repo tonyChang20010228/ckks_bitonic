@@ -1,0 +1,12 @@
+ring 2^11 slots 512 depth 36 scale 59 secure=False PRE=INDCPA
+cloud0: keygen 0.1s RSS 0.37 GB
+cloud1: keygen 0.1s RSS 0.53 GB
+cloud2: keygen 0.1s RSS 0.70 GB
+coordinator: keygen 0.1s RSS 0.88 GB
+querist: keygen 0.1s RSS 1.00 GB
+ReKeyGen x4 0.0s RSS 1.03 GB
+q0 cloud0: n=433/512 dist err 4.2e-14 encrypt 0.3s dist 0.2s filter 57.6s (27 layers, 228 boots) mask 0.00s PRE 0.01s top-8 ok=True first_wrong_layer=0
+q0 cloud1: n=432/512 dist err 3.1e-14 encrypt 0.2s dist 0.1s filter 57.9s (27 layers, 228 boots) mask 0.00s PRE 0.01s top-8 ok=True first_wrong_layer=0
+q0 cloud2: n=432/512 dist err 2.7e-14 encrypt 0.3s dist 0.1s filter 57.8s (27 layers, 228 boots) mask 0.00s PRE 0.01s top-8 ok=True first_wrong_layer=0
+q0 coordinator: sort 34.5s (15 layers) vote+argmax 2.7s (6 f3/compare) PRE 0.00s boots 147 global top-5 ok=True votes [5.0, 0.0, 0.0, -0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.0] (exact [5, 0, 0, 0, 0, 0, 0, 0, 0, 0]) onehot err 1.0e-15
+RESULT {'query': 0, 'clouds': 3, 'k': 5, 'Kout': 8, 'cloud_N': 512, 'ring': 2048, 'secure': False, 'prec': 11, 'fill': 'random', 'cloud_ok': True, 'cloud_first_wrong': 0, 'global_topk_ok': True, 'pred': 0, 'exact_knn': 0, 'truth': 0, 'vote_ok': True, 'onehot_err': '9.96e-16', 'cloud_filter_s': '57.6;57.9;57.8', 'cloud_boots': '228;228;228', 'cloud_pre_s': '0.01;0.01;0.01', 'coord_sort_s': 34.5, 'coord_vote_s': 2.7, 'coord_pre_s': 0.0, 'coord_boots': 147, 'coord_total_s': 37.2, 'rss_gb': 1.08}

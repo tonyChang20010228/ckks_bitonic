@@ -1,0 +1,40 @@
+== simd_topk/boot_prec.py with OpenFHE 1.4.2, ring 2^13, 2048 slots, NOT 128-bit secure
+ring 2^13 depth 36 scale 59 secure=False
+keygen 1.3s RSS 2.42 GB
+min gap 2.68e-08, reps 2
+iters 1 prec  -  err max 1.4e-05 (-log2 16.1 bits)  err/gap 5.3e+02  levels left 16  1.3s  RSS 2.44 GB
+iters 2 prec 16  err max 2.3e-10 (-log2 32.0 bits)  err/gap 8.6e-03  levels left 15  2.6s  RSS 2.44 GB
+iters 2 prec 17  err max 1.1e-10 (-log2 33.0 bits)  err/gap 4.3e-03  levels left 15  2.7s  RSS 2.44 GB
+iters 2 prec 18  err max 6.2e-11 (-log2 33.9 bits)  err/gap 2.3e-03  levels left 15  2.5s  RSS 2.44 GB
+iters 2 prec 19  err max 5.9e-11 (-log2 34.0 bits)  err/gap 2.2e-03  levels left 15  2.2s  RSS 2.44 GB
+iters 2 prec 20  err max 1.7e-10 (-log2 32.4 bits)  err/gap 6.4e-03  levels left 15  1.9s  RSS 2.44 GB
+== simd_topk/boot_prec.py with OpenFHE 1.4.2, HEStd_128_classic, ring 2^17, 1024 slots
+ring 2^17 depth 36 scale 59 secure=True
+keygen 21.3s RSS 32.14 GB
+min gap 5.36e-08, reps 2
+iters 1 prec  -  err max 8.1e-05 (-log2 13.6 bits)  err/gap 1.5e+03  levels left 16  46.6s  RSS 32.14 GB
+iters 2 prec 12  err max 1.8e-08 (-log2 25.7 bits)  err/gap 3.4e-01  levels left 15  38.9s  RSS 32.14 GB
+iters 2 prec 13  err max 8.8e-09 (-log2 26.8 bits)  err/gap 1.6e-01  levels left 15  38.3s  RSS 32.14 GB
+iters 2 prec 14  err max 4.7e-09 (-log2 27.7 bits)  err/gap 8.8e-02  levels left 15  38.6s  RSS 32.14 GB
+iters 2 prec 15  err max 2.2e-09 (-log2 28.7 bits)  err/gap 4.1e-02  levels left 15  38.7s  RSS 32.14 GB
+iters 2 prec 16  err max 1.0e-09 (-log2 29.8 bits)  err/gap 2.0e-02  levels left 15  38.6s  RSS 32.14 GB
+iters 2 prec 17  err max 9.3e-10 (-log2 30.0 bits)  err/gap 1.7e-02  levels left 15  38.4s  RSS 32.14 GB
+iters 2 prec 18  err max 1.9e-09 (-log2 29.0 bits)  err/gap 3.5e-02  levels left 15  38.5s  RSS 32.14 GB
+== simd_topk/boot_prec.py with OpenFHE 1.6.1, ring 2^13, 2048 slots, NOT 128-bit secure
+ring 2^13 depth 36 scale 59 secure=False
+keygen 0.5s RSS 1.75 GB
+min gap 2.68e-08, reps 2
+iters 1 prec  -  err max 2.9e-06 (-log2 18.4 bits)  err/gap 1.1e+02  levels left 16  0.5s  RSS 1.85 GB
+iters 2 prec 16  err max 3.3e-11 (-log2 34.8 bits)  err/gap 1.2e-03  levels left 15  1.0s  RSS 1.86 GB
+iters 2 prec 17  err max 1.8e-11 (-log2 35.7 bits)  err/gap 6.7e-04  levels left 15  1.2s  RSS 1.86 GB
+iters 2 prec 18  err max 1.0e-11 (-log2 36.5 bits)  err/gap 3.9e-04  levels left 15  1.0s  RSS 1.86 GB
+iters 2 prec 19  err max 4.2e-12 (-log2 37.8 bits)  err/gap 1.6e-04  levels left 15  1.2s  RSS 1.86 GB
+iters 2 prec 20  err max 3.2e-12 (-log2 38.2 bits)  err/gap 1.2e-04  levels left 15  1.0s  RSS 1.86 GB
+== simd_topk/boot_prec.py with OpenFHE 1.6.1, HEStd_128_classic, ring 2^17, 1024 slots
+ring 2^17 depth 36 scale 59 secure=True
+keygen 8.7s RSS 27.87 GB
+min gap 5.36e-08, reps 2
+iters 1 prec  -  err max 7.3e-05 (-log2 13.8 bits)  err/gap 1.4e+03  levels left 16  13.0s  RSS 29.39 GB
+iters 2 prec 16  err max 1.0e-09 (-log2 29.8 bits)  err/gap 1.9e-02  levels left 15  23.5s  RSS 29.47 GB
+iters 2 prec 17  err max 5.9e-10 (-log2 30.6 bits)  err/gap 1.1e-02  levels left 15  23.7s  RSS 29.47 GB
+iters 2 prec 18  err max 5.3e-10 (-log2 30.8 bits)  err/gap 9.9e-03  levels left 15  23.5s  RSS 29.47 GB

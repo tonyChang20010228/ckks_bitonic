@@ -2,9 +2,10 @@
 % Replaces the qualitative part of Table IV. Tables (a) cover works already cited; tables (b) cover the six
 % works named by Reviewer 1. Bib keys wang2023mkhe, li2026ev, zheng2024ame, kim2022sknng, kim2022pknnc,
 % osmanoglu2022stpknn are defined in 01_comparison_refs.bib; merge that file into the manuscript's .bib.
-% The "CPkNN" column describes the simd_topk variant (pending formal approval). Updated 2026-12-23: the full flow
-% (distance, filter, mask, PRE, coordinator, vote) is implemented. Measured at 128-bit for ONE query with two clouds;
-% all other full-flow runs used ring 2^13, which is not 128-bit secure. Numbers: simd_topk/RESULTS.md.
+% The "CPkNN" column describes the simd_topk variant (pending formal approval). Updated 2026-12-25: the full flow
+% (distance, filter, mask, PRE, coordinator, vote) is implemented. Measured at 128-bit with ONE query each:
+% digits (two clouds), Letter (five clouds, coordinator rerun after a padding fix; two clouds) and ISOLET (two clouds);
+% all other full-flow runs used smaller rings, which are not 128-bit secure. Numbers: simd_topk/RESULTS.md.
 
 % ---- Main-text summary table. The detailed tables below go to the appendix. ----
 \begin{table*}[t]
@@ -105,10 +106,10 @@ scaling behavior and are not directly comparable in running time.}
  & \textbf{CPkNN (ours)} & OCkNN~[5] & SVkNN~[20] & FSkNN~[6] \\
 \midrule
 Cryptosystem & CKKS & ElGamal-type & Paillier & BGV \\
-Querist encryptions & $O(Md)$ & $O(d)$ & Not stated & $O(M)$ \\
-Each cloud: distance & $O(d)$ ciphertext squarings$^{\dagger}$ & $O(dN)$ Exp & Included below & $O(\lceil N/s_1\rceil)$ ciphertext Mult \\
+Querist encryptions & $O(M)^{\dagger}$ & $O(d)$ & Not stated & $O(M)$ \\
+Each cloud: distance & $O(d)$ ciphertext squarings and rotations$^{\dagger}$ & $O(dN)$ Exp & Included below & $O(\lceil N/s_1\rceil)$ ciphertext Mult \\
 Each cloud: neighbor selection & $O(\log N\log K)$ packed comparisons$^{\dagger}$ & $O(kN)$ Exp & $O(N)$ Enc, $O(\sqrt{N})$ Dec & $O(\lceil N/s_2\rceil\log N)$ Enc/Dec/Mult (average) \\
-Coordinator & $O(\log^2(MK)+C)$ comparisons$^{\dagger}$ & $O(Mk^2)$ Exp$^{\ddagger}$ & -- & $O(\lceil Mk/s_2\rceil\log(Mk))$ Enc/Dec/Mult (average)$^{\ddagger}$ \\
+Coordinator & $O(\log K\log M+C)$ comparisons$^{\dagger}$ & $O(Mk^2)$ Exp$^{\ddagger}$ & -- & $O(\lceil Mk/s_2\rceil\log(Mk))$ Enc/Dec/Mult (average)$^{\ddagger}$ \\
 Intra-cloud interaction & 0 & $O(k)$ sequential secure minimums & $O(k)$ secure reads & $O(\log N)$ rounds (average) \\
 Intra-cloud traffic & 0 & $O((d+k)N)$ group elements & Not stated & $O(\lceil N/s_1\rceil+\lceil N/s_2\rceil\log N)$ ciphertexts (average) \\
 Inter-cloud traffic & $O(MC)$ ciphertexts & $O(Mk)$ encrypted candidates & -- & $O(Mk)$ candidates and $O(MN)$ random masks$^{\ddagger}$ \\
@@ -117,13 +118,14 @@ Inter-cloud traffic & $O(MC)$ ciphertexts & $O(Mk)$ encrypted candidates & -- & 
 
 \smallskip
 \footnotesize
-$^{\dagger}$Assumes $N\le s$ and $MK\le s$ for $s$ slots per ciphertext. Each packed comparison evaluates a deep
+$^{\dagger}$Assumes $N\le s$, $d\le s$ and $MK\le s$ for $s$ slots per ciphertext. Each packed comparison evaluates a deep
 polynomial and requires bootstrapping, so its constant factor is large.
 $^{\ddagger}$Derived by us from the published algorithm.
 Exact counts: CPkNN uses $S=\frac{r(r+1)}{2}+(m-r)+(m-r-1)r$ filtering stages with $m=\lceil\log_2 N\rceil$ and
-$r=\log_2 K$, $p(p+1)/2$ coordinator stages plus $C-1$ comparisons with $p=\lceil\log_2(MK)\rceil$, and $M(1+C)$
-uploaded ciphertexts. With $M=2$, $N=1024$, $K=8$, $k=5$, $d=64$ and $C=10$, this gives $S=31$ stages and 269
-bootstrappings per cloud, and 10 stages, 9 comparisons and 98 bootstrappings at the coordinator (measured). OCkNN requires $(48dN+51kN+97k\log N)$ Exp and $(52dN+104k\log N+52kN)$ group elements per cloud.
+$r=\log_2 K$, $r+\lceil\log_2 M\rceil(r+1)$ coordinator stages plus $C-1$ comparisons, and $M(1+C)$
+uploaded ciphertexts. With $M=2$, $N=1024$, $K=8$, $k=5$, $d=64$ and $C=10$, this gives $S=31$ stages and 271
+bootstrappings per cloud, and 7 stages, 9 comparisons and 75 bootstrappings at the coordinator (measured with a smaller,
+not 128-bit secure ring; the counts do not depend on the ring). OCkNN requires $(48dN+51kN+97k\log N)$ Exp and $(52dN+104k\log N+52kN)$ group elements per cloud.
 FSkNN packs $s_1$ and $s_2$ records per ciphertext for its two encodings.
 \end{table*}
 
@@ -138,7 +140,7 @@ comparison; $\alpha\le N$: heap insertions in AME-kNN; $c$, $F$: kd-tree leaves 
  & \textbf{CPkNN (ours)} & MKHE-kNN~\cite{wang2023mkhe} & EV-kNN~\cite{li2026ev} & AME-kNN~\cite{zheng2024ame} & SkNN$_G$~\cite{kim2022sknng} & PkNNC-IF~\cite{kim2022pknnc} & STPkNN~\cite{osmanoglu2022stpknn} \\
 \midrule
 Cryptosystem & CKKS & Multi-key BGV + AES & BFV / additive sharing & Matrix encryption & Paillier + GC & Paillier + GC & Paillier \\
-Querist encryption & $O(Md)$ & $O(d\ell)$ AES & $O(d)$ / $O(d)$ shares & $O(d^3)$ Mult & $O(d)$ & $O(d)$ & $O(2d)$ \\
+Querist encryption & $O(M)^{\dagger}$ & $O(d\ell)$ AES & $O(d)$ / $O(d)$ shares & $O(d^3)$ Mult & $O(d)$ & $O(d)$ & $O(2d)$ \\
 Distance & $O(d)$ squarings$^{\dagger}$ & $O(Nd)$ Mult & $O(Nd)$ Mult / $O(Nd)$ Beaver & Merged below & $O(cFd)^{\ddagger}$ & $O(cFd)^{\ddagger}$ & $O(N(d+\ell))$ Mult+Exp \\
 Neighbor selection & $O(\log N\log K)$ packed comparisons$^{\dagger}$ & $O(kN\ell)^{\ddagger}$ & Plaintext at data owner / fixed network & $O(Nd^2+\alpha d^2\log k)$ Mult & $k\times$SMIN$_n$ & $k\times$SMIN$_n$ & $O(kN(d+\ell))$ Mult+Exp \\
 Server interaction rounds & 0 & $O(k\ell\log N)^{\ddagger}$ & 0 / grows with network depth$^{\ddagger}$ & 0 & Not stated & Not stated & $O(kN)^{\ddagger}$ \\
@@ -190,12 +192,11 @@ on packed CKKS ciphertexts.
 These properties come at a cost. Non-interactive comparison under CKKS requires bootstrapping, so the
 server-side computation is substantially heavier, and the result is an approximation of exact kNN.
 In a single-query run with 128-bit parameters on UCI digits (two clouds, 1{,}297 records in total, $K=8$, $k=5$), the
-filter took about 2.0 hours per cloud and the coordinator about 0.7 hours on a 16-thread desktop CPU, and the
+filter took about 1.9 hours per cloud and the coordinator about 32 minutes on a 16-thread desktop CPU, and the
 predicted label matched plaintext kNN.
-The querist encrypts each query feature once per cloud, i.e., $Md$ encryptions, which is more than in
-OCkNN or FSkNN, but it takes no part in the computation and decrypts a single result.
-In the same run the encrypted query accounted for 9.93\,GB of the 10.3\,GB transferred, whereas each cloud uploaded
-185\,MB.
+% Measured 2026-12-27/28 with the version of 2026-12-26: simd_topk/out_v2_digits_secure_m2_q0.log.
+The querist encrypts the packed query once per cloud (21.0\,MB per ciphertext in this setting), takes no part in the
+computation, and decrypts a single result. Each cloud uploaded 185\,MB.
 CPkNN also assumes a trusted KM/HSM and that the querist does not collude with the coordinator or the
 data clouds; a querist holding $sk_Q$ together with the coordinator's re-encryption key could decrypt
 the candidate set. The proxy re-encryption is IND-CPA secure only; security against honest re-encryption attacks

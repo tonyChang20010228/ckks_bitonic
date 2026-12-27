@@ -1,0 +1,2 @@
+data,query,clouds,k,Kout,N,ring,secure,prec,clouds_ok,coord_first_wrong,pred,exact_knn,truth,vote_ok,onehot_err,err_dist_cloud,err_label_cloud,err_dist_coord,cloud_filter_s,cloud_boots,coord_sort_s,coord_vote_s,coord_boots,rss_gb
+digits,0,2,5,8,1024,8192,False,18,True,0,0,0,0,True,4.66294e-15,1.0444e-10,1.15073e-10,3.50301e-11,542.2;546.9,269;269,183.395,21.592,98,2.6145

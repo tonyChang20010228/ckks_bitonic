@@ -1,6 +1,8 @@
 # 第 7 章實驗還原：git HEAD 程式在論文參數下的實際結果
 
 > **2026-12-07 更新：** PRE、RotSum、Bitonic、ArgMax 的修正已寫回 `src/` 與 `include/`（本機分支 `fix/core-pipeline` 的 commit `112d66e`，未推送；本地過濾仍是占位程式）。下文提到「HEAD」指 git commit `931fed3` 的原始碼，各項實測描述的是寫回之前的狀態。替換前的未提交修改備份在 `backup_src_20261207/`。
+>
+> **2026-12-25 更新：** `src/` 的主流程已換成 SIMD Bitonic top-K，見「C++ 主程式換成 SIMD Bitonic top-K」一節。其他章節描述的是更早的版本。
 
 環境：WSL Ubuntu-24.04（16 核、31 GB）、OpenFHE 1.4.2、論文參數 ring 16384 / scale 50 bit / depth 21 / 8192 slots，HEAD 的 `KeyManager`（BV 金鑰切換、`FirstModSize=60`、`HEStd_NotSet`）。資料：sklearn 內建 UCI optdigits 測試集（1797×64，除以 16）。
 測試程式：[exp/repro_ch7.cpp](../exp/repro_ch7.cpp)（HEAD 原始碼未改，只用 `#define private public` 取用私有函式），建置：[exp/repro_build.sh](../exp/repro_build.sh)。
@@ -594,6 +596,96 @@ M＝2，資料庫取 `optdigits.tra` 前 N 筆（第 j 筆給第 j % 2 朵雲）
 - 只量了 M＝2、K_out=16。稿件 Fig. 3 的 K_out=2048，在 N≤2000 時過濾沒有作用，兩者設定不同。
 - 重跑：`e2e_packed <out.csv> <N> 2 3823 3824`（四個 N 合計約 3.5 小時）。
 
+## C++ 主程式換成 SIMD Bitonic top-K（2026-12-25，[include/simd_topk.h](../include/simd_topk.h)）
+
+把 [`simd_topk/`](../simd_topk/) 的最終設定（`--clean --onehot --fill random`）移植到 `src/`，取代只取前 K_out 筆的占位過濾。**這個方法老師還沒正式同意。**
+
+- 流程：`Querist::encryptSimdQuery` → `DataCloud::performSimdFilter`（展開查詢、距離、top-K、PRE）→ `Coordinator::aggregateAndVoteSimd`（選出前 K_out 名、投票、ArgMax、PRE）→ `Querist::decryptResult`。參數由 `FHEParams::useSimdTopK` 設定。
+- 2026-12-26 又改了查詢和 Coordinator，見下面「[查詢打包、Coordinator 不再從頭排序](#查詢打包coordinator-不再從頭排序2026-12-26)」。這一節其他的測試和時間都是改版前的。
+- `src/main.cpp` 已改用新流程，舊的示範在 commit `758185a`。`performLocalkNN`（占位）和打包版仍留在程式裡，主程式不再使用。
+
+### 測試（OpenFHE 1.4.2）
+
+| 測試 | 結果 | 原始檔 |
+|---|---|---|
+| 比較順序和 Python 版逐格比對（7 組 filter、4 組排序） | 完全相同 | – |
+| **明文**，digits 500 筆查詢，5 種設定（1–3 雲、K_out = 8／32、k = 3／5） | 每種都 500/500 | [`simd_cpp_plain_20261225.txt`](../results/simd_cpp_plain_20261225.txt) |
+| `src/main.cpp`：3 雲、每雲 9 筆，ring 2¹²，**非安全** | 類別正確，one-hot 誤差 5.7e-14，4 分 40 秒，1.2 GB | [`simd_cpp_demo_20261225.txt`](../results/simd_cpp_demo_20261225.txt) |
+| digits 2 雲完整流程，查詢 0，ring 2¹³，**非安全** | 等於明文 kNN，72 層都沒有換錯 | [`.txt`](../results/simd_cpp_digits2_q0_20261225.txt)、[`.csv`](../results/simd_cpp_digits2_q0_20261225.csv) |
+| **128-bit** 試跑：同一份資料的第 1 朵雲，**只跑前 3 層（共 31 層）就停** | 沒有換錯，距離誤差最大 3.7e-13、label 1.2e-12；RSS + swap 峰值 41.3 GB | [`simd_cpp_128bit_trial_20261225.txt`](../results/simd_cpp_128bit_trial_20261225.txt) |
+
+和 Python 版對照（digits 2 雲，查詢 0，ring 2¹³，**非安全**；Python 是 `results_multicloud.csv` 第 1 列）：
+
+| | C++（OpenFHE 1.4.2） | Python（OpenFHE 1.6.1） |
+|---|---|---|
+| 預測／明文 kNN | 0／0 | 0／0 |
+| bootstrapping 次數（各雲；Coordinator） | 269／269；98 | 269／269；98 |
+| 每雲 filter | 542.2／546.9 s | 385.7／367.7 s |
+| Coordinator 排序 + 投票 | 183.4 + 21.6 s | 108.5 + 13.2 s |
+| one-hot 誤差 | 4.7e-15 | 6.9e-15 |
+
+### OpenFHE 版本的影響
+
+C++ 版比較慢，應該主要是函式庫版本造成的，不是語言（C++ 版還沒用 1.6.1 跑過，沒有直接驗證）。同一支 `simd_topk/boot_prec.py` 只換 OpenFHE 版本，單次 bootstrapping（兩次迭代）的結果：
+
+| OpenFHE | ring 2¹³（**非安全**，2048 格，精度參數 18） | 128-bit（1024 格，精度參數 17） |
+|---|---|---|
+| 1.4.2 | 誤差 6.2e-11 | 誤差 9.3e-10，38.4 s；RSS 32.14 GB，另外會用到 swap |
+| 1.6.1 | 誤差 1.0e-11 | 誤差 5.9e-10，23.7 s；RSS 29.47 GB |
+
+每個設定只重複 2 次；ring 2¹³ 的時間波動大，不引用。128-bit 下兩個版本的誤差都遠小於 digits 的最小間距 2.68e-8，所以 1.4.2 的問題是比較慢、比較吃記憶體，不是不準。原始檔：[`simd_cpp_bootprec_20261225.txt`](../results/simd_cpp_bootprec_20261225.txt)。
+
+### 和 Python 版不同的地方
+
+- **投票前先檢查 label 剩幾層。** 不檢查的話，某些設定的層數會用光，程式中斷；C++ 小範例實際遇到過。Python 版原本沒有這個檢查，2026-12-25 補上。用 digits 8 雲實測（k = 5、K_out = 8，ring 2¹¹，**非安全**，`multicloud_split_data.py`）：舊寫法中斷，新寫法等於明文 kNN。Letter 2 雲（每雲 N = 8192，ring 2¹⁴，**非安全**）推算也會遇到，用新寫法實跑 1 筆，正確；1 雲推算也會遇到，沒有實跑。之前跑過的設定不受影響。
+- 票數先除以 k 再 bootstrapping，讓數值留在 [0, 1]。
+- 填沒用到的格子的公開亂數和 numpy 產生的不同。
+- 特徵和查詢逐個加密，不全部放在記憶體；各方輪流執行，用完就釋放運算金鑰。
+
+### 查詢打包、Coordinator 不再從頭排序（2026-12-26）
+
+- **查詢：** 查詢者把 d 個特徵補 0 到 2 的次方，重複填滿所有格子，加密成 1 個密文。雲端用 `simdtopk::Engine::Expand` 拆成每個特徵 1 個密文，每拆一次用 1 次 rotation、1 層；digits 是 63 次、6 層。查詢密文只帶 log₂d + 4 個模數，不是全部的 37 個，所以比一般的小。方法是 Halevi–Shoup 2014 的 full replication，不是我們提出的。
+- **Coordinator：** 各雲送來的 K_out 筆已經先升後降，`simdtopk::CoordinatorSchedule` 接著做和過濾一樣的步驟，共 r + ⌈log₂M⌉(r + 1) 層（r = log₂K_out），取代從頭排序。
+- **投票：** 比較前先 bootstrapping 一次，後面 C − 1 次比較各省一次。
+
+| 測試 | 結果 | 原始檔 |
+|---|---|---|
+| **明文**，隨機 5000 組（1–16 雲、同票、同距離、資料筆數少於 K_out） | 都等於明文 kNN | – |
+| **明文**，digits 500 筆查詢，4 種設定（1–3 雲、K_out = 8／16） | 每種都 500/500 | – |
+| `src/main.cpp`：3 雲、每雲 9 筆，ring 2¹²，**非安全** | 類別正確，one-hot 誤差 5.7e-14，4 分 46 秒 | [`simd_cpp_demo_20261226.txt`](../results/simd_cpp_demo_20261226.txt) |
+| digits 2 雲完整流程，查詢 0，ring 2¹³，**非安全** | 等於明文 kNN，69 層都沒有換錯 | [`.txt`](../results/simd_cpp_digits2_q0_20261226.txt)、[`.csv`](../results/simd_cpp_digits2_q0_20261226.csv) |
+
+和改版前對照（digits 2 雲，查詢 0，ring 2¹³，**非安全**，都是 C++，各 1 筆）：
+
+| | 改版前 | 改版後 |
+|---|---|---|
+| 每雲的查詢 | 64 個密文，共 310.4 MB | **1 個密文，1.3 MB** |
+| 展開查詢 + 距離 | 1.8／1.4 s | 0.6／0.7 s |
+| 每雲 filter | 542.2／546.9 s，269 次 bootstrapping | 558.9／582.9 s，271 次 |
+| Coordinator 選前 K_out 名 | 10 層，183.4 s | **7 層，147.8 s** |
+| Coordinator 投票 | 21.6 s | 23.8 s |
+| Coordinator bootstrapping | 98 次 | **75 次** |
+
+密文大小用「係數個數 × 8 bytes」算。
+每雲多 2 次 bootstrapping，是因為查詢帶的層數少，距離要在第 1 層先更新一次。每雲 filter 慢 3–7%，比次數增加的 0.7% 多，兩次在不同天跑，其餘應該是機器速度的差異。
+
+### 還沒測的
+
+- **C++ 的 128-bit 完整流程。** 同一筆 digits 2 雲查詢已用 Python 版（OpenFHE 1.6.1）在 128-bit 跑通，整筆約 4 小時 25 分，見 [`experiment_status.md`](experiment_status.md)。C++ 版用 1.4.2，次數一樣是 617 次 bootstrapping，光這部分推估約 6.6 小時（推估，不是實測）。
+- 加密的完整流程只跑過 1 筆 digits 查詢；Letter、ISOLET 沒有用 C++ 跑過。
+- 用 CMake 建置 `simd_e2e` 和 `cp_knn_exec` 成功，但上面的測試都是用 `exp/build_simd.sh` 編出來的執行檔跑的。
+
+### 重跑
+
+```bash
+bash exp/build_simd.sh ~/cpknn/openfhe-install ~/cpknn/simd-cpp      # 編譯主程式和 simd_e2e
+~/cpknn/simd-cpp/cp_knn_exec                                          # 小範例，約 5 分鐘
+python3 exp/export_simd_case.py digits 2 500 ~/cpknn/simd-cpp/digits2 # 匯出資料（需要 scikit-learn）
+~/cpknn/simd-cpp/simd_e2e ~/cpknn/simd-cpp/digits2 --plain            # 明文檢查
+~/cpknn/simd-cpp/simd_e2e ~/cpknn/simd-cpp/digits2 --queries 0 --out result.csv   # 非安全，約 22 分鐘；csv 要用新檔名，欄位和 12-25 的不同
+~/cpknn/simd-cpp/simd_e2e ~/cpknn/simd-cpp/digits2 --queries 0 --secure           # 128-bit，還沒完整跑過
+```
+
 ## 還沒解決的事
 - **規模**：不用 bootstrapping 時 depth 52 只夠 L=4；加了 bootstrapping 已跑通 L=8（約 141 s）。論文規模（L 到數千）仍做不到：每次比較交換 11 層、階數 O(log²L)；plan B 的量測是每次比較交換約 3.2 次 bootstrap，所以 Coordinator 不可能直接排 M×K_out 筆，必須先由本地過濾把候選壓到很小。
 - **本地過濾**：論文的 pivot Quick-Select 已有加密版（上一節），非模糊記錄的遮罩正確、壓縮會因門檻附近的單筆記錄而整批失敗（見上一節的診斷）、成本外推每朵雲每查詢約 40 小時；打包 Bitonic top-K 是替代方案：雲端和 Coordinator 都已接進 `src/`（預設關閉，見前兩節），小規模端到端跑通，非 128-bit。早期 n=64 版本準確度不足，換精細比較器後的結果見上面各節。`performLocalkNN` 的占位程式沒有動。
@@ -606,6 +698,8 @@ M＝2，資料庫取 `optdigits.tra` 前 N 筆（第 j 筆給第 j % 2 朵雲）
 - 依你的要求沒有改動 HEAD 的演算法。唯一的修補版本是 RotSum 一行（`varrot`，只存在於 WSL 的 `~/cpknn/repro`），目的是確認誤差來源。
 
 ## 重跑方式
+
+目前的主程式（SIMD Bitonic top-K）見「C++ 主程式換成 SIMD Bitonic top-K」一節。以下是較早的實驗。
 先在 WSL 匯出資料與建置：
 
 ```

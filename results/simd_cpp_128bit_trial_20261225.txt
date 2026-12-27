@@ -1,0 +1,10 @@
+Fri Dec 25 02:02:24 CST 2026
+stopping after layer 3
+exit 143
+Fri Dec 25 02:20:48 CST 2026
+peak RSS+swap 41.32 GB
+~/cpknn/simd-cpp/digits2: 2 clouds, N=1024, K_out=8, k=5, layers 31 + 10, min gap 2.68e-08, f3 x28 (needed 25)
+ring 131072, HEStd_128_classic, prec 17
+q0 Cloud000 layer 1/31 h=1 errD 3.2e-13 errY 1.1e-12
+q0 Cloud000 layer 2/31 h=2 errD 3.3e-13 errY 1.1e-12
+q0 Cloud000 layer 3/31 h=1 errD 3.7e-13 errY 1.2e-12

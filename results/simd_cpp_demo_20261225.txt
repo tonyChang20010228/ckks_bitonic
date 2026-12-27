@@ -1,0 +1,41 @@
+Coordinator: Registered final PRE Key to Querist
+Cloud0: layer 1/7
+Cloud0: layer 2/7
+Cloud0: layer 3/7
+Cloud0: layer 4/7
+Cloud0: layer 5/7
+Cloud0: layer 6/7
+Cloud0: layer 7/7
+Cloud1: layer 1/7
+Cloud1: layer 2/7
+Cloud1: layer 3/7
+Cloud1: layer 4/7
+Cloud1: layer 5/7
+Cloud1: layer 6/7
+Cloud1: layer 7/7
+Cloud2: layer 1/7
+Cloud2: layer 2/7
+Cloud2: layer 3/7
+Cloud2: layer 4/7
+Cloud2: layer 5/7
+Cloud2: layer 6/7
+Cloud2: layer 7/7
+Coordinator: layer 1/10
+Coordinator: layer 2/10
+Coordinator: layer 3/10
+Coordinator: layer 4/10
+Coordinator: layer 5/10
+Coordinator: layer 6/10
+Coordinator: layer 7/10
+Coordinator: layer 8/10
+Coordinator: layer 9/10
+Coordinator: layer 10/10
+Final Classification Vector: [ 5.74688e-14 1 -1.59907e-17 ]  expected class 1, max deviation from one-hot 5.74688e-14
+PASS
+	Command being timed: "timeout 540 ./cp_knn_exec"
+	User time (seconds): 3347.20
+	System time (seconds): 77.16
+	Percent of CPU this job got: 1221%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:40.24
+	Maximum resident set size (kbytes): 1217384
+	Exit status: 0

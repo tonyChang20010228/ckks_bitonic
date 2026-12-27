@@ -1,0 +1,15 @@
+$ simd_e2e digits2 --plain
+~/cpknn/simd-cpp/digits2: 2 clouds, N=1024, K_out=8, k=5, layers 31 + 10, min gap 2.68e-08, f3 x28 (needed 25)
+plain: neighbours exact 500/500, vote = exact k-NN 500/500
+$ simd_e2e digits1 --plain
+~/cpknn/simd-cpp/digits1: 1 clouds, N=2048, K_out=8, k=5, layers 35 + 6, min gap 2.68e-08, f3 x28 (needed 25)
+plain: neighbours exact 500/500, vote = exact k-NN 500/500
+$ simd_e2e digits3 --plain
+~/cpknn/simd-cpp/digits3: 3 clouds, N=512, K_out=8, k=5, layers 27 + 15, min gap 2.68e-08, f3 x28 (needed 25)
+plain: neighbours exact 500/500, vote = exact k-NN 500/500
+$ simd_e2e digits2 --k 3 --plain
+~/cpknn/simd-cpp/digits2: 2 clouds, N=1024, K_out=8, k=3, layers 31 + 10, min gap 2.68e-08, f3 x28 (needed 25)
+plain: neighbours exact 500/500, vote = exact k-NN 500/500
+$ simd_e2e digits1 --kout 32 --plain
+~/cpknn/simd-cpp/digits1: 1 clouds, N=2048, K_out=32, k=5, layers 46 + 15, min gap 2.68e-08, f3 x28 (needed 25)
+plain: neighbours exact 500/500, vote = exact k-NN 500/500

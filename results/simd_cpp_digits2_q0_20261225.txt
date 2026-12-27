@@ -1,0 +1,86 @@
+~/cpknn/simd-cpp/digits2: 2 clouds, N=1024, K_out=8, k=5, layers 31 + 10, min gap 2.68e-08, f3 x28 (needed 25)
+ring 8192, NOT 128-bit secure, prec 18
+q0 Cloud000 layer 1/31 h=1 errD 8.4e-14 errY 2.9e-13
+q0 Cloud000 layer 2/31 h=2 errD 8.5e-14 errY 2.7e-13
+q0 Cloud000 layer 3/31 h=1 errD 8.2e-14 errY 2.8e-13
+q0 Cloud000 layer 4/31 h=4 errD 7.7e-14 errY 2.8e-13
+q0 Cloud000 layer 5/31 h=2 errD 7.9e-14 errY 2.5e-13
+q0 Cloud000 layer 6/31 h=1 errD 9.3e-14 errY 2.7e-13
+q0 Cloud000 layer 7/31 h=8 errD 9.0e-14 errY 2.5e-13
+q0 Cloud000 layer 8/31 h=4 errD 7.3e-14 errY 2.8e-13
+q0 Cloud000 layer 9/31 h=2 errD 8.5e-14 errY 2.7e-13
+q0 Cloud000 layer 10/31 h=1 errD 4.7e-11 errY 5.4e-11
+q0 Cloud000 layer 11/31 h=16 errD 5.6e-11 errY 4.7e-11
+q0 Cloud000 layer 12/31 h=4 errD 5.5e-11 errY 5.2e-11
+q0 Cloud000 layer 13/31 h=2 errD 5.7e-11 errY 5.0e-11
+q0 Cloud000 layer 14/31 h=1 errD 4.6e-11 errY 4.9e-11
+q0 Cloud000 layer 15/31 h=32 errD 4.5e-11 errY 5.4e-11
+q0 Cloud000 layer 16/31 h=4 errD 5.1e-11 errY 5.2e-11
+q0 Cloud000 layer 17/31 h=2 errD 4.5e-11 errY 5.3e-11
+q0 Cloud000 layer 18/31 h=1 errD 4.7e-11 errY 4.9e-11
+q0 Cloud000 layer 19/31 h=64 errD 8.0e-11 errY 8.2e-11
+q0 Cloud000 layer 20/31 h=4 errD 8.4e-11 errY 9.3e-11
+q0 Cloud000 layer 21/31 h=2 errD 7.7e-11 errY 8.8e-11
+q0 Cloud000 layer 22/31 h=1 errD 7.8e-11 errY 8.6e-11
+q0 Cloud000 layer 23/31 h=128 errD 8.0e-11 errY 9.0e-11
+q0 Cloud000 layer 24/31 h=4 errD 8.1e-11 errY 1.0e-10
+q0 Cloud000 layer 25/31 h=2 errD 7.5e-11 errY 8.7e-11
+q0 Cloud000 layer 26/31 h=1 errD 7.4e-11 errY 8.2e-11
+q0 Cloud000 layer 27/31 h=256 errD 7.9e-11 errY 8.2e-11
+q0 Cloud000 layer 28/31 h=4 errD 1.1e-10 errY 1.2e-10
+q0 Cloud000 layer 29/31 h=2 errD 9.9e-11 errY 1.1e-10
+q0 Cloud000 layer 30/31 h=1 errD 1.1e-10 errY 1.1e-10
+q0 Cloud000 layer 31/31 h=512 errD 1.0e-10 errY 1.0e-10
+q0 Cloud000: distance 1.8s filter 542.2s (31 layers, 269 boots) mask+PRE 0.05s  errD 1.0e-10 errY 1.0e-10 after PRE 3.4e-11/8.2e-11  ok  peak 2.53 GB
+q0 Cloud001 layer 1/31 h=1 errD 1.1e-13 errY 2.2e-13
+q0 Cloud001 layer 2/31 h=2 errD 1.2e-13 errY 2.2e-13
+q0 Cloud001 layer 3/31 h=1 errD 1.4e-13 errY 2.2e-13
+q0 Cloud001 layer 4/31 h=4 errD 8.5e-14 errY 2.7e-13
+q0 Cloud001 layer 5/31 h=2 errD 1.2e-13 errY 2.1e-13
+q0 Cloud001 layer 6/31 h=1 errD 8.2e-14 errY 2.2e-13
+q0 Cloud001 layer 7/31 h=8 errD 9.9e-14 errY 2.2e-13
+q0 Cloud001 layer 8/31 h=4 errD 1.2e-13 errY 2.5e-13
+q0 Cloud001 layer 9/31 h=2 errD 9.4e-14 errY 2.3e-13
+q0 Cloud001 layer 10/31 h=1 errD 5.2e-11 errY 5.5e-11
+q0 Cloud001 layer 11/31 h=16 errD 4.8e-11 errY 5.3e-11
+q0 Cloud001 layer 12/31 h=4 errD 5.7e-11 errY 4.9e-11
+q0 Cloud001 layer 13/31 h=2 errD 5.0e-11 errY 6.0e-11
+q0 Cloud001 layer 14/31 h=1 errD 5.4e-11 errY 4.8e-11
+q0 Cloud001 layer 15/31 h=32 errD 5.7e-11 errY 4.9e-11
+q0 Cloud001 layer 16/31 h=4 errD 4.7e-11 errY 5.3e-11
+q0 Cloud001 layer 17/31 h=2 errD 5.2e-11 errY 5.7e-11
+q0 Cloud001 layer 18/31 h=1 errD 4.8e-11 errY 5.5e-11
+q0 Cloud001 layer 19/31 h=64 errD 7.9e-11 errY 9.5e-11
+q0 Cloud001 layer 20/31 h=4 errD 7.5e-11 errY 8.6e-11
+q0 Cloud001 layer 21/31 h=2 errD 8.1e-11 errY 9.6e-11
+q0 Cloud001 layer 22/31 h=1 errD 8.0e-11 errY 8.7e-11
+q0 Cloud001 layer 23/31 h=128 errD 7.7e-11 errY 8.0e-11
+q0 Cloud001 layer 24/31 h=4 errD 8.3e-11 errY 8.7e-11
+q0 Cloud001 layer 25/31 h=2 errD 7.4e-11 errY 8.4e-11
+q0 Cloud001 layer 26/31 h=1 errD 7.5e-11 errY 8.7e-11
+q0 Cloud001 layer 27/31 h=256 errD 7.4e-11 errY 8.5e-11
+q0 Cloud001 layer 28/31 h=4 errD 1.1e-10 errY 1.3e-10
+q0 Cloud001 layer 29/31 h=2 errD 1.2e-10 errY 1.2e-10
+q0 Cloud001 layer 30/31 h=1 errD 1.0e-10 errY 1.2e-10
+q0 Cloud001 layer 31/31 h=512 errD 1.0e-10 errY 1.2e-10
+q0 Cloud001: distance 1.4s filter 546.9s (31 layers, 269 boots) mask+PRE 0.06s  errD 1.0e-10 errY 1.2e-10 after PRE 3.9e-11/6.4e-11  ok  peak 2.58 GB
+Coordinator: Registered final PRE Key to Querist
+q0 Coordinator layer 1/10 h=1 errD 4.1e-11 errY 8.5e-11
+q0 Coordinator layer 2/10 h=2 errD 4.1e-11 errY 8.4e-11
+q0 Coordinator layer 3/10 h=1 errD 3.9e-11 errY 8.3e-11
+q0 Coordinator layer 4/10 h=4 errD 3.9e-11 errY 8.3e-11
+q0 Coordinator layer 5/10 h=2 errD 4.6e-11 errY 1.3e-10
+q0 Coordinator layer 6/10 h=1 errD 3.7e-11 errY 1.1e-10
+q0 Coordinator layer 7/10 h=8 errD 3.9e-11 errY 1.3e-10
+q0 Coordinator layer 8/10 h=4 errD 3.9e-11 errY 1.0e-10
+q0 Coordinator layer 9/10 h=2 errD 4.1e-11 errY 1.2e-10
+q0 Coordinator layer 10/10 h=1 errD 3.5e-11 errY 1.0e-10
+RESULT q0 predicted 0 exact k-NN 0 true 0 onehot err 4.7e-15  coordinator sort 183.4s vote 21.6s PRE 0.00s 98 boots errD 3.5e-11 errY 1.0e-10  ok  peak 2.61 GB
+ALL OK
+	Command being timed: "./simd_e2e ~/cpknn/simd-cpp/digits2 --queries 0 --out ~/cpknn/simd-cpp/results_cpp.csv"
+	User time (seconds): 17069.37
+	System time (seconds): 224.88
+	Percent of CPU this job got: 1323%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:46.70
+	Maximum resident set size (kbytes): 2614500
+	Exit status: 0
