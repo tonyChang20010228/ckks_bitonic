@@ -53,6 +53,15 @@ public:
     // the ArgMax rotations. The relinearisation key is also needed, as for a data cloud.
     void generatePackedCoordinatorKeys(const std::string& id);
 
+    // SIMD Bitonic top-K (FHEParams::simd_slots > 0): exactly the evaluation keys the role needs, for the key pair
+    // of generateSingleKeyPair(id, false), which is created here if it does not exist yet.
+    void generateSimdCloudKeys(const std::string& id);
+    void generateSimdCoordinatorKeys(const std::string& id, uint32_t num_clouds);
+
+    // Frees the evaluation keys of one party; its key pair and re-encryption keys stay valid. At 128 bits the
+    // evaluation keys of one party take about 30 GB, so parties sharing a machine must run one after another.
+    void releaseEvalKeys(const std::string& id);
+
     // 獲取特定實體的金鑰組 (用於傳遞公鑰給其他實體，並在 KM 內部獲取 sk)
     EntityKeys getEntityKeys(const std::string& id) const {
         return entity_keys.at(id);

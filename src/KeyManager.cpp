@@ -2,6 +2,7 @@
 // 由於您在 FHE_Params.h 中修正了路徑，這裡使用相對路徑
 #include "../include/KeyManager.h" 
 #include "../include/onehot_argmax.h"
+#include "../include/simd_topk.h"
 #include <stdexcept>
 #include <algorithm>
 #include <set>
@@ -17,11 +18,15 @@ KeyManager::KeyManager(const FHEParams& p) : params(p) {
     // 修正：使用正確的 API 名稱
     parameters.SetScalingModSize(params.scale_bits); 
     parameters.SetMultiplicativeDepth(params.mult_depth);
-    parameters.SetRingDim(params.ring_dim);
+    if (params.ring_dim) {  // 0: let OpenFHE choose the ring for the security level
+        parameters.SetRingDim(params.ring_dim);
+    }
     parameters.SetSecurityLevel(SecurityLevel::HEStd_128_classic); 
 
     // ★★★ 新增這一行：關閉安全檢查，允許使用 16384 ★★★
-    parameters.SetSecurityLevel(HEStd_NotSet);
+    if (!params.secure) {
+        parameters.SetSecurityLevel(HEStd_NotSet);
+    }
 
     // HYBRID is required for CKKS proxy re-encryption to decrypt correctly (BV failed 10/10, see README).
     parameters.SetKeySwitchTechnique(HYBRID);
@@ -31,7 +36,13 @@ KeyManager::KeyManager(const FHEParams& p) : params(p) {
     // 我們把它設為 60，給解密預留足夠的「緩衝區」。
     parameters.SetFirstModSize(60);
 
-    const bool bootstrapping = params.boot_slots || params.filter_positions;
+    if (params.simd_slots) {
+        simdtopk::CheckParams(params);
+        parameters.SetBatchSize(params.simd_slots);
+        parameters.SetPREMode(INDCPA);  // the only PRE mode OpenFHE offers for CKKS
+    }
+
+    const bool bootstrapping = params.boot_slots || params.filter_positions || params.simd_slots;
     if (bootstrapping) {
         parameters.SetSecretKeyDist(UNIFORM_TERNARY);
         parameters.SetScalingTechnique(FLEXIBLEAUTO);
@@ -56,6 +67,9 @@ KeyManager::KeyManager(const FHEParams& p) : params(p) {
         if (params.filter_positions) {
             boot_sizes.insert(params.filter_positions);
             boot_sizes.insert(cc->GetRingDimension() / 2);
+        }
+        if (params.simd_slots) {
+            boot_sizes.insert(params.simd_slots);
         }
         for (uint32_t size : boot_sizes) {
             cc->EvalBootstrapSetup(params.boot_level_budget, {0, 0}, size);
@@ -233,6 +247,64 @@ void KeyManager::generatePackedCoordinatorKeys(const std::string& id) {
     generateFilterKeys(id);
     cc->EvalRotateKeyGen(entity_keys.at(id).sk, {static_cast<int>(params.filter_positions) - 1});
     generateArgMaxKeys(id);
+}
+
+// --------------------------------------------------------
+// SIMD Bitonic top-K (include/simd_topk.h)
+// --------------------------------------------------------
+void KeyManager::generateSimdCloudKeys(const std::string& id) {
+    if (!params.simd_slots) {
+        throw std::runtime_error("KeyManager Error: FHEParams::simd_slots is 0.");
+    }
+    if (!entity_keys.count(id)) {
+        generateSingleKeyPair(id, false);
+    }
+    const PrivateKey<Element> sk = entity_keys.at(id).sk;
+    std::set<int> rotations;
+    for (const auto& layer : simdtopk::Schedule(params.simd_slots, params.k_out_local)) {
+        rotations.insert(static_cast<int>(layer.h));
+        rotations.insert(-static_cast<int>(layer.h));
+    }
+    cc->EvalMultKeyGen(sk);
+    cc->EvalRotateKeyGen(sk, std::vector<int>(rotations.begin(), rotations.end()));
+    cc->EvalBootstrapKeyGen(sk, params.simd_slots);
+    std::cout << "KM: Generated SIMD top-K keys for " << id << std::endl;
+}
+
+void KeyManager::generateSimdCoordinatorKeys(const std::string& id, uint32_t num_clouds) {
+    if (!params.simd_slots) {
+        throw std::runtime_error("KeyManager Error: FHEParams::simd_slots is 0.");
+    }
+    if (!entity_keys.count(id)) {
+        generateSingleKeyPair(id, false);
+    }
+    const PrivateKey<Element> sk = entity_keys.at(id).sk;
+    const int      C = params.num_classes, K = params.k_out_local;
+    const uint32_t n = simdtopk::NextPow2(num_clouds * K);
+    std::set<int>  rotations;
+    for (int h = 1; h < static_cast<int>(n); h *= 2) {  // sort, and collecting the votes
+        rotations.insert(h);
+        rotations.insert(-h);
+    }
+    for (uint32_t m = 1; m < num_clouds; ++m) {  // merging the clouds' blocks
+        rotations.insert(-K * static_cast<int>(m));
+    }
+    for (int c = 1; c <= C; ++c) {  // votes into slots 0..C-1, ArgMax
+        rotations.insert(-c);
+        if (c < C) {
+            rotations.insert(c);
+        }
+    }
+    cc->EvalMultKeyGen(sk);
+    cc->EvalRotateKeyGen(sk, std::vector<int>(rotations.begin(), rotations.end()));
+    cc->EvalBootstrapKeyGen(sk, params.simd_slots);
+    std::cout << "KM: Generated SIMD coordinator keys for " << id << std::endl;
+}
+
+void KeyManager::releaseEvalKeys(const std::string& id) {
+    const std::string tag = entity_keys.at(id).sk->GetKeyTag();
+    CryptoContextImpl<Element>::ClearEvalMultKeys(tag);
+    CryptoContextImpl<Element>::ClearEvalAutomorphismKeys(tag);
 }
 
 // Rotation keys for Coordinator::ParallelTreeArgMax

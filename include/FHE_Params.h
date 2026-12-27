@@ -5,6 +5,7 @@
 #include "openfhe.h"
 
 
+#include <functional>
 #include <vector>
 #include <map>
 #include <string>
@@ -67,6 +68,29 @@ struct FHEParams {
     // The result is approximate k-NN: records closer than the comparator resolves are blended.
     uint32_t filter_positions = 0;
     double distance_bound = 0.0;
+
+    // SIMD Bitonic top-K (include/simd_topk.h), the current local filter: DataCloud::performSimdFilter and
+    // Coordinator::aggregateAndVoteSimd. 0 = off; call useSimdTopK to switch it on. Features are INTEGERS and
+    // distance_bound is the public upper bound of the squared distance, itself an integer.
+    uint32_t simd_slots = 0;       // N: positions per cloud, a power of two >= records of the largest cloud
+    uint32_t key_space = 0;        // power of two >= total number of records over all clouds
+    int simd_iterations = 28;      // compositions of f3 per comparison; checked against the smallest key gap
+    uint32_t boot_precision = 18;  // precision argument of the two-iteration bootstrapping
+    bool secure = false;           // true: HEStd_128_classic, OpenFHE chooses the ring. false: NOT 128-bit secure
+
+    // The settings measured in simd_topk/RESULTS.md. Set k_out_local (a power of two >= k_nearest), k_nearest and
+    // num_classes as well.
+    void useSimdTopK(uint32_t slots, uint32_t keys, double bound, bool secure128 = false, usint test_ring = 8192) {
+        simd_slots = slots;
+        key_space = keys;
+        distance_bound = bound;
+        secure = secure128;
+        ring_dim = secure128 ? 0 : test_ring;
+        scale_bits = 59;
+        mult_depth = 36;
+        boot_level_budget = {3, 3};
+        boot_precision = secure128 ? 17 : 18;
+    }
 };
 
 
@@ -86,6 +110,17 @@ struct PackedCandidates {
     Ciphertext<Element> ct_d;               // distance / distance_bound
     std::vector<Ciphertext<Element>> ct_y;  // one-hot labels, filter_positions per class
 };
+
+// Output of DataCloud::performSimdFilter: slots 0..k_out_local-1 hold the cloud's nearest records, keys first ascending
+// then descending (the coordinator relies on this); all other slots are 0.
+struct SimdCandidates {
+    Ciphertext<Element> ct_d;               // keys, see include/simd_topk.h
+    std::vector<Ciphertext<Element>> ct_y;  // one ciphertext per class
+};
+
+// Feature f of the records -> its ciphertext. A source instead of a vector, so that at 128 bits (about 78 MB per
+// ciphertext) the features need not all be in memory at once.
+using CiphertextSource = std::function<Ciphertext<Element>(uint32_t)>;
 
 // 實體金鑰結構 (Entity Keys)
 struct EntityKeys {

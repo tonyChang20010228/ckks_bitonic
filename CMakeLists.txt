@@ -70,6 +70,21 @@ target_link_libraries(cp_knn_exec PRIVATE
     ${OPENFHE_BINFHE_TARGET} # <--- Fix: link binfhe
 )
 
+# --- SIMD Bitonic top-K on a real data set (input: exp/export_simd_case.py) ---
+add_executable(simd_e2e
+    exp/simd_e2e.cpp
+    src/CloudEntities.cpp
+    src/KeyManager.cpp
+    src/Querist.cpp
+)
+
+target_include_directories(simd_e2e BEFORE PRIVATE ${OPENFHE_INCLUDE_DIRS})
+target_link_libraries(simd_e2e PRIVATE
+    ${OPENFHE_PKE_TARGET}
+    ${OPENFHE_CORE_TARGET}
+    ${OPENFHE_BINFHE_TARGET}
+)
+
 # --- Test Executable ---
 add_executable(test_inner_product src/test_inner_product.cpp)
 
