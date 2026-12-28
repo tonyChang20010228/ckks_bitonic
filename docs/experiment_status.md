@@ -1,17 +1,17 @@
 # CP-kNN 實驗狀況總覽
 
-更新：2026-12-28 01:21。這份只做統整，細節和原始數字以各節連結的文件、log、csv 為準。log 裡的 `<user>` 是遮掉的電腦使用者名稱，其他內容沒有改。
+更新：2026-12-28 18:11。這份只做統整，細節和原始數字以各節連結的文件、log、csv 為準。log 裡的 `<user>` 是遮掉的電腦使用者名稱，其他內容沒有改。
 
 標記：**128-bit** = `HEStd_128_classic`（ring 2¹⁷）；**非安全** = `HEStd_NotSet`，不可當成安全參數的結果；**明文** = 沒有加密的模擬。
 
 ## 1. 目前結論
 
-1. **本地 filter 目前的候選方案是 SIMD Bitonic top-K**（[`simd_topk/`](../simd_topk/)）。最終設定在 128-bit 下共跑完 19 次（含改版後 1 次），filter 沒有任何一層換錯，最後結果都正確；其中 Letter 5 雲第一次在 Coordinator 失敗，修正空格的填法後只重跑 Coordinator 才正確。**老師還沒正式同意。**
+1. **本地 filter 目前的候選方案是 SIMD Bitonic top-K**（[`simd_topk/`](../simd_topk/)）。最終設定在 128-bit 下共跑完 20 次（含改版後 2 次），filter 沒有任何一層換錯，最後結果都正確；其中 Letter 5 雲第一次在 Coordinator 失敗，修正空格的填法後只重跑 Coordinator 才正確。**老師還沒正式同意。**
 2. **多雲完整流程**（距離 → filter → PRE → Coordinator → 投票 → ArgMax）已在 **128-bit** 下跑通 4 種設定（digits 2 雲、Letter 5 雲和 2 雲、ISOLET 2 雲，各 1 筆查詢）；非安全參數下測過較多查詢，也全部正確。
 3. **更大的資料集**：Letter 和 ISOLET 在 128-bit 下，單雲 filter 和完整流程（Letter 5 雲和 2 雲、ISOLET 2 雲）都各有 1 筆正確，都是查詢 0。每雲筆數最多測到 8000（Letter 2 雲，N = 8192），128-bit 和**非安全**的 ring 2¹⁴ 各 1 筆，都正確。
 4. **論文原本的 Quick-Select filter 要改**：原程式是占位實作，附錄的演算法也會丟掉真正的鄰居，明文成功率只有 0–5%。
 5. **舊的第 7 章 filter、排序、準確率和時間數字不能沿用**，理由見 [`revision_audit.md`](revision_audit.md)。
-6. **2026-12-26 改版：** 查詢壓成每朵雲 1 個密文，Coordinator 接著各雲的結果做、不再從頭排序。C++ 和 Python 都完成，加密測試都正確。128-bit 用 Python 版重跑：digits 2 雲整個流程，ISOLET 2 雲、Letter 5 雲和 2 雲只有 Coordinator（沿用改版前存下的雲端輸出），各 1 筆，都正確。Coordinator 的時間：digits −24%，其他三組 −25% 到 −26%。每朵雲的查詢從 1.2–47.9 GB 變成 17–29 MB。過濾沒有變快，所以各雲同時跑的話，過濾加 Coordinator 推算：digits −8%，其他三組 −6% 到 −10%。
+6. **2026-12-26 改版：** 查詢壓成每朵雲 1 個密文，Coordinator 接著各雲的結果做、不再從頭排序。C++ 和 Python 都完成，加密測試都正確。128-bit 用 Python 版重跑：digits 2 雲和 Letter 2 雲是整個流程，ISOLET 2 雲和 Letter 5 雲只有 Coordinator（沿用改版前存下的雲端輸出），各 1 筆，都正確。Coordinator 的時間：digits −24%，其他三組 −25% 到 −26%。每朵雲的查詢從 1.2–47.9 GB 變成 17–29 MB。過濾沒有變快，所以各雲同時跑的話，過濾加 Coordinator 推算：digits −8%，其他三組 −7% 到 −10%。
 
 ## 2. SIMD Bitonic top-K（主線）
 
@@ -42,7 +42,7 @@
 - 結果：票數 4:1，預測 20＝明文 kNN＝真實類別，40 筆候選的順序全對。
 - log：`simd_topk/out_letter_secure_m5_q0.log`（第一次）、`out_letter_secure_m5_q0_coord2.log`（重跑）。詳細數字見 [`new_datasets.md`](new_datasets.md)。
 
-**Letter 2 雲完整流程，每雲 N = 8192**（`multicloud_split_data.py`，查詢 0，2026-12-25 至 26）
+**Letter 2 雲完整流程，每雲 N = 8192**（`multicloud_split_data.py`，改版前，查詢 0，2026-12-25 至 26）
 
 - 一次跑完，中途沒有暫停。兩朵雲的 43 層都沒有換錯，16 筆候選的順序全對。
 - 結果：票數 4:1，預測 20＝明文 kNN＝真實類別。
@@ -107,18 +107,37 @@
 - 兩朵雲的 31 層和 Coordinator 的 7 層都沒有換錯，票數 5:0。距離誤差每一層最大 3.7e-9（最小間距 2.68e-8），one-hot 誤差 1.07e-14。
 - log：`simd_topk/out_v2_digits_secure_m2_q0.log`，記憶體紀錄 `out_v2_digits_secure_m2_q0_mem.csv`。
 
-**128-bit，Coordinator 改版前 → 後**（都是查詢 0、K_out = 8、k = 5；digits 取自上表，另外三組在 2026-12-27 沿用改版前存下的雲端輸出、只重跑 Coordinator）：
+**128-bit，Letter 2 雲完整流程，每雲 N = 8192**（2026-12-28，查詢 0、K_out = 8、k = 5，改版前後各 1 筆）：
+
+| | 改版前 | 改版後 |
+|---|---|---|
+| 類別 | 等於明文 kNN | 等於明文 kNN |
+| 每雲的查詢 | 16 個密文，1241.6 MB | 1 個密文，16.8 MB |
+| 讀查詢 + 展開 + 算距離 | 7.3／7.2 s | 2.0／2.2 s |
+| 每雲過濾 | 16676.1／16479.7 s，各 436 次 bootstrapping | 16586.2／16582.9 s，各 438 次 |
+| Coordinator 選前 K_out 名 | 10 層，3758.2 s，104 次 | 7 層，3120.9 s，81 次 |
+| Coordinator 投票 + ArgMax | 1691.8 s，53 次 | 914.3 s，26 次 |
+| 傳輸量合計 | 3083.3 MB | 610.5 MB |
+| 整支程式，各方依序跑 | 10 小時 48 分 | 10 小時 24 分 |
+| RAM + swap 最高 | 第 1 朵雲 43.3 GB，Coordinator 48.2 GB（每 5 分鐘取樣） | 兩朵雲 43.1／43.7 GB，Coordinator 48.2 GB（每分鐘取樣） |
+
+- 兩朵雲的 43 層和 Coordinator 的 7 層都沒有換錯，票數 4:1。距離誤差每一層最大 4.5e-9（最小間距 1.53e-8），one-hot 誤差 1.78e-13。
+- 過濾沒有變快：兩朵雲加起來差不到 0.1%。整支程式少了 23.5 分鐘，幾乎全部來自 Coordinator。
+- log：`simd_topk/out_v2_letter_secure_m2_q0.log`，記憶體紀錄 `out_v2_letter_secure_m2_q0_mem.csv`。
+
+**128-bit，Coordinator 改版前 → 後**（都是查詢 0、K_out = 8、k = 5；digits 和 Letter 2 雲取自上面兩張表，另外兩組在 2026-12-27 沿用改版前存下的雲端輸出、只重跑 Coordinator）：
 
 | | 選前 K_out 名 | 投票 + ArgMax | 合計 | bootstrapping | RAM + swap 最高 |
 |---|---|---|---|---|---|
 | digits 2 雲（N = 1024） | 2241.4 → 1632.3 s | 261.7 → 259.3 s | 2503.1 → **1891.6 s**（−24%） | 98 → 75 | 32.7 GB |
 | ISOLET 2 雲 | 2888.4 → 2363.7 s | 1339.0 → 748.2 s | 4227.4 → **3111.9 s**（−26%） | 154 → 107 | 41.2 GB |
 | Letter 5 雲 | 6556.6 → 4773.3 s | 855.9 → 753.6 s | 7412.5 → **5526.9 s**（−25%） | 241 → 195 | 41.5 GB |
-| Letter 2 雲（N = 8192） | 3758.2 → 3119.4 s | 1691.8 → 921.9 s | 5450.0 → **4041.3 s**（−26%） | 157 → 107 | 48.3 GB |
+| Letter 2 雲（N = 8192） | 3758.2 → 3120.9 s | 1691.8 → 914.3 s | 5450.0 → **4035.2 s**（−26%） | 157 → 107 | 48.2 GB |
 
 - 四筆的類別都等於明文 kNN 和真實類別，前 8 名的順序全對，沒有一層換錯。
-- **過濾沒有變快。** 每朵雲各有一台同樣的機器同時跑的話，過濾加 Coordinator 推算：digits 9644 → 8877 s（−8%），ISOLET 15212 → 14097 s（−7%），Letter 5 雲 19197 → 17311 s（−10%），Letter 2 雲 22126 → 20717 s（−6%）。這是**計算值**，不含加密、讀檔、金鑰和傳輸。
-- 秒數只能當參考：改版前後各只跑 1 次，改版後都用到 swap。Letter 5 雲的投票前後都是 26 次 bootstrapping，時間還是差了 12%。bootstrapping 次數不受影響。
+- **過濾沒有變快。** 每朵雲各有一台同樣的機器同時跑的話，過濾加 Coordinator 推算：digits 9644 → 8877 s（−8%），ISOLET 15212 → 14097 s（−7%），Letter 5 雲 19197 → 17311 s（−10%），Letter 2 雲 22126 → 20621 s（−7%）。這是**計算值**，不含加密、讀檔、金鑰和傳輸。
+- Letter 2 雲的新版 Coordinator 跑過 2 次：2026-12-27 沿用改版前的雲端輸出是 4041.3 s，2026-12-28 的完整流程是 4035.2 s，差 0.2%。
+- 秒數只能當參考：其他時間都只量 1 次，改版後都用到 swap。Letter 5 雲的投票前後都是 26 次 bootstrapping，時間還是差了 12%。bootstrapping 次數不受影響。
 - 記憶體每分鐘取樣一次，可能漏掉更高的瞬間。Letter 2 雲改版前是 48.2 GB，沒有減少；其他三組改版前沒有記錄。
 - log：`simd_topk/out_v2_isolet_secure_m2_coord.log`、`out_v2_letter_secure_m5_coord.log`、`out_v2_letter_secure_m2_coord.log`，記憶體紀錄是同名的 `_mem.csv`。
 
@@ -172,7 +191,7 @@ Python 版 Coordinator 的時間（2 雲，選前 K_out 名 + 投票，各 1 筆
 
 投票修正的實測：digits 8 雲（N = 256），查詢 0，k = 5，K_out = 8，ring 2¹¹（**非安全**）。沿用同一批雲端輸出，舊寫法在投票時中斷，新寫法等於明文 kNN，票數 5:0；bootstrapping 次數（每雲 197、排序 183、投票 19）和層數推算相同。log：`simd_topk/out_vote8_oldnew.log`（`multicloud_split_data.py`）、`out_vote8_mine.log`（另外兩支，新寫法也正確）。前面表格裡，除了 Letter 2 雲用新寫法，其他完整流程都用舊寫法跑完投票，結果不受影響。
 
-**通訊量（每筆查詢）。** 改版後：digits 2 雲 423.8 MB（實測）；ISOLET 2 雲 1.09 GB、Letter 5 雲 2.64 GB、Letter 2 雲 0.61 GB（把分開量到的查詢、候選和結果的檔案大小相加）。現在最大的部分是各雲上傳的候選。
+**通訊量（每筆查詢）。** 改版後：digits 2 雲 423.8 MB、Letter 2 雲 610.5 MB（實測）；ISOLET 2 雲 1.09 GB、Letter 5 雲 2.64 GB（把分開量到的查詢、候選和結果的檔案大小相加）。現在最大的部分是各雲上傳的候選。
 
 改版前的實測：digits 2 雲在 ring 2¹³ 是 646 MB，128-bit 是 10.3 GB，其中 96% 是查詢上傳（9933.1 MB）。Letter 5 雲 128-bit 是 8.8 GB，其中 71% 是查詢上傳（6208.2 MB）；Letter 2 雲 128-bit 是 3.1 GB，其中 81% 是查詢上傳（2483.3 MB）。ISOLET 2 雲 128-bit 是 96.8 GB，其中 99% 是查詢上傳（95761.6 MB），因為每朵雲、每個特徵各要一個密文，而 ISOLET 有 617 維。
 
@@ -192,12 +211,12 @@ C++ 打包版和 `simd_topk/` 用的比較器不同：前者是較淺的近似�
 
 ## 4. 限制
 
-- 128-bit 只有 19 次，另外有 3 次只重跑 Coordinator：digits 單雲 12 次（10 個不同查詢）、Letter 單雲 1 次、ISOLET 單雲 1 次、digits 2 雲完整流程 2 次（改版前後各 1 次，同一筆查詢，票數 5:0）、Letter 5 雲和 2 雲完整流程各 1 次（票數都是 4:1）、ISOLET 2 雲完整流程 1 次（票數 5:0），不足以宣稱一般的正確率。
+- 128-bit 只有 20 次，另外有 3 次只重跑 Coordinator：digits 單雲 12 次（10 個不同查詢）、Letter 單雲 1 次、ISOLET 單雲 1 次、digits 2 雲完整流程 2 次（改版前後各 1 次，同一筆查詢，票數 5:0）、Letter 2 雲完整流程 2 次（改版前後各 1 次，同一筆查詢，票數 4:1）、Letter 5 雲完整流程 1 次（票數 4:1）、ISOLET 2 雲完整流程 1 次（票數 5:0），不足以宣稱一般的正確率。
 - 128-bit 的時間，digits 單雲 K_out = 8 有 6 筆可用（查詢 4–9），ISOLET 單雲沒有可用的（中途暫停過；要看 filter 時間請用 2 雲完整流程那次），其他設定都只有 1 筆。查詢 1–3 中途暫停過、查詢 0 原因不明地變慢，不列入；查詢 9 後段也略慢，但有列入。
-- 改版後的 128-bit 完整流程只有 digits 2 雲 1 筆；ISOLET 和 Letter 只重跑了 Coordinator，過濾時間還是改版前的程式量的。
+- 改版後的 128-bit 完整流程只有 digits 2 雲和 Letter 2 雲各 1 筆；ISOLET 2 雲和 Letter 5 雲只重跑了 Coordinator，過濾時間還是改版前的程式量的。
 - 記憶體需求高：128-bit 下一方的 RAM + swap 最高 33.3 GB（digits 2 雲）、42 GB（N = 4096）、48 GB（N = 8192），超過這台電腦的 32 GB，所以時間都受 swap 影響。
 - 只差一票和平手的投票只在非安全參數下測過（改版前的程式；改版後只有明文檢查）。
-- SIMD Bitonic top-K 的 N = 8192，128-bit 和 ring 2¹⁴（**非安全**）各只有 1 筆。128-bit 那筆大量用到 swap，時間不能拿來推算規模變大後的速度。
+- SIMD Bitonic top-K 的 N = 8192，128-bit（改版前後各 1 次）和 ring 2¹⁴（**非安全**）都只測過查詢 0。128-bit 那兩次大量用到 swap，時間不能拿來推算規模變大後的速度。
 - 各方在同一台機器上依序執行，傳輸是檔案或記憶體，沒有網路延遲。
 - key 用全域索引，總筆數越多，最小間距越小（digits 2.68e-8，ISOLET 1.98e-8，Letter 1.53e-8）。換資料集時要重新確認 f₃ 次數和誤差。
 - PRE 是 INDCPA 模式，因為 OpenFHE 的 CKKS 不支援 HRA；決定維持並寫成限制。也沒有加 noise flooding。
@@ -209,7 +228,7 @@ C++ 打包版和 `simd_topk/` 用的比較器不同：前者是較淺的近似�
 3. 補更多 128-bit 查詢：digits 單雲 K_out = 8 已有 10 筆，四種完整流程（digits 2 雲、Letter 5 雲和 2 雲、ISOLET 2 雲）、K_out = 16／32、Letter 和 ISOLET 單雲都還只有 1 筆。
 4. 把資料集、K_out 和 k 的結果整理成論文表格（R1 #12–#18）。
 5. 向宣宇要 R1 #26、#27 原文，核對[比較表](meeting_1217/01_comparison_table.md)的欄位。
-6. ISOLET 和 Letter 在 128-bit 下只重跑了 Coordinator；過濾要不要也用新的查詢格式重跑，之後再決定（每朵雲只多 2 次 bootstrapping，推估時間差不多）。
+6. ISOLET 2 雲和 Letter 5 雲在 128-bit 下只重跑了 Coordinator；過濾要不要也用新的查詢格式重跑，之後再決定（每朵雲只多 2 次 bootstrapping，推估時間差不多）。
 
 **程式碼：** 公開 repo `CPKNN_fix` 的 `main` 已合併 `clean-update`，並更新到 ISOLET 128-bit 單雲的結果（2026-12-24，commit `81c92e0`）。已在 WSL 用 OpenFHE 1.4.2 從乾淨的 `main`（`e3f008c`，之後只改過 README 和 csv）編譯成功，`cpknn_demo` 通過；ObliviousFilter 的比較沒有放上去。
 
@@ -241,6 +260,8 @@ python3 multicloud_split_data.py run --data letter --logring 14 --prec 18 --clou
 ```bash
 # 改版後，128-bit，digits 2 雲完整流程，1 筆（約 4 小時 25 分，RAM + swap 約 33 GB；--dir 會存放私鑰）
 python3 multicloud_split_data.py run --data digits --secure --prec 17 --clouds 2 --k 5 --kout 8 --queries 0 --clean --fill random --packed-query --merge --dir ~/cpknn/v2_digits17
+# 改版後，128-bit，Letter 2 雲完整流程（每雲 N = 8192），1 筆（約 10 小時 25 分，RAM + swap 約 48 GB；--dir 會存放私鑰）
+python3 multicloud_split_data.py run --data letter --secure --prec 17 --clouds 2 --k 5 --kout 8 --queries 0 --clean --fill random --packed-query --merge --keep --dir ~/cpknn/v2_letter17_m2_full
 # 改版後，非安全，digits 2 雲完整流程，1 筆（約 12 分鐘；--dir 會存放私鑰）
 python3 multicloud_split_data.py run --data digits --logring 13 --prec 18 --clouds 2 --k 5 --kout 8 --queries 0 --clean --fill random --packed-query --merge --dir ~/cpknn/v2_digits13
 ```
