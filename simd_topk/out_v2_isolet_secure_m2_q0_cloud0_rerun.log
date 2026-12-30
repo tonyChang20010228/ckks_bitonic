@@ -1,0 +1,66 @@
+ring 2^17 slots 4096 depth 36 scale 59 secure=True prec=17 PRE=INDCPA
+cloud0: evaluation keys 7.6s RSS 30.51 GB
+q0 cloud0: n=3119/4096 dist err 7.7e-13 encrypt columns 121.3s read query 0.2s expand 35.7s dist 29.4s levels left 1 RSS 31.27 GB
+q0 cloud0 layer 1/39 sort h=1 277.8s boots 8 errD 1.4e-09 errY 3.2e-12
+q0 cloud0 layer 2/39 sort h=2 230.4s boots 16 errD 1.5e-09 errY 3.2e-12
+q0 cloud0 layer 3/39 sort h=1 234.6s boots 24 errD 1.2e-09 errY 3.2e-12
+q0 cloud0 layer 4/39 sort h=4 213.9s boots 31 errD 1.2e-09 errY 3.2e-12
+q0 cloud0 layer 5/39 sort h=2 240.5s boots 39 errD 1.3e-09 errY 3.4e-12
+q0 cloud0 layer 6/39 sort h=1 239.7s boots 47 errD 1.2e-09 errY 3.3e-12
+q0 cloud0 layer 7/39 elim h=8 209.8s boots 54 errD 1.2e-09 errY 3.6e-12
+q0 cloud0 layer 8/39 merge h=4 229.3s boots 62 errD 1.3e-09 errY 3.3e-12
+q0 cloud0 layer 9/39 merge h=2 223.1s boots 70 errD 1.4e-09 errY 3.3e-12
+q0 cloud0 layer 10/39 merge h=1 916.2s boots 104 errD 1.6e-09 errY 1.5e-09
+q0 cloud0 layer 11/39 elim h=16 224.5s boots 112 errD 1.6e-09 errY 1.6e-09
+q0 cloud0 layer 12/39 merge h=4 223.8s boots 120 errD 1.7e-09 errY 1.5e-09
+q0 cloud0 layer 13/39 merge h=2 197.7s boots 127 errD 2.0e-09 errY 1.4e-09
+q0 cloud0 layer 14/39 merge h=1 224.0s boots 135 errD 1.9e-09 errY 1.6e-09
+q0 cloud0 layer 15/39 elim h=32 221.6s boots 143 errD 1.7e-09 errY 1.5e-09
+q0 cloud0 layer 16/39 merge h=4 196.5s boots 150 errD 2.1e-09 errY 1.6e-09
+q0 cloud0 layer 17/39 merge h=2 222.5s boots 158 errD 2.1e-09 errY 1.6e-09
+q0 cloud0 layer 18/39 merge h=1 223.4s boots 166 errD 1.7e-09 errY 1.4e-09
+q0 cloud0 layer 19/39 elim h=64 912.5s boots 200 errD 2.2e-09 errY 2.1e-09
+q0 cloud0 layer 20/39 merge h=4 222.8s boots 208 errD 2.5e-09 errY 2.3e-09
+q0 cloud0 layer 21/39 merge h=2 223.5s boots 216 errD 2.0e-09 errY 2.4e-09
+q0 cloud0 layer 22/39 merge h=1 197.4s boots 223 errD 2.1e-09 errY 2.3e-09
+q0 cloud0 layer 23/39 elim h=128 223.0s boots 231 errD 2.3e-09 errY 2.1e-09
+q0 cloud0 layer 24/39 merge h=4 222.6s boots 239 errD 3.2e-09 errY 2.2e-09
+q0 cloud0 layer 25/39 merge h=2 195.0s boots 246 errD 2.3e-09 errY 2.3e-09
+q0 cloud0 layer 26/39 merge h=1 222.0s boots 254 errD 2.1e-09 errY 2.2e-09
+q0 cloud0 layer 27/39 elim h=256 223.1s boots 262 errD 2.1e-09 errY 2.2e-09
+q0 cloud0 layer 28/39 merge h=4 912.2s boots 296 errD 2.5e-09 errY 2.9e-09
+q0 cloud0 layer 29/39 merge h=2 223.6s boots 304 errD 2.5e-09 errY 2.5e-09
+q0 cloud0 layer 30/39 merge h=1 221.9s boots 312 errD 2.8e-09 errY 2.8e-09
+q0 cloud0 layer 31/39 elim h=512 199.9s boots 319 errD 2.4e-09 errY 2.6e-09
+q0 cloud0 layer 32/39 merge h=4 229.4s boots 327 errD 2.6e-09 errY 2.8e-09
+q0 cloud0 layer 33/39 merge h=2 229.5s boots 335 errD 2.2e-09 errY 2.7e-09
+q0 cloud0 layer 34/39 merge h=1 200.4s boots 342 errD 2.3e-09 errY 2.6e-09
+q0 cloud0 layer 35/39 elim h=1024 228.7s boots 350 errD 2.4e-09 errY 2.5e-09
+q0 cloud0 layer 36/39 merge h=4 229.4s boots 358 errD 2.7e-09 errY 2.5e-09
+q0 cloud0 layer 37/39 merge h=2 942.0s boots 392 errD 2.8e-09 errY 3.2e-09
+q0 cloud0 layer 38/39 merge h=1 229.9s boots 400 errD 2.9e-09 errY 2.9e-09
+q0 cloud0 layer 39/39 elim h=2048 230.9s boots 408 errD 2.8e-09 errY 3.1e-09
+q0 cloud0: filter 11469.0s boots 408 mask+PRE 1.24s sent 509.7 MB level 28 top-8 ok=True first_wrong_layer=0 RSS 32.18 GB
+	Command being timed: "/home/<user>/ckks/bin/python /home/<user>/cpknn/v2_prog_isolet/simd_topk/multicloud_split_data.py run --data isolet --secure --prec 17 --clouds 2 --k 5 --kout 8 --queries 0 --clean --fill random --packed-query --merge --keep --dir /home/<user>/cpknn/v2_isolet17_cloud0_rerun --stage cloud --party 0"
+	User time (seconds): 175703.61
+	System time (seconds): 1336.44
+	Percent of CPU this job got: 1512%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:15:05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 32183356
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 673
+	Minor (reclaiming a frame) page faults: 299121420
+	Voluntary context switches: 1726264
+	Involuntary context switches: 957051
+	Swaps: 0
+	File system inputs: 9054048
+	File system outputs: 7523136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
